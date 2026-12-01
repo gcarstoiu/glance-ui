@@ -5,7 +5,7 @@
 // with ESCAPE_MARK (same length, so every node range still points into the original text), parses, and maps decoded
 // strings back: ESCAPE_MARK + "${" → "\${", which is the model's form of an escape. Live placeholders stay as `${X}`.
 
-import { Lexer, isScalar, parseDocument, visit, type Document } from "yaml";
+import { Lexer, YAMLParseError, isScalar, parseDocument, visit, type Document } from "yaml";
 import { GLANCE_FILE_PATTERN } from "@glance-editor/model";
 
 const ESCAPE_MARK = "\uE001";
@@ -49,8 +49,24 @@ export function glanceParse(text: string): ParsedBase {
     const rewritten = markEscapedDollars(marked, doc);
     if (rewritten !== marked) doc = parseDocument((marked = rewritten), opts);
   }
+  // An alias without its anchor before it makes yaml's toJS throw; Glance (go-yaml) refuses that file too. Report it as
+  // a YAML error, with its position.
+  if (!doc.errors.length) {
+    visit(doc, {
+      Alias(_, node) {
+        if (node.resolve(doc) !== undefined) return undefined;
+        const at = node.range?.[0] ?? 0;
+        doc.errors.push(new YAMLParseError([at, node.range?.[1] ?? at], "BAD_ALIAS", `The alias *${node.source} has no anchor &${node.source} before it.`));
+        return visit.BREAK;
+      },
+    });
+  }
   const errors = doc.errors.map((e) => e.message);
-  const raw = errors.length ? null : doc.toJS({ maxAliasCount: 1000 });
+  let raw: unknown = null;
+  if (!errors.length) {
+    try { raw = doc.toJS({ maxAliasCount: 1000 }); } // yaml throws past this many alias expansions
+    catch (e) { errors.push((e as Error).message); }
+  }
   const ambiguous: string[] = [];
   collectAmbiguous(raw, ambiguous);
   return { doc, json: raw === null ? null : unmark(raw), errors, ambiguous };

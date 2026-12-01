@@ -285,6 +285,8 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-01: found while moving the community widgets pin: a YAML alias without its anchor made the editor's YAML
+  reader throw (a hand-edited glance.yml stopped the editor from loading). Fixed in `glanceParse` (`fix/yaml-unresolved-alias`).
 - 2026-11-13: v2.0.0 released at the PM's request (version and notes approved; release PR #48): `:2.0.0` and
   `:latest` (the same image) published from main (9eb3558); `test/all-in-one.sh` and `test/editor-listen.sh` passed on
   the published image, and its Glance refuses a Reddit Search without App authentication (v0.8.8). The Community

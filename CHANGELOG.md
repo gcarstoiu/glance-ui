@@ -4,6 +4,8 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+
+## [2.1.0] - 2026-12-01
 ### Added
 - **15 more community widgets** in Add widget → Community, set up with fields: AdGuard Home, Bigger Bookmarks,
   Crypto wallet balance (SoChain), Dockhand, Earnings Calendar, Figure Card, Filtered GitHub Repos, Football Team

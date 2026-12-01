@@ -182,6 +182,7 @@ export function shift(text: string, delta: number): string {
   if (delta === 0) return text;
   return text
     .split("\n")
-    .map((l) => (l === "" ? l : delta > 0 ? " ".repeat(delta) + l : l.slice(Math.min(-delta, Math.max(0, indentOf(l))))))
+    // A line of only spaces (a block scalar's empty line) moves with the rest: its indentation is all of it.
+    .map((l) => (l === "" ? l : delta > 0 ? " ".repeat(delta) + l : l.slice(Math.min(-delta, indentOf(l) < 0 ? l.length : indentOf(l)))))
     .join("\n");
 }

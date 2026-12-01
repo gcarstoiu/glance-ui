@@ -289,6 +289,9 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-01: CI's random-edit property test (seed 924775758) found a writer bug: a widget moved into a new page,
+  with a new text starting with a line break, made Save rewrite glance.yml and drop its comments. Fixed in `shift`
+  (`fix/writer-blank-line-shift`).
 - 2026-12-01: v2.1.0 released at the PM's request (notes and version approved; release PR #53): `:2.1.0` and `:latest`
   (the same image) published from main (d771689); `test/all-in-one.sh` and `test/editor-listen.sh` passed on the
   published image. Main's CI failed once on `test/editor-listen.sh` although the log had the line it looked for:

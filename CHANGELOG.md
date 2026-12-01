@@ -4,6 +4,9 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Added
+- **Google Tasks and FreshRSS Unread can be added** in Add widget → Community. Each needs a token fetched once by
+  hand, as the widget's page shows; it goes into a field.
 
 ## [2.1.0] - 2026-12-01
 ### Added

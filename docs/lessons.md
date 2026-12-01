@@ -329,15 +329,15 @@ overwrites labels with map values. **Do:** treat source reading as a hypothesis 
   for other schemes aren't in its notes at all. **Do:** diff the source between the tags, and run the old and new
   binary on the same config.
 
+## grep -q under pipefail (2026-12-01, tested)
+- `cmd | grep -q text` in a script with `set -o pipefail` fails when grep finds the text before `cmd` has written
+  everything: grep exits, `cmd` gets SIGPIPE (141), and the pipeline counts as failed. `test/editor-listen.sh` reported
+  a log line as missing that was in the log. Inside `bash -c "…"` there's no pipefail, so those checks are safe.
+  **Do:** `grep -F -- text >/dev/null` (reads everything) in the script's own shell.
+
 ## YAML aliases (2026-12-01, yaml 2.9.1, tested)
 - `parseDocument` doesn't report an alias without its anchor before it (`*name`, no `&name` earlier) in `doc.errors`;
   `toJS` throws a ReferenceError for it, and for too many alias expansions. A glance.yml edited by hand that way
   stopped the editor from loading; Glance v0.8.8 refuses the file (`unknown anchor 'name' referenced`). Found through a
   community widget README that splits a template's anchor and its alias across two blocks. **Do:** read YAML only
   through `glanceParse`, which reports both as errors.
-
-## grep -q under pipefail (2026-12-01, tested)
-- `cmd | grep -q text` in a script with `set -o pipefail` fails when grep finds the text before `cmd` has written
-  everything: grep exits, `cmd` gets SIGPIPE (141), and the pipeline counts as failed. `test/editor-listen.sh` reported
-  a log line as missing that was in the log. Inside `bash -c "…"` there's no pipefail, so those checks are safe.
-  **Do:** `grep -F -- text >/dev/null` (reads everything) in the script's own shell.

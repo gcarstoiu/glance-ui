@@ -290,7 +290,8 @@ Nothing below may be built on until you decide. ★ = affects user experience.
   fields and repairs in `community-widgets.settings.yml`; `test/community-live.sh` passed for every new variant
   (ADR-0030 addendum). Branch `chore/community-widgets-c345d5d`. CI on PR #51 found a flaky UI test (passed on
   re-run): in a community widget's settings, a Title and a Cache change sent within one round trip both start from
-  the same YAML, and the later answer drops the other change (`YamlWidgetSettings.svelte` `setKey`). Not fixed yet.
+  the same YAML, and the later answer drops the other change (`YamlWidgetSettings.svelte` `setKey`). Fixed in
+  `fix/community-settings-race` (one change at a time; the UI test slows the server so it always crosses).
 - 2026-12-01: found while moving the community widgets pin: a YAML alias without its anchor made the editor's YAML
   reader throw (a hand-edited glance.yml stopped the editor from loading). Fixed in `glanceParse` (`fix/yaml-unresolved-alias`).
 - 2026-12-01: upstream check at the PM's request. Glance: v0.8.8 is still the latest release. The Docker socket proxy's

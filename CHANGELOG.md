@@ -4,6 +4,9 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Fixed
+- **A community widget's Title and Cache, changed one right after the other,** both stay. Before, on a slow
+  connection, the second change could undo the first.
 
 ## [2.1.0] - 2026-12-01
 ### Added

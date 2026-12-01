@@ -66,7 +66,7 @@ container_running() {
 wait_for_text() {
   local url="$1" text="$2" timeout="${3:-20}" i
   for ((i = 0; i < timeout * 2; i++)); do
-    if curl -fsS "$url" 2>/dev/null | grep -qF -- "$text"; then return 0; fi
+    if curl -fsS "$url" 2>/dev/null | grep -F -- "$text" >/dev/null; then return 0; fi # not -q: see editor-listen.sh logged()
     sleep 0.5
   done
   return 1

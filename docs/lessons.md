@@ -335,3 +335,9 @@ overwrites labels with map values. **Do:** treat source reading as a hypothesis 
   stopped the editor from loading; Glance v0.8.8 refuses the file (`unknown anchor 'name' referenced`). Found through a
   community widget README that splits a template's anchor and its alias across two blocks. **Do:** read YAML only
   through `glanceParse`, which reports both as errors.
+
+## grep -q under pipefail (2026-12-01, tested)
+- `cmd | grep -q text` in a script with `set -o pipefail` fails when grep finds the text before `cmd` has written
+  everything: grep exits, `cmd` gets SIGPIPE (141), and the pipeline counts as failed. `test/editor-listen.sh` reported
+  a log line as missing that was in the log. Inside `bash -c "…"` there's no pipefail, so those checks are safe.
+  **Do:** `grep -F -- text >/dev/null` (reads everything) in the script's own shell.

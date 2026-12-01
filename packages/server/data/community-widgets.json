@@ -963,11 +963,25 @@
    "default": "MORTGAGE30US",
    "optional": true
   },
+  "FRESHRSS_API_TOKEN": {
+   "label": "FreshRSS API token",
+   "help": "Everything after Auth= in FreshRSS's answer to the curl command on the widget's page, like alice/0123abcd…",
+   "kind": "secret",
+   "example": "alice/0123456789abcdef0123456789abcdef01234567"
+  },
   "FRESHRSS_QUERY_TOKEN": {
    "label": "Shared query token",
    "help": "In FreshRSS: pick a category, bookmark the current query, enable sharing by HTML & RSS, then copy the t= part of its \"Shareable link to the GReader JSON\"",
    "kind": "secret",
    "example": "0123456789abcdef"
+  },
+  "FRESHRSS_UNREAD_ITEM_COUNT": {
+   "label": "Articles listed",
+   "help": "How many of the latest unread articles to list",
+   "kind": "number",
+   "example": "5",
+   "default": "5",
+   "optional": true
   },
   "FRESHRSS_URL": {
    "label": "FreshRSS address",
@@ -1170,6 +1184,54 @@
    "help": "Like 192.0.2.10:8000 (8000 is the control server's default port), without http://; the widget adds it",
    "kind": "host",
    "example": "192.0.2.10:8000"
+  },
+  "GOOGLE_CLIENT_ID": {
+   "label": "Google client ID",
+   "help": "The client_id in the token.json that Google's Python quickstart saves (the widget's page shows the steps)",
+   "kind": "text",
+   "example": "123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com"
+  },
+  "GOOGLE_CLIENT_SECRET": {
+   "label": "Google client secret",
+   "help": "The client_secret in that token.json",
+   "kind": "secret",
+   "example": "GOCSPX-0123456789abcdefghijklmnopq"
+  },
+  "GOOGLE_REFRESH_TOKEN": {
+   "label": "Google refresh token",
+   "help": "The refresh_token in that token.json; while the Google app is in Testing, Google ends it after seven days",
+   "kind": "secret",
+   "example": "1//0abcdefghijklmnopqrstuvwxyz0123456789"
+  },
+  "GOOGLE_TASKS_COLLAPSE_AFTER": {
+   "label": "Tasks before \"Show more\"",
+   "help": "How many tasks show before the list collapses",
+   "kind": "number",
+   "example": "5",
+   "default": "5",
+   "optional": true
+  },
+  "GOOGLE_TASKS_LIST_ID": {
+   "label": "List ID",
+   "help": "@default for your default list, or another list's id (not its title) from Google's tasklists.list",
+   "kind": "text",
+   "example": "@default",
+   "default": "@default",
+   "optional": true
+  },
+  "GOOGLE_TASKS_SHOW_NOTES": {
+   "label": "Show notes",
+   "help": "Shows each task's notes under it",
+   "kind": "boolean",
+   "example": "true",
+   "default": "false",
+   "optional": true
+  },
+  "GOOGLE_TASKS_WORK_LIST_ID": {
+   "label": "Work list ID",
+   "help": "The id (not the title) of the list the Work tab shows, from Google's tasklists.list; the widget's page says how",
+   "kind": "text",
+   "example": "MDEyMzQ1Njc4OTAxMjM0NTY3ODk6MDow"
   },
   "GOTIFY_CLIENT_TOKEN": {
    "label": "Gotify client token",
@@ -4737,17 +4799,18 @@
    "description": "show the unread count and the latest unread articles from FreshRSS",
    "author": "Hellraiser28",
    "preview": "preview.png",
+   "needs": "FreshRSS needs API access allowed and an API password; the token comes from the curl command on the widget's page.",
    "variants": [
     {
      "name": "",
-     "yaml": "- type: custom-api\n  title: FreshRSS\n  title-url: ${FRESHRSS_URL}\n  cache: 5m\n  url: ${FRESHRSS_URL}/api/greader.php/reader/api/0/unread-count?output=json\n  headers:\n    Authorization: GoogleLogin auth=${FRESHRSS_API_TOKEN}\n  options:\n    item-count: 5\n  template: |\n    {{ $unread := 0 }}\n    {{ range .JSON.Array \"unreadcounts\" }}\n      {{ if eq (.String \"id\") \"user/-/state/com.google/reading-list\" }}{{ $unread = .Int \"count\" }}{{ end }}\n    {{ end }}\n\n    <div class=\"flex justify-between items-center margin-bottom-15\">\n      <span class=\"color-subdue\">Unread articles</span>\n      <span class=\"color-highlight size-h3\">{{ $unread | formatNumber }}</span>\n    </div>\n\n    {{ $stream := newRequest (printf \"%s/api/greader.php/reader/api/0/stream/contents/user/-/state/com.google/reading-list?output=json&xt=user/-/state/com.google/read&n=%d\" \"${FRESHRSS_URL}\" (.Options.IntOr \"item-count\" 5))\n        | withHeader \"Authorization\" \"GoogleLogin auth=${FRESHRSS_API_TOKEN}\"\n        | getResponse }}\n\n    {{ if ne $stream.Response.StatusCode 200 }}\n      <p class=\"color-negative\">Could not load the articles: {{ $stream.Response.Status }}</p>\n    {{ else }}\n      {{ $items := $stream.JSON.Array \"items\" }}\n      {{ if eq (len $items) 0 }}\n        <p class=\"color-positive\">All caught up</p>\n      {{ else }}\n        <ul class=\"list list-gap-10\">\n          {{ range $items }}\n            {{/* FreshRSS sends \"&\" as the full-width \"＆\" for compatibility with older clients */}}\n            {{ $title := .String \"title\" | replaceAll \"＆\" \"&\" }}\n            {{ $href := \"\" }}\n            {{ range .Array \"alternate\" }}{{ $href = .String \"href\" }}{{ end }}\n            <li>\n              {{ if $href }}\n                <a class=\"size-h5 color-primary-if-not-visited text-truncate-2-lines\" href=\"{{ $href }}\" target=\"_blank\" rel=\"noreferrer\">{{ $title }}</a>\n              {{ else }}\n                <span class=\"size-h5 text-truncate-2-lines\">{{ $title }}</span>\n              {{ end }}\n              <ul class=\"list-horizontal-text color-subdue size-h6\">\n                <li>{{ .String \"origin.title\" | replaceAll \"＆\" \"&\" }}</li>\n                <li {{ .String \"published\" | parseRelativeTime \"unix\" }}></li>\n              </ul>\n            </li>\n          {{ end }}\n        </ul>\n      {{ end }}\n    {{ end }}\n",
+     "yaml": "- type: custom-api\n  title: FreshRSS\n  title-url: ${FRESHRSS_URL}\n  cache: 5m\n  url: ${FRESHRSS_URL}/api/greader.php/reader/api/0/unread-count?output=json\n  headers:\n    Authorization: GoogleLogin auth=${FRESHRSS_API_TOKEN}\n  options:\n    item-count: ${FRESHRSS_UNREAD_ITEM_COUNT}\n  template: |\n    {{ $unread := 0 }}\n    {{ range .JSON.Array \"unreadcounts\" }}\n      {{ if eq (.String \"id\") \"user/-/state/com.google/reading-list\" }}{{ $unread = .Int \"count\" }}{{ end }}\n    {{ end }}\n\n    <div class=\"flex justify-between items-center margin-bottom-15\">\n      <span class=\"color-subdue\">Unread articles</span>\n      <span class=\"color-highlight size-h3\">{{ $unread | formatNumber }}</span>\n    </div>\n\n    {{ $stream := newRequest (printf \"%s/api/greader.php/reader/api/0/stream/contents/user/-/state/com.google/reading-list?output=json&xt=user/-/state/com.google/read&n=%d\" \"${FRESHRSS_URL}\" (.Options.IntOr \"item-count\" 5))\n        | withHeader \"Authorization\" \"GoogleLogin auth=${FRESHRSS_API_TOKEN}\"\n        | getResponse }}\n\n    {{ if ne $stream.Response.StatusCode 200 }}\n      <p class=\"color-negative\">Could not load the articles: {{ $stream.Response.Status }}</p>\n    {{ else }}\n      {{ $items := $stream.JSON.Array \"items\" }}\n      {{ if eq (len $items) 0 }}\n        <p class=\"color-positive\">All caught up</p>\n      {{ else }}\n        <ul class=\"list list-gap-10\">\n          {{ range $items }}\n            {{/* FreshRSS sends \"&\" as the full-width \"＆\" for compatibility with older clients */}}\n            {{ $title := .String \"title\" | replaceAll \"＆\" \"&\" }}\n            {{ $href := \"\" }}\n            {{ range .Array \"alternate\" }}{{ $href = .String \"href\" }}{{ end }}\n            <li>\n              {{ if $href }}\n                <a class=\"size-h5 color-primary-if-not-visited text-truncate-2-lines\" href=\"{{ $href }}\" target=\"_blank\" rel=\"noreferrer\">{{ $title }}</a>\n              {{ else }}\n                <span class=\"size-h5 text-truncate-2-lines\">{{ $title }}</span>\n              {{ end }}\n              <ul class=\"list-horizontal-text color-subdue size-h6\">\n                <li>{{ .String \"origin.title\" | replaceAll \"＆\" \"&\" }}</li>\n                <li {{ .String \"published\" | parseRelativeTime \"unix\" }}></li>\n              </ul>\n            </li>\n          {{ end }}\n        </ul>\n      {{ end }}\n    {{ end }}\n",
      "variables": [
       "FRESHRSS_URL",
-      "FRESHRSS_API_TOKEN"
+      "FRESHRSS_API_TOKEN",
+      "FRESHRSS_UNREAD_ITEM_COUNT"
      ],
      "check": {
-      "ok": false,
-      "message": "Needs an API token fetched by hand with a curl command, which the editor can't do."
+      "ok": true
      }
     }
    ]
@@ -5023,32 +5086,37 @@
    "description": "Read-only Google Tasks with due dates, subtasks and optional notes, using OAuth refresh credentials.",
    "author": "chius-me",
    "preview": "preview.png",
+   "needs": "Needs a Google Cloud project with the Tasks API on and a one-time sign-in with Google's Python quickstart (the widget's page shows how); the fields take the client ID, client secret and refresh token from the token.json it saves.",
    "variants": [
     {
      "name": "Configuration",
-     "yaml": "- type: custom-api\n  title: Tasks\n  title-url: https://tasks.google.com/\n  cache: 15m\n  options:\n    client-id: \"${GOOGLE_CLIENT_ID}\"\n    client-secret: \"${GOOGLE_CLIENT_SECRET}\"\n    refresh-token: \"${GOOGLE_REFRESH_TOKEN}\"\n    list-id: \"@default\"\n    collapse-after: 5\n    show-notes: false\n  template: |\n    {{ $clientID := .Options.StringOr \"client-id\" \"\" | trimSpace }}\n    {{ $clientSecret := .Options.StringOr \"client-secret\" \"\" | trimSpace }}\n    {{ $refreshToken := .Options.StringOr \"refresh-token\" \"\" | trimSpace }}\n    {{ if or (eq $clientID \"\") (eq $clientSecret \"\") (eq $refreshToken \"\") }}\n      <p class=\"color-subdue\">Authorization needed.</p>\n    {{ else }}\n      {{ $body := printf \"client_id=%s&client_secret=%s&refresh_token=%s&grant_type=refresh_token\" (urlquery $clientID) (urlquery $clientSecret) (urlquery $refreshToken) }}\n      {{ $token := newRequest \"https://oauth2.googleapis.com/token\"\n        | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n        | withStringBody $body\n        | getResponse }}\n      {{ if ne $token.Response.StatusCode 200 }}\n        <p class=\"color-negative\">Authorization failed. Reconnect Google.</p>\n      {{ else }}\n        {{ $listID := .Options.StringOr \"list-id\" \"@default\" | trimSpace }}\n        {{ if eq $listID \"\" }}{{ $listID = \"@default\" }}{{ end }}\n        {{ $tasks := newRequest (concat \"https://tasks.googleapis.com/tasks/v1/lists/\" (urlquery $listID) \"/tasks\")\n          | withParameter \"showCompleted\" \"false\"\n          | withParameter \"showDeleted\" \"false\"\n          | withParameter \"showHidden\" \"false\"\n          | withParameter \"showAssigned\" \"true\"\n          | withParameter \"maxResults\" \"100\"\n          | withHeader \"Authorization\" (print \"Bearer \" ($token.JSON.String \"access_token\"))\n          | getResponse }}\n        {{ if ne $tasks.Response.StatusCode 200 }}\n          <p class=\"color-negative\">Unavailable (HTTP {{ $tasks.Response.StatusCode }})</p>\n        {{ else }}\n          {{ $today := now.Local | formatTime \"2006-01-02\" }}\n          {{ $showNotes := .Options.BoolOr \"show-notes\" false }}\n          {{ $collapseAfter := .Options.IntOr \"collapse-after\" 5 }}\n          {{ if lt $collapseAfter 1 }}{{ $collapseAfter = 5 }}{{ end }}\n          {{ $count := 0 }}\n          <ul class=\"list list-gap-14 collapsible-container\" data-collapse-after=\"{{ $collapseAfter }}\">\n            {{ range $tasks.JSON.Array \"items\" }}\n              {{ if and (ne (.String \"status\") \"completed\") (not (.Bool \"deleted\")) (not (.Bool \"hidden\")) }}\n                {{ $count = add $count 1 }}\n                {{ $title := .String \"title\" }}\n                {{ if eq $title \"\" }}{{ $title = \"Untitled\" }}{{ end }}\n                {{ $link := .String \"webViewLink\" }}\n                {{ if eq $link \"\" }}{{ $link = \"https://tasks.google.com/\" }}{{ end }}\n                <li class=\"flex items-start gap-10\" {{ if ne (.String \"parent\") \"\" }}style=\"margin-left: 1.8rem;\"{{ end }}>\n                  <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink: 0; margin-top: 3px;\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>\n                  <div class=\"grow min-width-0\">\n                    <a class=\"color-primary\" href=\"{{ $link }}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"overflow-wrap: anywhere;\">{{ $title }}</a>\n                    {{ $due := .String \"due\" }}\n                    {{ if ne $due \"\" }}\n                      {{ $date := $due | parseTime \"rfc3339\" }}\n                      {{ $day := $date | formatTime \"2006-01-02\" }}\n                      <div class=\"size-h6 {{ if lt $day $today }}color-negative{{ else if eq $day $today }}color-primary{{ else }}color-subdue{{ end }}\">\n                        {{ if lt $day $today }}Overdue · {{ $date | formatTime \"Jan 02\" }}{{ else if eq $day $today }}Today{{ else }}{{ $date | formatTime \"Jan 02\" }}{{ end }}\n                      </div>\n                    {{ end }}\n                    {{ if and $showNotes (ne (.String \"notes\") \"\") }}\n                      <p class=\"size-h6 color-subdue\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">{{ .String \"notes\" }}</p>\n                    {{ end }}\n                  </div>\n                </li>\n              {{ end }}\n            {{ end }}\n          </ul>\n          {{ if eq $count 0 }}<p class=\"color-subdue\">No tasks.</p>{{ end }}\n          {{ if ne ($tasks.JSON.String \"nextPageToken\") \"\" }}\n            <p class=\"size-h6 color-subdue margin-top-10\">Showing the first 100 tasks. <a class=\"color-primary\" href=\"https://tasks.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Tasks →</a></p>\n          {{ end }}\n        {{ end }}\n      {{ end }}\n    {{ end }}\n",
-     "variables": [
-      "GOOGLE_CLIENT_ID",
-      "GOOGLE_CLIENT_SECRET",
-      "GOOGLE_REFRESH_TOKEN"
-     ],
-     "check": {
-      "ok": false,
-      "message": "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
-     }
-    },
-    {
-     "name": "Group example",
-     "yaml": "- type: group\n  widgets:\n    - &google-tasks-widget\n      type: custom-api\n      title: Personal\n      title-url: https://tasks.google.com/\n      cache: 15m\n      options: &google-tasks-options\n        client-id: \"${GOOGLE_CLIENT_ID}\"\n        client-secret: \"${GOOGLE_CLIENT_SECRET}\"\n        refresh-token: \"${GOOGLE_REFRESH_TOKEN}\"\n        list-id: \"@default\"\n        collapse-after: 5\n        show-notes: false\n      template: |\n        {{ $clientID := .Options.StringOr \"client-id\" \"\" | trimSpace }}\n        {{ $clientSecret := .Options.StringOr \"client-secret\" \"\" | trimSpace }}\n        {{ $refreshToken := .Options.StringOr \"refresh-token\" \"\" | trimSpace }}\n        {{ if or (eq $clientID \"\") (eq $clientSecret \"\") (eq $refreshToken \"\") }}\n          <p class=\"color-subdue\">Authorization needed.</p>\n        {{ else }}\n          {{ $body := printf \"client_id=%s&client_secret=%s&refresh_token=%s&grant_type=refresh_token\" (urlquery $clientID) (urlquery $clientSecret) (urlquery $refreshToken) }}\n          {{ $token := newRequest \"https://oauth2.googleapis.com/token\"\n            | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n            | withStringBody $body\n            | getResponse }}\n          {{ if ne $token.Response.StatusCode 200 }}\n            <p class=\"color-negative\">Authorization failed. Reconnect Google.</p>\n          {{ else }}\n            {{ $listID := .Options.StringOr \"list-id\" \"@default\" | trimSpace }}\n            {{ if eq $listID \"\" }}{{ $listID = \"@default\" }}{{ end }}\n            {{ $tasks := newRequest (concat \"https://tasks.googleapis.com/tasks/v1/lists/\" (urlquery $listID) \"/tasks\")\n              | withParameter \"showCompleted\" \"false\"\n              | withParameter \"showDeleted\" \"false\"\n              | withParameter \"showHidden\" \"false\"\n              | withParameter \"showAssigned\" \"true\"\n              | withParameter \"maxResults\" \"100\"\n              | withHeader \"Authorization\" (print \"Bearer \" ($token.JSON.String \"access_token\"))\n              | getResponse }}\n            {{ if ne $tasks.Response.StatusCode 200 }}\n              <p class=\"color-negative\">Unavailable (HTTP {{ $tasks.Response.StatusCode }})</p>\n            {{ else }}\n              {{ $today := now.Local | formatTime \"2006-01-02\" }}\n              {{ $showNotes := .Options.BoolOr \"show-notes\" false }}\n              {{ $collapseAfter := .Options.IntOr \"collapse-after\" 5 }}\n              {{ if lt $collapseAfter 1 }}{{ $collapseAfter = 5 }}{{ end }}\n              {{ $count := 0 }}\n              <ul class=\"list list-gap-14 collapsible-container\" data-collapse-after=\"{{ $collapseAfter }}\">\n                {{ range $tasks.JSON.Array \"items\" }}\n                  {{ if and (ne (.String \"status\") \"completed\") (not (.Bool \"deleted\")) (not (.Bool \"hidden\")) }}\n                    {{ $count = add $count 1 }}\n                    {{ $title := .String \"title\" }}\n                    {{ if eq $title \"\" }}{{ $title = \"Untitled\" }}{{ end }}\n                    {{ $link := .String \"webViewLink\" }}\n                    {{ if eq $link \"\" }}{{ $link = \"https://tasks.google.com/\" }}{{ end }}\n                    <li class=\"flex items-start gap-10\" {{ if ne (.String \"parent\") \"\" }}style=\"margin-left: 1.8rem;\"{{ end }}>\n                      <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink: 0; margin-top: 3px;\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>\n                      <div class=\"grow min-width-0\">\n                        <a class=\"color-primary\" href=\"{{ $link }}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"overflow-wrap: anywhere;\">{{ $title }}</a>\n                        {{ $due := .String \"due\" }}\n                        {{ if ne $due \"\" }}\n                          {{ $date := $due | parseTime \"rfc3339\" }}\n                          {{ $day := $date | formatTime \"2006-01-02\" }}\n                          <div class=\"size-h6 {{ if lt $day $today }}color-negative{{ else if eq $day $today }}color-primary{{ else }}color-subdue{{ end }}\">\n                            {{ if lt $day $today }}Overdue · {{ $date | formatTime \"Jan 02\" }}{{ else if eq $day $today }}Today{{ else }}{{ $date | formatTime \"Jan 02\" }}{{ end }}\n                          </div>\n                        {{ end }}\n                        {{ if and $showNotes (ne (.String \"notes\") \"\") }}\n                          <p class=\"size-h6 color-subdue\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">{{ .String \"notes\" }}</p>\n                        {{ end }}\n                      </div>\n                    </li>\n                  {{ end }}\n                {{ end }}\n              </ul>\n              {{ if eq $count 0 }}<p class=\"color-subdue\">No tasks.</p>{{ end }}\n              {{ if ne ($tasks.JSON.String \"nextPageToken\") \"\" }}\n                <p class=\"size-h6 color-subdue margin-top-10\">Showing the first 100 tasks. <a class=\"color-primary\" href=\"https://tasks.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Tasks →</a></p>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n        {{ end }}\n\n    - <<: *google-tasks-widget\n      title: Work\n      options:\n        <<: *google-tasks-options\n        list-id: \"${GOOGLE_TASKS_WORK_LIST_ID}\"\n",
+     "yaml": "- type: custom-api\n  title: Tasks\n  title-url: https://tasks.google.com/\n  cache: 15m\n  options:\n    client-id: \"${GOOGLE_CLIENT_ID}\"\n    client-secret: \"${GOOGLE_CLIENT_SECRET}\"\n    refresh-token: \"${GOOGLE_REFRESH_TOKEN}\"\n    list-id: \"${GOOGLE_TASKS_LIST_ID}\"\n    collapse-after: ${GOOGLE_TASKS_COLLAPSE_AFTER}\n    show-notes: ${GOOGLE_TASKS_SHOW_NOTES}\n  template: |\n    {{ $clientID := .Options.StringOr \"client-id\" \"\" | trimSpace }}\n    {{ $clientSecret := .Options.StringOr \"client-secret\" \"\" | trimSpace }}\n    {{ $refreshToken := .Options.StringOr \"refresh-token\" \"\" | trimSpace }}\n    {{ if or (eq $clientID \"\") (eq $clientSecret \"\") (eq $refreshToken \"\") }}\n      <p class=\"color-subdue\">Authorization needed.</p>\n    {{ else }}\n      {{ $body := printf \"client_id=%s&client_secret=%s&refresh_token=%s&grant_type=refresh_token\" (urlquery $clientID) (urlquery $clientSecret) (urlquery $refreshToken) }}\n      {{ $token := newRequest \"https://oauth2.googleapis.com/token\"\n        | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n        | withStringBody $body\n        | getResponse }}\n      {{ if ne $token.Response.StatusCode 200 }}\n        <p class=\"color-negative\">Authorization failed. Reconnect Google.</p>\n      {{ else }}\n        {{ $listID := .Options.StringOr \"list-id\" \"@default\" | trimSpace }}\n        {{ if eq $listID \"\" }}{{ $listID = \"@default\" }}{{ end }}\n        {{ $tasks := newRequest (concat \"https://tasks.googleapis.com/tasks/v1/lists/\" (urlquery $listID) \"/tasks\")\n          | withParameter \"showCompleted\" \"false\"\n          | withParameter \"showDeleted\" \"false\"\n          | withParameter \"showHidden\" \"false\"\n          | withParameter \"showAssigned\" \"true\"\n          | withParameter \"maxResults\" \"100\"\n          | withHeader \"Authorization\" (print \"Bearer \" ($token.JSON.String \"access_token\"))\n          | getResponse }}\n        {{ if ne $tasks.Response.StatusCode 200 }}\n          <p class=\"color-negative\">Unavailable (HTTP {{ $tasks.Response.StatusCode }})</p>\n        {{ else }}\n          {{ $today := now.Local | formatTime \"2006-01-02\" }}\n          {{ $showNotes := .Options.BoolOr \"show-notes\" false }}\n          {{ $collapseAfter := .Options.IntOr \"collapse-after\" 5 }}\n          {{ if lt $collapseAfter 1 }}{{ $collapseAfter = 5 }}{{ end }}\n          {{ $count := 0 }}\n          <ul class=\"list list-gap-14 collapsible-container\" data-collapse-after=\"{{ $collapseAfter }}\">\n            {{ range $tasks.JSON.Array \"items\" }}\n              {{ if and (ne (.String \"status\") \"completed\") (not (.Bool \"deleted\")) (not (.Bool \"hidden\")) }}\n                {{ $count = add $count 1 }}\n                {{ $title := .String \"title\" }}\n                {{ if eq $title \"\" }}{{ $title = \"Untitled\" }}{{ end }}\n                {{ $link := .String \"webViewLink\" }}\n                {{ if eq $link \"\" }}{{ $link = \"https://tasks.google.com/\" }}{{ end }}\n                <li class=\"flex items-start gap-10\" {{ if ne (.String \"parent\") \"\" }}style=\"margin-left: 1.8rem;\"{{ end }}>\n                  <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink: 0; margin-top: 3px;\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>\n                  <div class=\"grow min-width-0\">\n                    <a class=\"color-primary\" href=\"{{ $link }}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"overflow-wrap: anywhere;\">{{ $title }}</a>\n                    {{ $due := .String \"due\" }}\n                    {{ if ne $due \"\" }}\n                      {{ $date := $due | parseTime \"rfc3339\" }}\n                      {{ $day := $date | formatTime \"2006-01-02\" }}\n                      <div class=\"size-h6 {{ if lt $day $today }}color-negative{{ else if eq $day $today }}color-primary{{ else }}color-subdue{{ end }}\">\n                        {{ if lt $day $today }}Overdue · {{ $date | formatTime \"Jan 02\" }}{{ else if eq $day $today }}Today{{ else }}{{ $date | formatTime \"Jan 02\" }}{{ end }}\n                      </div>\n                    {{ end }}\n                    {{ if and $showNotes (ne (.String \"notes\") \"\") }}\n                      <p class=\"size-h6 color-subdue\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">{{ .String \"notes\" }}</p>\n                    {{ end }}\n                  </div>\n                </li>\n              {{ end }}\n            {{ end }}\n          </ul>\n          {{ if eq $count 0 }}<p class=\"color-subdue\">No tasks.</p>{{ end }}\n          {{ if ne ($tasks.JSON.String \"nextPageToken\") \"\" }}\n            <p class=\"size-h6 color-subdue margin-top-10\">Showing the first 100 tasks. <a class=\"color-primary\" href=\"https://tasks.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Tasks →</a></p>\n          {{ end }}\n        {{ end }}\n      {{ end }}\n    {{ end }}\n",
      "variables": [
       "GOOGLE_CLIENT_ID",
       "GOOGLE_CLIENT_SECRET",
       "GOOGLE_REFRESH_TOKEN",
+      "GOOGLE_TASKS_LIST_ID",
+      "GOOGLE_TASKS_COLLAPSE_AFTER",
+      "GOOGLE_TASKS_SHOW_NOTES"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Group example",
+     "yaml": "- type: group\n  widgets:\n    - &google-tasks-widget\n      type: custom-api\n      title: Personal\n      title-url: https://tasks.google.com/\n      cache: 15m\n      options: &google-tasks-options\n        client-id: \"${GOOGLE_CLIENT_ID}\"\n        client-secret: \"${GOOGLE_CLIENT_SECRET}\"\n        refresh-token: \"${GOOGLE_REFRESH_TOKEN}\"\n        list-id: \"${GOOGLE_TASKS_LIST_ID}\"\n        collapse-after: ${GOOGLE_TASKS_COLLAPSE_AFTER}\n        show-notes: ${GOOGLE_TASKS_SHOW_NOTES}\n      template: |\n        {{ $clientID := .Options.StringOr \"client-id\" \"\" | trimSpace }}\n        {{ $clientSecret := .Options.StringOr \"client-secret\" \"\" | trimSpace }}\n        {{ $refreshToken := .Options.StringOr \"refresh-token\" \"\" | trimSpace }}\n        {{ if or (eq $clientID \"\") (eq $clientSecret \"\") (eq $refreshToken \"\") }}\n          <p class=\"color-subdue\">Authorization needed.</p>\n        {{ else }}\n          {{ $body := printf \"client_id=%s&client_secret=%s&refresh_token=%s&grant_type=refresh_token\" (urlquery $clientID) (urlquery $clientSecret) (urlquery $refreshToken) }}\n          {{ $token := newRequest \"https://oauth2.googleapis.com/token\"\n            | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n            | withStringBody $body\n            | getResponse }}\n          {{ if ne $token.Response.StatusCode 200 }}\n            <p class=\"color-negative\">Authorization failed. Reconnect Google.</p>\n          {{ else }}\n            {{ $listID := .Options.StringOr \"list-id\" \"@default\" | trimSpace }}\n            {{ if eq $listID \"\" }}{{ $listID = \"@default\" }}{{ end }}\n            {{ $tasks := newRequest (concat \"https://tasks.googleapis.com/tasks/v1/lists/\" (urlquery $listID) \"/tasks\")\n              | withParameter \"showCompleted\" \"false\"\n              | withParameter \"showDeleted\" \"false\"\n              | withParameter \"showHidden\" \"false\"\n              | withParameter \"showAssigned\" \"true\"\n              | withParameter \"maxResults\" \"100\"\n              | withHeader \"Authorization\" (print \"Bearer \" ($token.JSON.String \"access_token\"))\n              | getResponse }}\n            {{ if ne $tasks.Response.StatusCode 200 }}\n              <p class=\"color-negative\">Unavailable (HTTP {{ $tasks.Response.StatusCode }})</p>\n            {{ else }}\n              {{ $today := now.Local | formatTime \"2006-01-02\" }}\n              {{ $showNotes := .Options.BoolOr \"show-notes\" false }}\n              {{ $collapseAfter := .Options.IntOr \"collapse-after\" 5 }}\n              {{ if lt $collapseAfter 1 }}{{ $collapseAfter = 5 }}{{ end }}\n              {{ $count := 0 }}\n              <ul class=\"list list-gap-14 collapsible-container\" data-collapse-after=\"{{ $collapseAfter }}\">\n                {{ range $tasks.JSON.Array \"items\" }}\n                  {{ if and (ne (.String \"status\") \"completed\") (not (.Bool \"deleted\")) (not (.Bool \"hidden\")) }}\n                    {{ $count = add $count 1 }}\n                    {{ $title := .String \"title\" }}\n                    {{ if eq $title \"\" }}{{ $title = \"Untitled\" }}{{ end }}\n                    {{ $link := .String \"webViewLink\" }}\n                    {{ if eq $link \"\" }}{{ $link = \"https://tasks.google.com/\" }}{{ end }}\n                    <li class=\"flex items-start gap-10\" {{ if ne (.String \"parent\") \"\" }}style=\"margin-left: 1.8rem;\"{{ end }}>\n                      <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink: 0; margin-top: 3px;\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>\n                      <div class=\"grow min-width-0\">\n                        <a class=\"color-primary\" href=\"{{ $link }}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"overflow-wrap: anywhere;\">{{ $title }}</a>\n                        {{ $due := .String \"due\" }}\n                        {{ if ne $due \"\" }}\n                          {{ $date := $due | parseTime \"rfc3339\" }}\n                          {{ $day := $date | formatTime \"2006-01-02\" }}\n                          <div class=\"size-h6 {{ if lt $day $today }}color-negative{{ else if eq $day $today }}color-primary{{ else }}color-subdue{{ end }}\">\n                            {{ if lt $day $today }}Overdue · {{ $date | formatTime \"Jan 02\" }}{{ else if eq $day $today }}Today{{ else }}{{ $date | formatTime \"Jan 02\" }}{{ end }}\n                          </div>\n                        {{ end }}\n                        {{ if and $showNotes (ne (.String \"notes\") \"\") }}\n                          <p class=\"size-h6 color-subdue\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">{{ .String \"notes\" }}</p>\n                        {{ end }}\n                      </div>\n                    </li>\n                  {{ end }}\n                {{ end }}\n              </ul>\n              {{ if eq $count 0 }}<p class=\"color-subdue\">No tasks.</p>{{ end }}\n              {{ if ne ($tasks.JSON.String \"nextPageToken\") \"\" }}\n                <p class=\"size-h6 color-subdue margin-top-10\">Showing the first 100 tasks. <a class=\"color-primary\" href=\"https://tasks.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Tasks →</a></p>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n        {{ end }}\n\n    - <<: *google-tasks-widget\n      title: Work\n      options:\n        <<: *google-tasks-options\n        list-id: \"${GOOGLE_TASKS_WORK_LIST_ID}\"\n",
+     "variables": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_REFRESH_TOKEN",
+      "GOOGLE_TASKS_LIST_ID",
+      "GOOGLE_TASKS_COLLAPSE_AFTER",
+      "GOOGLE_TASKS_SHOW_NOTES",
       "GOOGLE_TASKS_WORK_LIST_ID"
      ],
      "check": {
-      "ok": false,
-      "message": "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
+      "ok": true
      }
     }
    ]

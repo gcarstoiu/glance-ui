@@ -827,11 +827,23 @@ values:
     kind: text
     default: MORTGAGE30US
     optional: true
+  FRESHRSS_API_TOKEN:
+    label: FreshRSS API token
+    help: "Everything after Auth= in FreshRSS's answer to the curl command on the widget's page, like alice/0123abcd…"
+    kind: secret
+    example: alice/0123456789abcdef0123456789abcdef01234567
   FRESHRSS_QUERY_TOKEN:
     label: Shared query token
     help: 'In FreshRSS: pick a category, bookmark the current query, enable sharing by HTML & RSS, then copy the t= part of its "Shareable link to the GReader JSON"'
     kind: secret
     example: 0123456789abcdef
+  FRESHRSS_UNREAD_ITEM_COUNT:
+    label: Articles listed
+    help: How many of the latest unread articles to list
+    kind: number
+    example: "5"
+    default: "5"
+    optional: true
   FRESHRSS_URL:
     label: FreshRSS address
     help: Like http://192.0.2.10:8080, no slash at the end
@@ -1004,6 +1016,47 @@ values:
     help: Like 192.0.2.10:8000 (8000 is the control server's default port), without http://; the widget adds it
     kind: host
     example: 192.0.2.10:8000
+  GOOGLE_CLIENT_ID:
+    label: Google client ID
+    help: The client_id in the token.json that Google's Python quickstart saves (the widget's page shows the steps)
+    kind: text
+    example: 123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com
+  GOOGLE_CLIENT_SECRET:
+    label: Google client secret
+    help: The client_secret in that token.json
+    kind: secret
+    example: GOCSPX-0123456789abcdefghijklmnopq
+  GOOGLE_REFRESH_TOKEN:
+    label: Google refresh token
+    help: The refresh_token in that token.json; while the Google app is in Testing, Google ends it after seven days
+    kind: secret
+    example: 1//0abcdefghijklmnopqrstuvwxyz0123456789
+  GOOGLE_TASKS_COLLAPSE_AFTER:
+    label: Tasks before "Show more"
+    help: How many tasks show before the list collapses
+    kind: number
+    example: "5"
+    default: "5"
+    optional: true
+  GOOGLE_TASKS_LIST_ID:
+    label: List ID
+    help: "@default for your default list, or another list's id (not its title) from Google's tasklists.list"
+    kind: text
+    example: "@default"
+    default: "@default"
+    optional: true
+  GOOGLE_TASKS_SHOW_NOTES:
+    label: Show notes
+    help: Shows each task's notes under it
+    kind: boolean
+    example: "true"
+    default: "false"
+    optional: true
+  GOOGLE_TASKS_WORK_LIST_ID:
+    label: Work list ID
+    help: The id (not the title) of the list the Work tab shows, from Google's tasklists.list; the widget's page says how
+    kind: text
+    example: MDEyMzQ1Njc4OTAxMjM0NTY3ODk6MDow
   GOTIFY_CLIENT_TOKEN:
     label: Gotify client token
     help: Gotify web UI → Clients → Create Client; a client token, not an application token
@@ -3553,8 +3606,12 @@ widgets:
     variants:
       - name: FPL Team Rank
   freshrss-unread:
+    needs: "FreshRSS needs API access allowed and an API password; the token comes from the curl command on the widget's page."
     variants:
-      - refuse: "Needs an API token fetched by hand with a curl command, which the editor can't do."
+      - rewrite:
+          - find: "item-count: 5"
+            replace: "item-count: ${FRESHRSS_UNREAD_ITEM_COUNT}"
+            count: 1
   frigate-stats:
     variants:
       - rewrite:
@@ -3679,9 +3736,28 @@ widgets:
     variants:
       - refuse: Needs a Google sign-in done by hand (a browser address and a curl command) to get a refresh token, which the editor can't do.
   google-tasks:
+    needs: "Needs a Google Cloud project with the Tasks API on and a one-time sign-in with Google's Python quickstart (the widget's page shows how); the fields take the client ID, client secret and refresh token from the token.json it saves."
     variants:
-      - refuse: "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
-      - refuse: "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
+      - rewrite:
+          - find: 'list-id: "@default"'
+            replace: 'list-id: "${GOOGLE_TASKS_LIST_ID}"'
+            count: 1
+          - find: "collapse-after: 5"
+            replace: "collapse-after: ${GOOGLE_TASKS_COLLAPSE_AFTER}"
+            count: 1
+          - find: "show-notes: false"
+            replace: "show-notes: ${GOOGLE_TASKS_SHOW_NOTES}"
+            count: 1
+      - rewrite:
+          - find: 'list-id: "@default"'
+            replace: 'list-id: "${GOOGLE_TASKS_LIST_ID}"'
+            count: 1
+          - find: "collapse-after: 5"
+            replace: "collapse-after: ${GOOGLE_TASKS_COLLAPSE_AFTER}"
+            count: 1
+          - find: "show-notes: false"
+            replace: "show-notes: ${GOOGLE_TASKS_SHOW_NOTES}"
+            count: 1
   gotify-notifications:
     variants:
       - rewrite:

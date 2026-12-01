@@ -61,6 +61,20 @@ describe("splice edits", () => {
     ]);
   });
 
+  it("moves a widget into a new page, keeping a new value that starts with a line break", () => {
+    // The value is written as a block scalar whose first line holds only spaces; moving the widget left must take
+    // those spaces with the rest, or YAML refuses the deeper empty line (found by the property test).
+    const r = edit((d) => {
+      const [bm] = col(d, 0, 1).splice(0, 1) as (WidgetT & { groups: { links: object[] }[] })[];
+      bm!.groups[0]!.links.unshift({ _id: "new-link", title: "\nabc", url: "https://example.com/" });
+      d.pages.unshift({ _id: "new-page", name: "New", columns: [{ _id: "new-col", size: "full", widgets: [bm!] }] } as DashboardT["pages"][number]);
+    });
+    expect(r.warnings).toEqual([]);
+    expect(r.mode).toBe("spliced");
+    const moved = importText(r.text).dashboard!.pages[0]!.columns[0]!.widgets[0] as WidgetT & { groups: { links: { title?: string }[] }[] };
+    expect(moved.groups[0]!.links[0]!.title).toBe("\nabc");
+  });
+
   it("adds a widget at the end of a column using the Phase 1 encoding", () => {
     const r = edit((d) => { col(d, 1, 0).push({ _id: "new-1", type: "html", source: "x: \\${ESC} ${LIVE}" } as WidgetT); });
     expect(r.mode).toBe("spliced");

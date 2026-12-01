@@ -4,8 +4,8 @@ The single place to see where the project stands. Updated at the end of every wo
 Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community widgets).
 
 ## Current state
-- **Released:** **v2.0.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
-  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1
+- **Released:** **v2.1.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
+  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0
   (and test releases v1.0.0-rc.1 to rc.6, kept as pre-releases). Every release page shows its CHANGELOG section;
   every published image passed `test/all-in-one.sh` (including a real HTTPS weather fetch inside the container).
 - **v1.0.0 caveat:** PR #18 was merged before its last two commits were pushed, so v1.0.0 lacked "another server's
@@ -42,7 +42,8 @@ Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community wid
 - ADR-0030 every community widget set up with fields: `community-widgets.settings.yml` gives each `${NAME}` a label,
   help and kind and repairs README YAML; More options, Show YAML; a community widget's settings show its title, cache
   and values; a second copy can have its own values (`NAME_2`); values and Save are checked with the real values;
-  174 of 182 can be added at c345d5d (8 refused with the reason; 159 of 165 at 0c643aa). Live check: `test/community-live.sh`.
+  176 of 182 can be added at c345d5d (6 refused with the reason; 159 of 165 at 0c643aa); a token fetched by hand goes
+  into a field for Google Tasks and FreshRSS Unread (PM, 2026-12-01). Live check: `test/community-live.sh`.
 - ADR-0031 drag and drop: links and groups between groups and Bookmarks widgets, widgets into and out of groups and
   split columns, pages, slides; a finger on the grip drags too; Move to… for touch and keyboard.
 - ADR-0036 (v2.0.0): Glance v0.8.8. A Reddit Search without App authentication is an error on Review (Glance
@@ -87,6 +88,8 @@ Nothing below may be built on until you decide. ★ = affects user experience.
   set's daily/weekly/monthly switch only matters when the background is a single image (ADR-0022). Built this way;
   the alternative (a slideshow showing part of the set and swapping) is a small change.
 - ★ **ADR-0025 leftover:** no assets file list in the editor yet (say if wanted).
+- ★ **Other widgets refused for a token fetched by hand** (ADR-0030, 2026-12-01 section): Google Calendar List,
+  Beszel Metrics and Spotify Player could take the token in a field too, as Google Tasks and FreshRSS Unread now do.
 - ★ **ADR-0026 leftover:** Glance's two default themes stay in the dashboard's theme picker (not answered;
   recommended; hiding them needs CSS).
 
@@ -286,6 +289,15 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-01: CI's random-edit property test (seed 924775758) found a writer bug: a widget moved into a new page,
+  with a new text starting with a line break, made Save rewrite glance.yml and drop its comments. Fixed in `shift`
+  (`fix/writer-blank-line-shift`).
+- 2026-12-01: v2.1.0 released at the PM's request (notes and version approved; release PR #53): `:2.1.0` and `:latest`
+  (the same image) published from main (d771689); `test/all-in-one.sh` and `test/editor-listen.sh` passed on the
+  published image. Main's CI failed once on `test/editor-listen.sh` although the log had the line it looked for:
+  `docker logs | grep -q` under `pipefail` (grep ends the pipe early, SIGPIPE). Fixed with `fix/test-grep-pipefail`.
+  The PM also asked for the Title and Cache fix (PR #54) and for Google Tasks and FreshRSS Unread to be addable with
+  the token in a field (PR #55, ADR-0030's 2026-12-01 section).
 - 2026-12-01: community widgets pin moved to c345d5d (17 new, 15 addable; Google Tasks and FreshRSS Unread refused),
   fields and repairs in `community-widgets.settings.yml`; `test/community-live.sh` passed for every new variant
   (ADR-0030 addendum). Branch `chore/community-widgets-c345d5d`. CI on PR #51 found a flaky UI test (passed on

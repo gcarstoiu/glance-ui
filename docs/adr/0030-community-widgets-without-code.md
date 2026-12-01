@@ -140,6 +140,26 @@
   stand-in; two services refused on their own side (Todoist: 410 Gone; chess.com: 403).
 - Not tested: each widget with its real service.
 
+## Pin moved to c345d5d (2026-12-01)
+- 17 widgets new upstream, none changed (registry diff only adds). 61 fields and the repairs for them added to
+  `community-widgets.settings.yml`, by the same rules as above. **Result:** 182 widgets, 174 can be added.
+- Refused by the existing rule (a token or sign-in fetched by hand): **Google Tasks** (Google's Python quickstart for a
+  refresh token) and **FreshRSS Unread** (an API token fetched with curl). Bigger Bookmarks' second README block only
+  reuses the first block's template through a YAML anchor, so it is refused as a variant ("add it again instead").
+- Repairs beyond values: the example's hard-coded names left out where a field would make no sense (Proxmox VE InfluxDB
+  Stats: the per-node `options`, optional, for host names the user doesn't have); titles naming the example's choice
+  made generic (Filtered GitHub Repos: Rising GitHub Repos; Football Team Fixtures: Fixtures); lists of entries cut
+  to one entry with fields (a SoChain wallet, a Bigger Bookmarks link), more through the widget's YAML.
+- The snapshot script crashed on Bigger Bookmarks: the editor's YAML reader threw on an alias without its anchor.
+  Fixed in the editor itself (PR #51, `glanceParse`).
+- **Tested:** `scripts/test.sh` with the image; `test/community-live.sh` on the image for the 17 widgets: all 23
+  addable variants added, saved, loaded by Glance and shown, no widget error on the page; every typed address and
+  secret reached the stand-in wherever a widget asked it. Thingport "Top authors" once got "Version is written" (the
+  reload not confirmed: values stored and the file written in the same second, as Phase 5 recorded); not reproduced
+  in a second run of all six Thingport variants.
+- **Not checked:** each widget with its real service; whether any of the new services can't run under a sub-path
+  (ADR-0032 `origin`), so no new field has `origin`.
+
 ## Decision record
 2026-10-26, PM via chat: chose the recommended answer to all four questions: values in `.env`; optional settings
 as fields under More options; values, title and cache in the settings panel; a second copy asks for the same or its own

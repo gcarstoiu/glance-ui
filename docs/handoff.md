@@ -22,9 +22,9 @@ Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community wid
 - **Merging:** the PM allows Claude to merge PRs once CI is green unless something needs the PM's decision. Release
   notes, live host and cutover stay with the PM. Claude pushes release tags only when the PM has approved the notes
   and asked for the release (done for every release so far).
-- **Pinned:** Glance v0.8.8 by digest (`/glance.version`, ADR-0036; released in v2.0.0); community widgets at commit 0c643aa
-  (`/community-widgets.version`); docker-socket-proxy tag 3.4 by digest, v0.6.0's build (`/docker-proxy.version`,
-  ADR-0005); the image's Node `node:24-slim` by digest (24.23.0, `/Dockerfile`).
+- **Pinned:** Glance v0.8.8 by digest (`/glance.version`, ADR-0036; released in v2.0.0); community widgets at commit c345d5d
+  (`/community-widgets.version`, ADR-0030's addendum); docker-socket-proxy tag 3.4 by digest, v0.6.0's build
+  (`/docker-proxy.version`, ADR-0005); the image's Node `node:24-slim` by digest (24.23.0, `/Dockerfile`).
 - **Dev environment:** dev Glance :18180, dev editor :18190 (`docs/dev-environment.md`). It runs an older branch
   (Phase 10b); rebuild with `dev/up.sh` if you need it current.
 
@@ -42,7 +42,7 @@ Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community wid
 - ADR-0030 every community widget set up with fields: `community-widgets.settings.yml` gives each `${NAME}` a label,
   help and kind and repairs README YAML; More options, Show YAML; a community widget's settings show its title, cache
   and values; a second copy can have its own values (`NAME_2`); values and Save are checked with the real values;
-  159 of 165 can be added (6 refused with the reason). Live check: `test/community-live.sh`.
+  174 of 182 can be added at c345d5d (8 refused with the reason; 159 of 165 at 0c643aa). Live check: `test/community-live.sh`.
 - ADR-0031 drag and drop: links and groups between groups and Bookmarks widgets, widgets into and out of groups and
   split columns, pages, slides; a finger on the grip drags too; Move to… for touch and keyboard.
 - ADR-0036 (v2.0.0): Glance v0.8.8. A Reddit Search without App authentication is an error on Review (Glance
@@ -286,6 +286,11 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-01: community widgets pin moved to c345d5d (17 new, 15 addable; Google Tasks and FreshRSS Unread refused),
+  fields and repairs in `community-widgets.settings.yml`; `test/community-live.sh` passed for every new variant
+  (ADR-0030 addendum). Branch `chore/community-widgets-c345d5d`. CI on PR #51 found a flaky UI test (passed on
+  re-run): in a community widget's settings, a Title and a Cache change sent within one round trip both start from
+  the same YAML, and the later answer drops the other change (`YamlWidgetSettings.svelte` `setKey`). Not fixed yet.
 - 2026-12-01: found while moving the community widgets pin: a YAML alias without its anchor made the editor's YAML
   reader throw (a hand-edited glance.yml stopped the editor from loading). Fixed in `glanceParse` (`fix/yaml-unresolved-alias`).
 - 2026-12-01: upstream check at the PM's request. Glance: v0.8.8 is still the latest release. The Docker socket proxy's

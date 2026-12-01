@@ -56,6 +56,21 @@ values:
       - portrait
       - landscape
     optional: true
+  ADGUARDHOME_PASSWORD:
+    label: Password
+    help: The password you sign in to AdGuard Home's web page with
+    kind: secret
+    example: example-password
+  ADGUARDHOME_URL:
+    label: AdGuard Home address
+    help: The address you open AdGuard Home at, with its port, like http://192.0.2.2:3000
+    kind: url
+    example: http://192.0.2.2:3000
+  ADGUARDHOME_USERNAME:
+    label: User name
+    help: The user name you sign in to AdGuard Home's web page with
+    kind: text
+    example: admin
   AIR_QUALITY_LAT:
     label: Latitude
     help: Your location's latitude in decimal degrees, like 52.52 (south is negative); the nearest WAQI station is used
@@ -259,6 +274,30 @@ values:
     kind: text
     default: web
     optional: true
+  BIGGER_BOOKMARKS_DESCRIPTION:
+    label: Description
+    help: A line of smaller text under the title; empty for none
+    kind: text
+    example: Code and issues
+    default: ""
+    optional: true
+  BIGGER_BOOKMARKS_ICON:
+    label: Icon
+    help: Like si:github, mdi:camera, di:immich or sh:immich, or an image address; empty for none
+    kind: text
+    example: si:github
+    default: ""
+    optional: true
+  BIGGER_BOOKMARKS_TITLE:
+    label: Link title
+    help: The link's name; more links can be added in the widget's YAML
+    kind: text
+    example: GitHub
+  BIGGER_BOOKMARKS_URL:
+    label: Link address
+    help: Where the link goes, like https://github.com
+    kind: url
+    example: https://github.com
   BLUESKY_FEED_URI:
     label: Bluesky feed
     help: The feed's at:// address (at://did:…/app.bsky.feed.generator/…); only posts with a link card show
@@ -483,6 +522,21 @@ values:
     help: "An API token from DiscoPanel's user page (v2.0.0 or later), for a user with the Read: Servers and Read: Server Config permissions"
     kind: secret
     example: dp_0123456789abcdef0123456789abcdef
+  DOCKHAND_API_TOKEN:
+    label: Dockhand API token
+    help: An API token from Dockhand's Settings → API tokens
+    kind: secret
+    example: dh_0123456789abcdef
+  DOCKHAND_ENV_ID:
+    label: Environment ID
+    help: The environment's number, in the address when the environment is open in Dockhand, like 1
+    kind: number
+    example: "1"
+  DOCKHAND_URL:
+    label: Dockhand address
+    help: The address you open Dockhand at, with its port, like http://192.0.2.2:3002
+    kind: url
+    example: http://192.0.2.2:3002
   DUO_JWT_TOKEN:
     label: Duolingo login token (JWT)
     help: From the Authorization header of any duolingo.com API request in the developer tools; paste only the part after "Bearer ". Renew it if the widget stops working
@@ -493,6 +547,34 @@ values:
     help: A number like 1234567890. Log in on duolingo.com, open the browser's developer tools (F12) → Network and look for an API call that contains it
     kind: number
     example: "1234567890"
+  EARNINGS_COLLAPSE_AFTER:
+    label: Companies before "Show more"
+    help: How many companies each day shows before the list collapses
+    kind: number
+    example: "5"
+    default: "3"
+    optional: true
+  EARNINGS_DAYS:
+    label: Days ahead
+    help: How many days ahead to look for earnings dates
+    kind: number
+    example: "14"
+    default: "7"
+    optional: true
+  EARNINGS_MIN_MARKET_CAP:
+    label: Smallest market cap
+    help: In billions of US dollars, for the day-by-day list; 0 lists every company
+    kind: number
+    example: "50"
+    default: "100"
+    optional: true
+  EARNINGS_WATCHLIST:
+    label: Watchlist
+    help: Stock symbols as Nasdaq lists them, in capitals, separated by commas, no spaces, up to 20; empty for none
+    kind: list
+    example: AAPL,MSFT
+    default: AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA
+    optional: true
   EPIC_ALLOW_COUNTRIES:
     label: Allowed countries
     help: Country codes separated by commas, usually the same as Country
@@ -533,6 +615,124 @@ values:
     help: Session times are shown in this zone, like Europe/Berlin. Use the zone Glance runs in (its TZ setting), or the countdowns are off
     kind: text
     example: Europe/Berlin
+  F1_WEEKEND_LANGUAGE:
+    label: Language
+    help: "The labels' language: en, tr, de, es, fr, pt or it"
+    kind: choice
+    example: de
+    default: en
+    choices:
+      - en
+      - tr
+      - de
+      - es
+      - fr
+      - pt
+      - it
+    optional: true
+  F1_WEEKEND_MAP:
+    label: Map
+    help: "track: the circuit's outline; osm: a street map; none: no map"
+    kind: choice
+    example: osm
+    default: track
+    choices:
+      - track
+      - osm
+      - none
+    optional: true
+  F1_WEEKEND_TIME_FORMAT:
+    label: Time format
+    help: "15:04 for 24-hour times, 3:04 PM for 12-hour; times follow Glance's time zone (its TZ setting)"
+    kind: choice
+    example: "3:04 PM"
+    default: "15:04"
+    choices:
+      - "15:04"
+      - "3:04 PM"
+    optional: true
+  FIGURE_ALT:
+    label: Image description
+    help: Read out by screen readers instead of the image; empty for none
+    kind: text
+    example: A view of the mountains
+    default: ""
+    optional: true
+  FIGURE_CAPTION:
+    label: Caption
+    help: Text under the image; empty for none
+    kind: text
+    example: Last summer
+    default: ""
+    optional: true
+  FIGURE_FRAMELESS:
+    label: No frame
+    help: Leaves out the frame around the image
+    kind: boolean
+    example: "true"
+    default: "false"
+    optional: true
+  FIGURE_IMAGE:
+    label: Image
+    help: The image's address, or a file in Glance's assets folder, like /assets/photo.jpg
+    kind: text
+    example: https://placehold.co/600x400
+  FIGURE_LINK:
+    label: Link
+    help: Where a click on the image goes, like https://example.com; empty for none
+    kind: text
+    example: https://example.com
+    default: ""
+    optional: true
+  FIGURE_PADDING:
+    label: Space around the image
+    help: Leaves a margin between the image and the frame
+    kind: boolean
+    example: "false"
+    default: "true"
+    optional: true
+  FILTERED_REPOS_DAYS:
+    label: Created in the last … days
+    help: Only repositories created in this many days
+    kind: number
+    example: "90"
+    default: "30"
+    optional: true
+  FILTERED_REPOS_LANGUAGE:
+    label: Language
+    help: The repositories' main language, like swift or rust; empty for any
+    kind: text
+    example: swift
+    default: ""
+    optional: true
+  FILTERED_REPOS_LIMIT:
+    label: Repositories shown
+    help: How many to list, up to 100
+    kind: number
+    example: "20"
+    default: "10"
+    optional: true
+  FILTERED_REPOS_MIN_STARS:
+    label: Fewest stars
+    help: Only repositories with at least this many stars
+    kind: number
+    example: "50"
+    default: "5"
+    optional: true
+  FILTERED_REPOS_QUERY:
+    label: More search terms
+    help: Any GitHub search qualifiers, like "server in:description"; empty for none
+    kind: text
+    example: server in:description
+    default: ""
+    optional: true
+  FILTERED_REPOS_TOPIC:
+    label: Topic
+    help: A GitHub topic, like ios; empty for any
+    kind: text
+    example: ios
+    default: ""
+    optional: true
   FOOTBALL_COMPETITION_ID:
     label: Competition ID
     help: The league's number on football-data.org, from the list at api.football-data.org/v4/competitions
@@ -543,6 +743,51 @@ values:
     help: Sent to you by e-mail when you register at football-data.org/client/register
     kind: secret
     example: 0123456789abcdef0123456789abcdef
+  FOOTBALL_ESPN_LANGUAGE:
+    label: Language
+    help: "The labels' language: en, tr, de, es, fr, pt or it"
+    kind: choice
+    example: de
+    default: en
+    choices:
+      - en
+      - tr
+      - de
+      - es
+      - fr
+      - pt
+      - it
+    optional: true
+  FOOTBALL_ESPN_NEXT_COUNT:
+    label: Upcoming matches
+    help: How many upcoming matches to show
+    kind: number
+    example: "6"
+    default: "4"
+    optional: true
+  FOOTBALL_ESPN_RESULT_COUNT:
+    label: Recent results
+    help: How many recent results to show
+    kind: number
+    example: "3"
+    default: "5"
+    optional: true
+  FOOTBALL_ESPN_TEAM_ID:
+    label: ESPN team number
+    help: On espn.com, the number after /id/ in the team's address, like 359 for Arsenal (espn.com/soccer/team/_/id/359/arsenal)
+    kind: number
+    example: "359"
+    extract: (?:^|/)id/(\d+)
+  FOOTBALL_ESPN_TIME_FORMAT:
+    label: Time format
+    help: "15:04 for 24-hour times, 3:04 PM for 12-hour; times follow Glance's time zone (its TZ setting)"
+    kind: choice
+    example: "3:04 PM"
+    default: "15:04"
+    choices:
+      - "15:04"
+      - "3:04 PM"
+    optional: true
   FOOTBALL_FIXTURES_TEAM_ID:
     label: Team ID
     help: Your team's number on football-data.org (see football-data.org/coverage)
@@ -565,6 +810,12 @@ values:
     help: Like 192.0.2.10:3000, without http:// (the widget adds it) and no slash at the end
     kind: host
     example: 192.0.2.10:3000
+  FPL_TEAM_ID:
+    label: FPL team ID
+    help: The number after /entry/ in your team's address on fantasy.premierleague.com, like 1234567
+    kind: number
+    example: "1234567"
+    extract: (?:^|/)entry/(\d+)
   FRED_API_KEY:
     label: FRED API key
     help: A free key from fred.stlouisfed.org/docs/api/api_key.html
@@ -1270,6 +1521,73 @@ values:
     help: Like http://192.0.2.10:7481, no slash at the end
     kind: url
     example: http://192.0.2.10:7481
+  MEMOS_PAGE_SIZE:
+    label: Memos shown
+    help: How many of the latest memos to list
+    kind: number
+    example: "10"
+    default: "5"
+    optional: true
+  MEMOS_TOKEN:
+    label: Memos access token
+    help: A token from Memos' Settings → Access Tokens → Create; best a separate one for Glance
+    kind: secret
+    example: eyJhbGciOiJIUzI1NiJ9.example
+  MEMOS_URL:
+    label: Memos address
+    help: The address you open Memos at, with its port, like http://192.0.2.2:5230
+    kind: url
+    example: http://192.0.2.2:5230
+  MIKROTIK_ALLOW_INSECURE:
+    label: Accept a self-signed certificate
+    help: Leave on for the self-signed certificate the README's setup makes; turn off with a trusted one
+    kind: boolean
+    example: "false"
+    default: "true"
+    optional: true
+  MIKROTIK_PASS:
+    label: Password
+    help: The password of the read-only user made for Glance on the router
+    kind: secret
+    example: example-password
+  MIKROTIK_SHOW_CLIENTS:
+    label: Show clients
+    help: Shows how many DHCP leases and Wi-Fi clients there are
+    kind: boolean
+    example: "false"
+    default: "true"
+    optional: true
+  MIKROTIK_SHOW_PORTS:
+    label: Show ports
+    help: Shows the router's Ethernet and SFP ports
+    kind: boolean
+    example: "false"
+    default: "true"
+    optional: true
+  MIKROTIK_SHOW_UPDATES:
+    label: Show updates
+    help: Says when a new RouterOS version is out (the router must run check-for-updates)
+    kind: boolean
+    example: "false"
+    default: "true"
+    optional: true
+  MIKROTIK_URL:
+    label: Router address
+    help: The router's www-ssl address with its port, like https://192.168.88.1:3443
+    kind: url
+    example: https://192.168.88.1:3443
+  MIKROTIK_USER:
+    label: User name
+    help: The read-only user made for Glance on the router
+    kind: text
+    example: glance
+  MIKROTIK_WAN:
+    label: WAN interface
+    help: The interface that goes to the internet, for its traffic and address, like ether1; empty to leave out
+    kind: text
+    example: sfp1
+    default: ether1
+    optional: true
   MSH_COMPACT:
     label: Compact layout
     help: Turn off for a more spread-out layout
@@ -1822,6 +2140,21 @@ values:
     help: "Like 192.0.2.11:8006 or pve.example.com:8006: no https:// (the widget adds it), no slash at the end"
     kind: host
     example: 192.0.2.11:8006
+  PVE_INFLUXDB_BUCKET:
+    label: Bucket
+    help: The InfluxDB bucket Proxmox VE writes its metrics to
+    kind: text
+    example: proxmox_ve_metrics
+  PVE_INFLUXDB_TOKEN:
+    label: InfluxDB token
+    help: A read-only API token for that bucket, from InfluxDB's Load Data → API Tokens
+    kind: secret
+    example: example-token==
+  PVE_INFLUXDB_URL:
+    label: InfluxDB address
+    help: The InfluxDB 2 server's address with its port, like http://192.0.2.10:8086
+    kind: url
+    example: http://192.0.2.10:8086
   QBITTORRENT_IP:
     label: qBittorrent host and port
     help: "Like 192.0.2.10:8080: no http:// (the widget adds it), no slash at the end"
@@ -2039,6 +2372,55 @@ values:
     help: Your time zone as Region/City, like Europe/Berlin
     kind: text
     example: Europe/Berlin
+  SOCHAIN_ADDRESS:
+    label: Wallet address
+    help: The address to show; more wallets can be added in the widget's YAML
+    kind: text
+    example: 3853bSxupMjvxEYfwGDGAaLZhTKxB2vEVC
+  SOCHAIN_API_KEY:
+    label: SoChain API key
+    help: Optional, for more than 2,500 lookups a day; from a free account at sochain.com/dashboard
+    kind: secret
+    example: example-key
+    default: ""
+    optional: true
+  SOCHAIN_LABEL:
+    label: Label
+    help: Shown instead of the network's name; empty for the network
+    kind: text
+    example: Savings
+    default: ""
+    optional: true
+  SOCHAIN_NETWORK:
+    label: Network
+    help: "BTC, LTC, DOGE or ZEC; a testnet: BTCTEST, LTCTEST, DOGETEST or ZECTEST"
+    kind: choice
+    example: BTC
+    choices:
+      - BTC
+      - LTC
+      - DOGE
+      - ZEC
+      - BTCTEST
+      - LTCTEST
+      - DOGETEST
+      - ZECTEST
+  SOLIDPING_ORG:
+    label: Organization
+    help: The part after /orgs/ in the dashboard's address; default on a new self-hosted server
+    kind: text
+    example: default
+    extract: (?:^|/)orgs/([^/?#]+)
+  SOLIDPING_TOKEN:
+    label: SolidPing token
+    help: A personal access token from the dashboard's Account → Tokens
+    kind: secret
+    example: example-token
+  SOLIDPING_URL:
+    label: SolidPing address
+    help: Your SolidPing server, like https://solidping.example.com, or https://solidping.io for the hosted one
+    kind: url
+    example: https://solidping.io
   SONARR_API_KEY:
     label: Sonarr API key
     help: Sonarr → Settings → General → Security → API Key
@@ -2297,6 +2679,37 @@ values:
     help: "[] for all lines, or line names in square brackets separated by commas, like [jubilee, elizabeth]. Names: bakerloo, central, circle, district, hammersmith-city, jubilee, metropolitan, northern, piccadilly, victoria, waterloo-city, elizabeth, liberty, lioness, mildmay, suffragette, weaver, windrush"
     kind: list
     default: "[]"
+    optional: true
+  THINGPORT_API_KEY:
+    label: Thingport API token
+    help: "In Thingport: your avatar → Profile → Generate next to API token (shown only once)"
+    kind: secret
+    example: example-token
+  THINGPORT_AUTHORS_LIMIT:
+    label: Authors shown
+    help: How many authors to list
+    kind: number
+    example: "5"
+    default: "10"
+    optional: true
+  THINGPORT_TIMEZONE:
+    label: Time zone
+    help: The zone days are counted in, like Europe/Berlin; usually the same as Glance's TZ setting
+    kind: text
+    example: Europe/Berlin
+    default: UTC
+    optional: true
+  THINGPORT_URL:
+    label: Thingport address
+    help: The address you open Thingport at, like http://192.0.2.2:3000
+    kind: url
+    example: http://192.0.2.2:3000
+  THINGPORT_WEEKS:
+    label: Weeks shown
+    help: 26 suits a small column, 52 a full one
+    kind: number
+    example: "52"
+    default: "26"
     optional: true
   TMDB_API_KEY:
     label: TMDB API key
@@ -2672,6 +3085,9 @@ values:
     default: https://www.youtube-nocookie.com/embed/
     optional: true
 widgets:
+  adguard-home:
+    variants:
+      - name: AdGuard Home
   air-quality:
     variants:
       - name: Air quality
@@ -2828,6 +3244,22 @@ widgets:
           - find: "# password: ${BESZEL_PASSWORD}"
             replace: 'password: "${BESZEL_PASSWORD}"'
             count: 1
+  bigger-bookmarks:
+    variants:
+      - name: Bigger Bookmarks
+        rewrite:
+          - find: |2-
+                    - title: Title
+                      url: https://example.com/
+                      icon: si:github
+                      description: Description
+            replace: |2-
+                    - title: "${BIGGER_BOOKMARKS_TITLE}"
+                      url: "${BIGGER_BOOKMARKS_URL}"
+                      icon: "${BIGGER_BOOKMARKS_ICON}"
+                      description: "${BIGGER_BOOKMARKS_DESCRIPTION}"
+            count: 1
+      - refuse: "This copy reuses the first one's template through a YAML anchor; add Bigger Bookmarks again instead."
   calibre-web-stats:
     variants:
       - name: Library stats
@@ -2891,6 +3323,27 @@ widgets:
                       | withAllowInsecure true
                       | withHeader "Authorization" (print "Bearer " $apiKey)
             count: 1
+  crypto-wallet-balance-sochain:
+    variants:
+      - name: Wallet balance
+        rewrite:
+          - find: |2-
+                  # Optional: a SoChain API key, for more than 2,500 lookups a day. See below.
+                  # api-key: <your key>
+                  wallets:
+                    - label: Savings
+                      network: BTC
+                      address: 3853bSxupMjvxEYfwGDGAaLZhTKxB2vEVC
+                    - label: Tips
+                      network: DOGE
+                      address: DH5yaieqoZN36fDVciNyRueRGvGLR3mr7L
+            replace: |2-
+                  api-key: "${SOCHAIN_API_KEY}"
+                  wallets:
+                    - label: "${SOCHAIN_LABEL}"
+                      network: ${SOCHAIN_NETWORK}
+                      address: ${SOCHAIN_ADDRESS}
+            count: 1
   cryptopanic-news:
     variants:
       - rewrite:
@@ -2930,6 +3383,24 @@ widgets:
   docker-swarm:
     variants:
       - refuse: Needs a Docker socket proxy container next to Glance and glance labels on your Swarm services, which can't be set up with fields.
+  dockhand:
+    variants:
+      - name: Dockhand
+  earnings-calendar:
+    variants:
+      - rewrite:
+          - find: "watchlist: AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA"
+            replace: 'watchlist: "${EARNINGS_WATCHLIST}"'
+            count: 1
+          - find: "days: 7"
+            replace: "days: ${EARNINGS_DAYS}"
+            count: 1
+          - find: "min-market-cap: 100"
+            replace: "min-market-cap: ${EARNINGS_MIN_MARKET_CAP}"
+            count: 1
+          - find: "collapse-after: 3"
+            replace: "collapse-after: ${EARNINGS_COLLAPSE_AFTER}"
+            count: 1
   epic-free-widget:
     variants:
       - rewrite:
@@ -2951,6 +3422,51 @@ widgets:
           - find: 'cities: ""'
             replace: 'cities: "${EVENTIM_CITIES}"'
             count: 1
+  figure-card:
+    variants:
+      - name: Figure Card
+        rewrite:
+          - find: |2-
+                  src: https://placehold.co/600x400
+                  alt: Example alt
+                  url: https://example.com/
+            replace: |2-
+                  src: "${FIGURE_IMAGE}"
+                  alt: "${FIGURE_ALT}"
+                  url: "${FIGURE_LINK}"
+            count: 1
+          - find: "caption: Example caption"
+            replace: 'caption: "${FIGURE_CAPTION}"'
+            count: 1
+          - find: |2-
+                  frameless: false
+                  padding: true
+            replace: |2-
+                  frameless: ${FIGURE_FRAMELESS}
+                  padding: ${FIGURE_PADDING}
+            count: 1
+  filtered-github-repos:
+    variants:
+      - name: Filtered GitHub Repos
+        rewrite:
+          - find: "title: Rising Swift Repos"
+            replace: "title: Rising GitHub Repos"
+            count: 1
+          - find: |2-
+                  language: swift
+                  # topic: ios
+                  # query: "server in:description"
+                  days: 30
+                  min-stars: 5
+                  limit: 10
+            replace: |2-
+                  language: "${FILTERED_REPOS_LANGUAGE}"
+                  topic: "${FILTERED_REPOS_TOPIC}"
+                  query: "${FILTERED_REPOS_QUERY}"
+                  days: ${FILTERED_REPOS_DAYS}
+                  min-stars: ${FILTERED_REPOS_MIN_STARS}
+                  limit: ${FILTERED_REPOS_LIMIT}
+            count: 1
   football-fixtures:
     variants:
       - rewrite:
@@ -2968,6 +3484,52 @@ widgets:
             count: 1
           - find: ${TEAM_ID}
             replace: ${FOOTBALL_TABLE_TEAM_ID}
+            count: 1
+  football-team-fixtures:
+    variants:
+      - name: Football Team Fixtures
+        rewrite:
+          - find: "title: Beşiktaş"
+            replace: "title: Fixtures"
+            count: 1
+          - find: "team-id: 1895 "
+            replace: "team-id: ${FOOTBALL_ESPN_TEAM_ID} "
+            count: 1
+          - find: "language: en "
+            replace: "language: ${FOOTBALL_ESPN_LANGUAGE} "
+            count: 1
+          - find: |2-
+                  next-count: 4
+                  result-count: 5
+                  # time-format: "15:04"   # Go layout, e.g. "3:04 PM"
+            replace: |2-
+                  next-count: ${FOOTBALL_ESPN_NEXT_COUNT}
+                  result-count: ${FOOTBALL_ESPN_RESULT_COUNT}
+                  time-format: "${FOOTBALL_ESPN_TIME_FORMAT}"
+            count: 1
+  formula1-weekend-map:
+    variants:
+      - rewrite:
+          - find: "language: en "
+            replace: "language: ${F1_WEEKEND_LANGUAGE} "
+            count: 1
+          - find: "map: track "
+            replace: "map: ${F1_WEEKEND_MAP} "
+            count: 1
+          - find: '# time-format: "15:04"   # Go layout, e.g. "3:04 PM"'
+            replace: 'time-format: "${F1_WEEKEND_TIME_FORMAT}"'
+            count: 1
+      - rewrite:
+          - find: "language: en "
+            replace: "language: ${F1_WEEKEND_LANGUAGE} "
+            count: 1
+      - rewrite:
+          - find: "language: en "
+            replace: "language: ${F1_WEEKEND_LANGUAGE} "
+            count: 1
+      - rewrite:
+          - find: "language: en "
+            replace: "language: ${F1_WEEKEND_LANGUAGE} "
             count: 1
   formula1-widgets:
     variants:
@@ -2987,6 +3549,12 @@ widgets:
           - find: timezone=Europe/London
             replace: timezone=${F1_TIMEZONE}
             count: 1
+  fpl-team-rank:
+    variants:
+      - name: FPL Team Rank
+  freshrss-unread:
+    variants:
+      - refuse: "Needs an API token fetched by hand with a curl command, which the editor can't do."
   frigate-stats:
     variants:
       - rewrite:
@@ -3110,6 +3678,10 @@ widgets:
   google-calendar-list:
     variants:
       - refuse: Needs a Google sign-in done by hand (a browser address and a curl command) to get a refresh token, which the editor can't do.
+  google-tasks:
+    variants:
+      - refuse: "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
+      - refuse: "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
   gotify-notifications:
     variants:
       - rewrite:
@@ -3413,6 +3985,33 @@ widgets:
           - find: "items: 10"
             replace: "items: ${MEDIATRACKER_ITEMS}"
             count: 1
+  memos-latest:
+    variants:
+      - name: Memos Latest
+        rewrite:
+          - find: "pageSize: 5"
+            replace: "pageSize: ${MEMOS_PAGE_SIZE}"
+            count: 1
+  mikrotik:
+    needs: "The router needs a read-only user and the www-ssl service, set up with the commands on the widget's page."
+    variants:
+      - name: MikroTik
+        rewrite:
+          - find: |2-
+                  show-ports: true      # set of physical ports (Ether/SFP)
+                  show-clients: true    # DHCP lease and Wi-Fi client count
+                  show-updates: true    # notification of a new RouterOS version (the router needs to run check-for-updates)
+            replace: |2-
+                  show-ports: ${MIKROTIK_SHOW_PORTS}      # set of physical ports (Ether/SFP)
+                  show-clients: ${MIKROTIK_SHOW_CLIENTS}    # DHCP lease and Wi-Fi client count
+                  show-updates: ${MIKROTIK_SHOW_UPDATES}    # notification of a new RouterOS version (the router needs to run check-for-updates)
+            count: 1
+          - find: "allow-insecure: true "
+            replace: "allow-insecure: ${MIKROTIK_ALLOW_INSECURE} "
+            count: 1
+          - find: "wan: ether1 "
+            replace: 'wan: "${MIKROTIK_WAN}" '
+            count: 1
   minecraft-server:
     needs: The Minecraft server must be reachable from the internet, because its status comes from the public mcstatus.io service.
     variants:
@@ -3664,6 +4263,30 @@ widgets:
           - find: "disk_graph: true"
             replace: "disk_graph: ${PROXMOX_DISK_GRAPH}"
             count: 1
+  proxmox-ve-influxdb-stats:
+    needs: Proxmox VE must send its metrics to an InfluxDB 2 bucket (Datacenter → Metric Server → Add → InfluxDB).
+    variants:
+      - name: Proxmox VE InfluxDB Stats
+        rewrite:
+          - find: "${INFLUXDB_URL}"
+            replace: "${PVE_INFLUXDB_URL}"
+            count: 1
+          - find: "${INFLUXDB_TOKEN}"
+            replace: "${PVE_INFLUXDB_TOKEN}"
+            count: 1
+          - find: "${INFLUXDB_BUCKET}"
+            replace: "${PVE_INFLUXDB_BUCKET}"
+            count: 1
+          - find: |2
+                options:
+                  pve-node-01-name: "Proxmox VE 01"
+                  pve-node-01-disk-1: "rpool-local"
+                  pve-node-01-disk-2: "rpool-sda"
+                  pve-node-02-name: "Proxmox VE 02"
+                  pve-node-02-disk-1: "rpool-sda"
+                  pve-node-02-disk-2: "rpool-nvme0n1"
+            replace: ""
+            count: 1
   proxmox-ve-nodes:
     variants:
       - name: Nodes
@@ -3827,6 +4450,9 @@ widgets:
           - find: tz=Asia%2FHo_Chi_Minh
             replace: tz=${SHOULDIDEPLOY_TIMEZONE}
             count: 1
+  solidping:
+    variants:
+      - name: SolidPing
   speedtest-tracker:
     variants:
       - rewrite:
@@ -4065,6 +4691,23 @@ widgets:
           - find: "# allow-insecure: true"
             replace: "allow-insecure: ${TERMIX_ALLOW_INSECURE}"
             count: 1
+  thingport:
+    variants:
+      - null
+      - null
+      - null
+      - rewrite:
+          - find: "limit: 10"
+            replace: "limit: ${THINGPORT_AUTHORS_LIMIT}"
+            count: 1
+      - rewrite:
+          - find: "weeks: 26"
+            replace: "weeks: ${THINGPORT_WEEKS}"
+            count: 1
+          - find: "timezone: UTC"
+            replace: "timezone: ${THINGPORT_TIMEZONE}"
+            count: 1
+      - null
   time-bar:
     needs: Glance's container needs its time zone set (TZ, like Europe/Berlin), or the bars follow UTC.
   todoist-tasks:

@@ -286,6 +286,9 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-01: CI's random-edit property test (seed 924775758) found a writer bug: a widget moved into a new page,
+  with a new text starting with a line break, made Save rewrite glance.yml and drop its comments. Fixed in `shift`
+  (`fix/writer-blank-line-shift`).
 - 2026-12-01: community widgets pin moved to c345d5d (17 new, 15 addable; Google Tasks and FreshRSS Unread refused),
   fields and repairs in `community-widgets.settings.yml`; `test/community-live.sh` passed for every new variant
   (ADR-0030 addendum). Branch `chore/community-widgets-c345d5d`. CI on PR #51 found a flaky UI test (passed on

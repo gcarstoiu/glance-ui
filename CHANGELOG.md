@@ -4,6 +4,9 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Fixed
+- **Comments in glance.yml are kept** when a widget moves to a new page while one of its texts starts with a line
+  break. Before, Save rewrote the whole file and Review said its comments were lost.
 
 ## [2.1.0] - 2026-12-01
 ### Added

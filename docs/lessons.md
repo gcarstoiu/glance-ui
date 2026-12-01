@@ -335,3 +335,9 @@ overwrites labels with map values. **Do:** treat source reading as a hypothesis 
   stopped the editor from loading; Glance v0.8.8 refuses the file (`unknown anchor 'name' referenced`). Found through a
   community widget README that splits a template's anchor and its alias across two blocks. **Do:** read YAML only
   through `glanceParse`, which reports both as errors.
+
+## Lines of only spaces (2026-12-01, found by the property test)
+- The yaml library writes a block scalar's empty line with the block's indentation (`|-` then a line of spaces). The
+  writer's `shift` left such lines where they were when moving text left (`indentOf` gives -1 for them), so a widget
+  moved into a new page could carry an empty line deeper than its text; YAML refuses that, and the self-check fell back
+  to rewriting the file. **Do:** treat a spaces-only line's whole length as its indentation.

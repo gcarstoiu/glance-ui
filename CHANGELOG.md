@@ -4,6 +4,10 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Added
+- **Google Tasks and FreshRSS Unread can be added** in Add widget → Community. Each needs a token fetched once by
+  hand, as the widget's page shows; it goes into a field.
+
 ### Fixed
 - **Comments in glance.yml are kept** when a widget moves to a new page while one of its texts starts with a line
   break. Before, Save rewrote the whole file and Review said its comments were lost.

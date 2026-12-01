@@ -160,7 +160,26 @@
 - **Not checked:** each widget with its real service; whether any of the new services can't run under a sub-path
   (ADR-0032 `origin`), so no new field has `origin`.
 
+## A token fetched by hand, in a field (2026-12-01)
+- The PM decided that **Google Tasks** and **FreshRSS Unread** can be added after all: the token the user fetches by
+  hand once goes into a field like any other value. The widget's `needs` sentence and the field's help point at the
+  widget's page for the steps.
+  - FreshRSS Unread: `FRESHRSS_API_TOKEN` (everything after `Auth=` in FreshRSS's answer to the README's curl
+    command; valid until the API password changes). `FRESHRSS_URL` is shared with FreshRSS's other widget.
+  - Google Tasks: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` from the `token.json` Google's
+    Python quickstart saves; the widget swaps the refresh token for an access token itself on each fetch, so the
+    values last (a Google app in Testing ends the refresh token after seven days: in the field's help). Its list,
+    "Show more" count and notes switch became optional fields. The group example is addable too (its anchors are
+    inside its own YAML); its second tab needs `GOOGLE_TASKS_WORK_LIST_ID`.
+- The rule still refuses the other widgets in the same position (Google Calendar List, Beszel Metrics, Spotify
+  Player; Spotify Now Playing also needs a hosted script) until the PM decides otherwise. **Result:** 176 of 182.
+- **Tested:** the snapshot script checks all three variants with the pinned Glance; `test/community-live.sh` on the
+  image for both widgets (see the PR).
+- **Not checked:** either widget with a real FreshRSS or Google account.
+
 ## Decision record
 2026-10-26, PM via chat: chose the recommended answer to all four questions: values in `.env`; optional settings
 as fields under More options; values, title and cache in the settings panel; a second copy asks for the same or its own
 values.
+
+2026-12-01, PM via chat: Google Tasks and FreshRSS Unread addable, the token fetched by hand pasted into a field.

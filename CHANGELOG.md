@@ -4,6 +4,13 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Added
+- **15 more community widgets** in Add widget → Community, set up with fields: AdGuard Home, Bigger Bookmarks,
+  Crypto wallet balance (SoChain), Dockhand, Earnings Calendar, Figure Card, Filtered GitHub Repos, Football Team
+  Fixtures, Formula 1 Weekend Map, FPL Team Rank, Memos Latest, MikroTik, Proxmox VE InfluxDB Stats, SolidPing and
+  Thingport. Google Tasks and FreshRSS Unread are listed but can't be added: each needs a sign-in or a token fetched
+  by hand.
+
 ### Changed
 - **The editor runs on Node.js 24.23.0** (was 24.21.0), with two security releases since.
 

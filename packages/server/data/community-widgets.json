@@ -1,7 +1,7 @@
 {
  "source": "glanceapp/community-widgets",
  "license": "CC0-1.0",
- "commit": "0c643aa3e0b8963b132090ead5d58f8967fbd9fe",
+ "commit": "c345d5d8ee925157bcf3627c1ac1269b4ef0e53e",
  "glance": "v0.8.8",
  "values": {
   "ABS_LIBRARY": {
@@ -61,6 +61,24 @@
     "landscape"
    ],
    "optional": true
+  },
+  "ADGUARDHOME_PASSWORD": {
+   "label": "Password",
+   "help": "The password you sign in to AdGuard Home's web page with",
+   "kind": "secret",
+   "example": "example-password"
+  },
+  "ADGUARDHOME_URL": {
+   "label": "AdGuard Home address",
+   "help": "The address you open AdGuard Home at, with its port, like http://192.0.2.2:3000",
+   "kind": "url",
+   "example": "http://192.0.2.2:3000"
+  },
+  "ADGUARDHOME_USERNAME": {
+   "label": "User name",
+   "help": "The user name you sign in to AdGuard Home's web page with",
+   "kind": "text",
+   "example": "admin"
   },
   "AIR_QUALITY_LAT": {
    "label": "Latitude",
@@ -300,6 +318,34 @@
    "kind": "text",
    "default": "web",
    "optional": true
+  },
+  "BIGGER_BOOKMARKS_DESCRIPTION": {
+   "label": "Description",
+   "help": "A line of smaller text under the title; empty for none",
+   "kind": "text",
+   "example": "Code and issues",
+   "default": "",
+   "optional": true
+  },
+  "BIGGER_BOOKMARKS_ICON": {
+   "label": "Icon",
+   "help": "Like si:github, mdi:camera, di:immich or sh:immich, or an image address; empty for none",
+   "kind": "text",
+   "example": "si:github",
+   "default": "",
+   "optional": true
+  },
+  "BIGGER_BOOKMARKS_TITLE": {
+   "label": "Link title",
+   "help": "The link's name; more links can be added in the widget's YAML",
+   "kind": "text",
+   "example": "GitHub"
+  },
+  "BIGGER_BOOKMARKS_URL": {
+   "label": "Link address",
+   "help": "Where the link goes, like https://github.com",
+   "kind": "url",
+   "example": "https://github.com"
   },
   "BLUESKY_FEED_URI": {
    "label": "Bluesky feed",
@@ -563,6 +609,24 @@
    "kind": "secret",
    "example": "dp_0123456789abcdef0123456789abcdef"
   },
+  "DOCKHAND_API_TOKEN": {
+   "label": "Dockhand API token",
+   "help": "An API token from Dockhand's Settings → API tokens",
+   "kind": "secret",
+   "example": "dh_0123456789abcdef"
+  },
+  "DOCKHAND_ENV_ID": {
+   "label": "Environment ID",
+   "help": "The environment's number, in the address when the environment is open in Dockhand, like 1",
+   "kind": "number",
+   "example": "1"
+  },
+  "DOCKHAND_URL": {
+   "label": "Dockhand address",
+   "help": "The address you open Dockhand at, with its port, like http://192.0.2.2:3002",
+   "kind": "url",
+   "example": "http://192.0.2.2:3002"
+  },
   "DUO_JWT_TOKEN": {
    "label": "Duolingo login token (JWT)",
    "help": "From the Authorization header of any duolingo.com API request in the developer tools; paste only the part after \"Bearer \". Renew it if the widget stops working",
@@ -574,6 +638,38 @@
    "help": "A number like 1234567890. Log in on duolingo.com, open the browser's developer tools (F12) → Network and look for an API call that contains it",
    "kind": "number",
    "example": "1234567890"
+  },
+  "EARNINGS_COLLAPSE_AFTER": {
+   "label": "Companies before \"Show more\"",
+   "help": "How many companies each day shows before the list collapses",
+   "kind": "number",
+   "example": "5",
+   "default": "3",
+   "optional": true
+  },
+  "EARNINGS_DAYS": {
+   "label": "Days ahead",
+   "help": "How many days ahead to look for earnings dates",
+   "kind": "number",
+   "example": "14",
+   "default": "7",
+   "optional": true
+  },
+  "EARNINGS_MIN_MARKET_CAP": {
+   "label": "Smallest market cap",
+   "help": "In billions of US dollars, for the day-by-day list; 0 lists every company",
+   "kind": "number",
+   "example": "50",
+   "default": "100",
+   "optional": true
+  },
+  "EARNINGS_WATCHLIST": {
+   "label": "Watchlist",
+   "help": "Stock symbols as Nasdaq lists them, in capitals, separated by commas, no spaces, up to 20; empty for none",
+   "kind": "list",
+   "example": "AAPL,MSFT",
+   "default": "AAPL,MSFT,NVDA,AMZN,GOOGL,META,TSLA",
+   "optional": true
   },
   "EPIC_ALLOW_COUNTRIES": {
    "label": "Allowed countries",
@@ -621,6 +717,142 @@
    "kind": "text",
    "example": "Europe/Berlin"
   },
+  "F1_WEEKEND_LANGUAGE": {
+   "label": "Language",
+   "help": "The labels' language: en, tr, de, es, fr, pt or it",
+   "kind": "choice",
+   "example": "de",
+   "default": "en",
+   "choices": [
+    "en",
+    "tr",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "it"
+   ],
+   "optional": true
+  },
+  "F1_WEEKEND_MAP": {
+   "label": "Map",
+   "help": "track: the circuit's outline; osm: a street map; none: no map",
+   "kind": "choice",
+   "example": "osm",
+   "default": "track",
+   "choices": [
+    "track",
+    "osm",
+    "none"
+   ],
+   "optional": true
+  },
+  "F1_WEEKEND_TIME_FORMAT": {
+   "label": "Time format",
+   "help": "15:04 for 24-hour times, 3:04 PM for 12-hour; times follow Glance's time zone (its TZ setting)",
+   "kind": "choice",
+   "example": "3:04 PM",
+   "default": "15:04",
+   "choices": [
+    "15:04",
+    "3:04 PM"
+   ],
+   "optional": true
+  },
+  "FIGURE_ALT": {
+   "label": "Image description",
+   "help": "Read out by screen readers instead of the image; empty for none",
+   "kind": "text",
+   "example": "A view of the mountains",
+   "default": "",
+   "optional": true
+  },
+  "FIGURE_CAPTION": {
+   "label": "Caption",
+   "help": "Text under the image; empty for none",
+   "kind": "text",
+   "example": "Last summer",
+   "default": "",
+   "optional": true
+  },
+  "FIGURE_FRAMELESS": {
+   "label": "No frame",
+   "help": "Leaves out the frame around the image",
+   "kind": "boolean",
+   "example": "true",
+   "default": "false",
+   "optional": true
+  },
+  "FIGURE_IMAGE": {
+   "label": "Image",
+   "help": "The image's address, or a file in Glance's assets folder, like /assets/photo.jpg",
+   "kind": "text",
+   "example": "https://placehold.co/600x400"
+  },
+  "FIGURE_LINK": {
+   "label": "Link",
+   "help": "Where a click on the image goes, like https://example.com; empty for none",
+   "kind": "text",
+   "example": "https://example.com",
+   "default": "",
+   "optional": true
+  },
+  "FIGURE_PADDING": {
+   "label": "Space around the image",
+   "help": "Leaves a margin between the image and the frame",
+   "kind": "boolean",
+   "example": "false",
+   "default": "true",
+   "optional": true
+  },
+  "FILTERED_REPOS_DAYS": {
+   "label": "Created in the last … days",
+   "help": "Only repositories created in this many days",
+   "kind": "number",
+   "example": "90",
+   "default": "30",
+   "optional": true
+  },
+  "FILTERED_REPOS_LANGUAGE": {
+   "label": "Language",
+   "help": "The repositories' main language, like swift or rust; empty for any",
+   "kind": "text",
+   "example": "swift",
+   "default": "",
+   "optional": true
+  },
+  "FILTERED_REPOS_LIMIT": {
+   "label": "Repositories shown",
+   "help": "How many to list, up to 100",
+   "kind": "number",
+   "example": "20",
+   "default": "10",
+   "optional": true
+  },
+  "FILTERED_REPOS_MIN_STARS": {
+   "label": "Fewest stars",
+   "help": "Only repositories with at least this many stars",
+   "kind": "number",
+   "example": "50",
+   "default": "5",
+   "optional": true
+  },
+  "FILTERED_REPOS_QUERY": {
+   "label": "More search terms",
+   "help": "Any GitHub search qualifiers, like \"server in:description\"; empty for none",
+   "kind": "text",
+   "example": "server in:description",
+   "default": "",
+   "optional": true
+  },
+  "FILTERED_REPOS_TOPIC": {
+   "label": "Topic",
+   "help": "A GitHub topic, like ios; empty for any",
+   "kind": "text",
+   "example": "ios",
+   "default": "",
+   "optional": true
+  },
   "FOOTBALL_COMPETITION_ID": {
    "label": "Competition ID",
    "help": "The league's number on football-data.org, from the list at api.football-data.org/v4/competitions",
@@ -632,6 +864,58 @@
    "help": "Sent to you by e-mail when you register at football-data.org/client/register",
    "kind": "secret",
    "example": "0123456789abcdef0123456789abcdef"
+  },
+  "FOOTBALL_ESPN_LANGUAGE": {
+   "label": "Language",
+   "help": "The labels' language: en, tr, de, es, fr, pt or it",
+   "kind": "choice",
+   "example": "de",
+   "default": "en",
+   "choices": [
+    "en",
+    "tr",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "it"
+   ],
+   "optional": true
+  },
+  "FOOTBALL_ESPN_NEXT_COUNT": {
+   "label": "Upcoming matches",
+   "help": "How many upcoming matches to show",
+   "kind": "number",
+   "example": "6",
+   "default": "4",
+   "optional": true
+  },
+  "FOOTBALL_ESPN_RESULT_COUNT": {
+   "label": "Recent results",
+   "help": "How many recent results to show",
+   "kind": "number",
+   "example": "3",
+   "default": "5",
+   "optional": true
+  },
+  "FOOTBALL_ESPN_TEAM_ID": {
+   "label": "ESPN team number",
+   "help": "On espn.com, the number after /id/ in the team's address, like 359 for Arsenal (espn.com/soccer/team/_/id/359/arsenal)",
+   "kind": "number",
+   "example": "359",
+   "extract": "(?:^|/)id/(\\d+)"
+  },
+  "FOOTBALL_ESPN_TIME_FORMAT": {
+   "label": "Time format",
+   "help": "15:04 for 24-hour times, 3:04 PM for 12-hour; times follow Glance's time zone (its TZ setting)",
+   "kind": "choice",
+   "example": "3:04 PM",
+   "default": "15:04",
+   "choices": [
+    "15:04",
+    "3:04 PM"
+   ],
+   "optional": true
   },
   "FOOTBALL_FIXTURES_TEAM_ID": {
    "label": "Team ID",
@@ -658,6 +942,13 @@
    "help": "Like 192.0.2.10:3000, without http:// (the widget adds it) and no slash at the end",
    "kind": "host",
    "example": "192.0.2.10:3000"
+  },
+  "FPL_TEAM_ID": {
+   "label": "FPL team ID",
+   "help": "The number after /entry/ in your team's address on fantasy.premierleague.com, like 1234567",
+   "kind": "number",
+   "example": "1234567",
+   "extract": "(?:^|/)entry/(\\d+)"
   },
   "FRED_API_KEY": {
    "label": "FRED API key",
@@ -1493,6 +1784,84 @@
    "kind": "url",
    "example": "http://192.0.2.10:7481"
   },
+  "MEMOS_PAGE_SIZE": {
+   "label": "Memos shown",
+   "help": "How many of the latest memos to list",
+   "kind": "number",
+   "example": "10",
+   "default": "5",
+   "optional": true
+  },
+  "MEMOS_TOKEN": {
+   "label": "Memos access token",
+   "help": "A token from Memos' Settings → Access Tokens → Create; best a separate one for Glance",
+   "kind": "secret",
+   "example": "eyJhbGciOiJIUzI1NiJ9.example"
+  },
+  "MEMOS_URL": {
+   "label": "Memos address",
+   "help": "The address you open Memos at, with its port, like http://192.0.2.2:5230",
+   "kind": "url",
+   "example": "http://192.0.2.2:5230"
+  },
+  "MIKROTIK_ALLOW_INSECURE": {
+   "label": "Accept a self-signed certificate",
+   "help": "Leave on for the self-signed certificate the README's setup makes; turn off with a trusted one",
+   "kind": "boolean",
+   "example": "false",
+   "default": "true",
+   "optional": true
+  },
+  "MIKROTIK_PASS": {
+   "label": "Password",
+   "help": "The password of the read-only user made for Glance on the router",
+   "kind": "secret",
+   "example": "example-password"
+  },
+  "MIKROTIK_SHOW_CLIENTS": {
+   "label": "Show clients",
+   "help": "Shows how many DHCP leases and Wi-Fi clients there are",
+   "kind": "boolean",
+   "example": "false",
+   "default": "true",
+   "optional": true
+  },
+  "MIKROTIK_SHOW_PORTS": {
+   "label": "Show ports",
+   "help": "Shows the router's Ethernet and SFP ports",
+   "kind": "boolean",
+   "example": "false",
+   "default": "true",
+   "optional": true
+  },
+  "MIKROTIK_SHOW_UPDATES": {
+   "label": "Show updates",
+   "help": "Says when a new RouterOS version is out (the router must run check-for-updates)",
+   "kind": "boolean",
+   "example": "false",
+   "default": "true",
+   "optional": true
+  },
+  "MIKROTIK_URL": {
+   "label": "Router address",
+   "help": "The router's www-ssl address with its port, like https://192.168.88.1:3443",
+   "kind": "url",
+   "example": "https://192.168.88.1:3443"
+  },
+  "MIKROTIK_USER": {
+   "label": "User name",
+   "help": "The read-only user made for Glance on the router",
+   "kind": "text",
+   "example": "glance"
+  },
+  "MIKROTIK_WAN": {
+   "label": "WAN interface",
+   "help": "The interface that goes to the internet, for its traffic and address, like ether1; empty to leave out",
+   "kind": "text",
+   "example": "sfp1",
+   "default": "ether1",
+   "optional": true
+  },
   "MSH_COMPACT": {
    "label": "Compact layout",
    "help": "Turn off for a more spread-out layout",
@@ -2140,6 +2509,24 @@
    "kind": "host",
    "example": "192.0.2.11:8006"
   },
+  "PVE_INFLUXDB_BUCKET": {
+   "label": "Bucket",
+   "help": "The InfluxDB bucket Proxmox VE writes its metrics to",
+   "kind": "text",
+   "example": "proxmox_ve_metrics"
+  },
+  "PVE_INFLUXDB_TOKEN": {
+   "label": "InfluxDB token",
+   "help": "A read-only API token for that bucket, from InfluxDB's Load Data → API Tokens",
+   "kind": "secret",
+   "example": "example-token=="
+  },
+  "PVE_INFLUXDB_URL": {
+   "label": "InfluxDB address",
+   "help": "The InfluxDB 2 server's address with its port, like http://192.0.2.10:8086",
+   "kind": "url",
+   "example": "http://192.0.2.10:8086"
+  },
   "QBITTORRENT_IP": {
    "label": "qBittorrent host and port",
    "help": "Like 192.0.2.10:8080: no http:// (the widget adds it), no slash at the end",
@@ -2396,6 +2783,63 @@
    "help": "Your time zone as Region/City, like Europe/Berlin",
    "kind": "text",
    "example": "Europe/Berlin"
+  },
+  "SOCHAIN_ADDRESS": {
+   "label": "Wallet address",
+   "help": "The address to show; more wallets can be added in the widget's YAML",
+   "kind": "text",
+   "example": "3853bSxupMjvxEYfwGDGAaLZhTKxB2vEVC"
+  },
+  "SOCHAIN_API_KEY": {
+   "label": "SoChain API key",
+   "help": "Optional, for more than 2,500 lookups a day; from a free account at sochain.com/dashboard",
+   "kind": "secret",
+   "example": "example-key",
+   "default": "",
+   "optional": true
+  },
+  "SOCHAIN_LABEL": {
+   "label": "Label",
+   "help": "Shown instead of the network's name; empty for the network",
+   "kind": "text",
+   "example": "Savings",
+   "default": "",
+   "optional": true
+  },
+  "SOCHAIN_NETWORK": {
+   "label": "Network",
+   "help": "BTC, LTC, DOGE or ZEC; a testnet: BTCTEST, LTCTEST, DOGETEST or ZECTEST",
+   "kind": "choice",
+   "example": "BTC",
+   "choices": [
+    "BTC",
+    "LTC",
+    "DOGE",
+    "ZEC",
+    "BTCTEST",
+    "LTCTEST",
+    "DOGETEST",
+    "ZECTEST"
+   ]
+  },
+  "SOLIDPING_ORG": {
+   "label": "Organization",
+   "help": "The part after /orgs/ in the dashboard's address; default on a new self-hosted server",
+   "kind": "text",
+   "example": "default",
+   "extract": "(?:^|/)orgs/([^/?#]+)"
+  },
+  "SOLIDPING_TOKEN": {
+   "label": "SolidPing token",
+   "help": "A personal access token from the dashboard's Account → Tokens",
+   "kind": "secret",
+   "example": "example-token"
+  },
+  "SOLIDPING_URL": {
+   "label": "SolidPing address",
+   "help": "Your SolidPing server, like https://solidping.example.com, or https://solidping.io for the hosted one",
+   "kind": "url",
+   "example": "https://solidping.io"
   },
   "SONARR_API_KEY": {
    "label": "Sonarr API key",
@@ -2703,6 +3147,42 @@
    "help": "[] for all lines, or line names in square brackets separated by commas, like [jubilee, elizabeth]. Names: bakerloo, central, circle, district, hammersmith-city, jubilee, metropolitan, northern, piccadilly, victoria, waterloo-city, elizabeth, liberty, lioness, mildmay, suffragette, weaver, windrush",
    "kind": "list",
    "default": "[]",
+   "optional": true
+  },
+  "THINGPORT_API_KEY": {
+   "label": "Thingport API token",
+   "help": "In Thingport: your avatar → Profile → Generate next to API token (shown only once)",
+   "kind": "secret",
+   "example": "example-token"
+  },
+  "THINGPORT_AUTHORS_LIMIT": {
+   "label": "Authors shown",
+   "help": "How many authors to list",
+   "kind": "number",
+   "example": "5",
+   "default": "10",
+   "optional": true
+  },
+  "THINGPORT_TIMEZONE": {
+   "label": "Time zone",
+   "help": "The zone days are counted in, like Europe/Berlin; usually the same as Glance's TZ setting",
+   "kind": "text",
+   "example": "Europe/Berlin",
+   "default": "UTC",
+   "optional": true
+  },
+  "THINGPORT_URL": {
+   "label": "Thingport address",
+   "help": "The address you open Thingport at, like http://192.0.2.2:3000",
+   "kind": "url",
+   "example": "http://192.0.2.2:3000"
+  },
+  "THINGPORT_WEEKS": {
+   "label": "Weeks shown",
+   "help": "26 suits a small column, 52 a full one",
+   "kind": "number",
+   "example": "52",
+   "default": "26",
    "optional": true
   },
   "TMDB_API_KEY": {
@@ -3142,6 +3622,27 @@
  },
  "widgets": [
   {
+   "dir": "adguard-home",
+   "title": "AdGuard Home",
+   "description": "show total DNS queries, blocked ratio, and average processing time from an AdGuard Home instance",
+   "author": "tnusch",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "AdGuard Home",
+     "yaml": "- type: custom-api\n  title: AdGuard Home\n  title-url: ${ADGUARDHOME_URL}\n  cache: 1m\n\n  url: ${ADGUARDHOME_URL}/control/stats\n\n  basic-auth:\n    username: ${ADGUARDHOME_USERNAME}\n    password: ${ADGUARDHOME_PASSWORD}\n\n  template: |\n    {{ $total := .JSON.Int \"num_dns_queries\" }}\n    {{ $blocked := .JSON.Int \"num_blocked_filtering\" }}\n    {{ $safebrowsing := .JSON.Int \"num_replaced_safebrowsing\" }}\n    {{ $safesearch := .JSON.Int \"num_replaced_safesearch\" }}\n    {{ $parental := .JSON.Int \"num_replaced_parental\" }}\n    {{ $filtered := add (add $safebrowsing $safesearch) $parental }}\n    {{ $avgSeconds := .JSON.Float \"avg_processing_time\" }}\n    {{ $avgMs := mul $avgSeconds 1000 }}\n    {{ $ratioPercent := 0.0 }}\n    {{ if gt $total 0 }}\n      {{ $ratioPercent = mul (div (toFloat $blocked) (toFloat $total)) 100 }}\n    {{ end }}\n\n    {{ $topQueried := .JSON.Array \"top_queried_domains\" }}\n    {{ $topBlocked := .JSON.Array \"top_blocked_domains\" }}\n    {{ $topUpstreamTimes := .JSON.Array \"top_upstreams_avg_time\" }}\n\n    <div style=\"display:flex; justify-content:space-between; gap:12px;\">\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 color-highlight\">{{ formatNumber $total }}</div>\n        <div class=\"size-h6 color-subdue\">queries</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Top 5 queried domains</div>\n          {{ range $i, $item := $topQueried }}\n            {{ if lt $i 5 }}\n              {{ range $domain, $count := $item.Map }}\n                <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n                  <div class=\"size-h5 text-compact\">{{ $domain }}</div>\n                  <div class=\"size-h5 color-highlight\">{{ $count.Int }}</div>\n                </div>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n          {{ if eq (len $topQueried) 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 {{ if gt $blocked 0 }}color-negative{{ else }}color-highlight{{ end }}\">{{ printf \"%.1f%%\" $ratioPercent }}</div>\n        <div class=\"size-h6 color-subdue\">blocked</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Top 5 blocked domains</div>\n          {{ range $i, $item := $topBlocked }}\n            {{ if lt $i 5 }}\n              {{ range $domain, $count := $item.Map }}\n                <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n                  <div class=\"size-h5 text-compact\">{{ $domain }}</div>\n                  <div class=\"size-h5 color-highlight\">{{ $count.Int }}</div>\n                </div>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n          {{ if eq (len $topBlocked) 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 {{ if gt $filtered 0 }}color-negative{{ else }}color-highlight{{ end }}\">{{ formatNumber $filtered }}</div>\n        <div class=\"size-h6 color-subdue\">filtered</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Filtered by category</div>\n          <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n            <div class=\"size-h5 text-compact\">Safe browsing</div>\n            <div class=\"size-h5 color-highlight\">{{ $safebrowsing }}</div>\n          </div>\n          <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n            <div class=\"size-h5 text-compact\">Safe search</div>\n            <div class=\"size-h5 color-highlight\">{{ $safesearch }}</div>\n          </div>\n          <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n            <div class=\"size-h5 text-compact\">Parental control</div>\n            <div class=\"size-h5 color-highlight\">{{ $parental }}</div>\n          </div>\n        </div>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 color-highlight\">{{ printf \"%.0f ms\" $avgMs }}</div>\n        <div class=\"size-h6 color-subdue\">avg time</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Avg time per upstream</div>\n          {{ range $topUpstreamTimes }}\n            {{ range $upstream, $seconds := .Map }}\n              <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n                <div class=\"size-h5 text-compact\">{{ $upstream }}</div>\n                <div class=\"size-h5 color-highlight\">{{ printf \"%.0f ms\" (mul $seconds.Float 1000) }}</div>\n              </div>\n            {{ end }}\n          {{ end }}\n          {{ if eq (len $topUpstreamTimes) 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n      </div>\n\n    </div>\n",
+     "variables": [
+      "ADGUARDHOME_URL",
+      "ADGUARDHOME_USERNAME",
+      "ADGUARDHOME_PASSWORD"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
    "dir": "afl-widgets",
    "title": "AFL Widgets",
    "description": "Statistics about the current Australian Football League (AFL) season using the Squiggle API.",
@@ -3463,6 +3964,37 @@
    ]
   },
   {
+   "dir": "bigger-bookmarks",
+   "title": "Bigger Bookmarks",
+   "description": "A Monitor-style bookmark launcher with optional icons, descriptions, and link arrows, without health checking or service monitoring.",
+   "author": "undecV",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Bigger Bookmarks",
+     "yaml": "- type: custom-api\n  title: Bigger Bookmarks\n  options:\n    color: 20 50 50\n    hide-arrow: false\n    links:\n      - title: \"${BIGGER_BOOKMARKS_TITLE}\"\n        url: \"${BIGGER_BOOKMARKS_URL}\"\n        icon: \"${BIGGER_BOOKMARKS_ICON}\"\n        description: \"${BIGGER_BOOKMARKS_DESCRIPTION}\"\n        same-tab: false\n        target: _blank\n        hide-arrow: false\n  template: &bigger-bookmarks-template |\n    {{ $links := index .Options \"links\" }}\n    {{ $globalHideArrow := .Options.BoolOr \"hide-arrow\" false }}\n    {{ $globalIconFallback := .Options.StringOr \"icon-fallback\" \"\" }}\n    {{ $color := .Options.StringOr \"color\" \"\" }}\n\n    <style>\n      .item-bigger-bookmarks {\n        min-width: 0;\n        display: flex;\n      }\n\n      .link-bigger-bookmarks {\n        width: 100%;\n        height: 100%;\n        min-height: 5rem;\n        padding: 0.75rem 0;\n        border-radius: var(--border-radius);\n        text-decoration: none;\n      }\n\n      .icon-bigger-bookmarks {\n        display: block;\n        opacity: 0.8;\n        filter: grayscale(0.4);\n        object-fit: contain;\n        aspect-ratio: 1 / 1;\n        width: 3.2rem;\n        position: relative;\n        top: -0.1rem;\n        transition: filter 0.3s, opacity 0.3s;\n        flex-shrink: 0;\n        border-radius: var(--border-radius);\n      }\n\n      .icon-bigger-bookmarks.flat-icon {\n        opacity: 0.7;\n      }\n\n      .link-bigger-bookmarks:hover .icon-bigger-bookmarks {\n        opacity: 1;\n      }\n\n      .link-bigger-bookmarks:hover .icon-bigger-bookmarks:not(.flat-icon) {\n        filter: grayscale(0);\n      }\n\n      .status-icon-bigger-bookmarks {\n        flex-shrink: 0;\n        margin-left: auto;\n        width: 2rem;\n        height: 2rem;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n      }\n\n      .arrow-bigger-bookmarks {\n        display: block;\n        text-align: center;\n        font-size: 1.15em;\n        line-height: 1;\n      }\n    </style>\n\n    <ul class=\"dynamic-columns list-gap-20 list-with-separator\">\n    {{ range $link := $links }}\n\n      {{/* Native Bookmarks target semantics */}}\n      {{ $target := \"_blank\" }}\n      {{ if index $link \"same-tab\" }}\n        {{ $target = \"\" }}\n      {{ end }}\n      {{ with $configuredTarget := index $link \"target\" }}\n        {{ $target = $configuredTarget }}\n      {{ end }}\n\n      {{/*\n        Link-level hide-arrow overrides widget-level hide-arrow,\n        including an explicit false override.\n      */}}\n      {{ $hideArrow := $globalHideArrow }}\n      {{ $rawHideArrow := index $link \"hide-arrow\" }}\n      {{ if eq (printf \"%T\" $rawHideArrow) \"bool\" }}\n        {{ $hideArrow = $rawHideArrow }}\n      {{ end }}\n\n      <li class=\"item-bigger-bookmarks\">\n        <a\n          class=\"link-bigger-bookmarks flex items-center gap-15\"\n          href=\"{{ index $link \"url\" | safeURL }}\"\n          {{ if $target }}target=\"{{ $target }}\"{{ end }}\n          rel=\"noopener noreferrer\"\n          title=\"{{ index $link \"title\" }}\"\n        >\n          {{ with $configuredIcon := index $link \"icon\" }}\n            {{ $icon := printf \"%s\" $configuredIcon }}\n            {{ $iconURL := $icon }}\n            {{ $flatIcon := false }}\n\n            {{/* Explicit auto-invert prefix */}}\n            {{ if findMatch `^auto-invert ` $icon }}\n              {{ $flatIcon = true }}\n              {{ $icon = trimPrefix \"auto-invert \" $icon }}\n              {{ $iconURL = $icon }}\n            {{ end }}\n\n            {{/* Simple Icons: SVG only, automatically inverted */}}\n            {{ if findMatch `^si:` $icon }}\n              {{ $iconName := trimPrefix \"si:\" $icon }}\n              {{ $basename := replaceMatches `\\..*$` \"\" $iconName }}\n\n              {{ $iconURL = concat\n                \"https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/\"\n                $basename\n                \".svg\"\n              }}\n              {{ $flatIcon = true }}\n\n            {{/* Material Design Icons: SVG only, automatically inverted */}}\n            {{ else if findMatch `^mdi:` $icon }}\n              {{ $iconName := trimPrefix \"mdi:\" $icon }}\n              {{ $basename := replaceMatches `\\..*$` \"\" $iconName }}\n\n              {{ $iconURL = concat\n                \"https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/\"\n                $basename\n                \".svg\"\n              }}\n              {{ $flatIcon = true }}\n\n            {{/* Dashboard Icons: SVG by default, PNG when requested */}}\n            {{ else if findMatch `^di:` $icon }}\n              {{ $iconName := trimPrefix \"di:\" $icon }}\n              {{ $basename := replaceMatches `\\..*$` \"\" $iconName }}\n              {{ $extension := \"svg\" }}\n\n              {{ if findMatch `\\.png$` $iconName }}\n                {{ $extension = \"png\" }}\n              {{ end }}\n\n              {{ $iconURL = concat\n                \"https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/\"\n                $extension\n                \"/\"\n                $basename\n                \".\"\n                $extension\n              }}\n\n            {{/* selfh.st Icons: SVG by default, PNG when requested */}}\n            {{ else if findMatch `^sh:` $icon }}\n              {{ $iconName := trimPrefix \"sh:\" $icon }}\n              {{ $basename := replaceMatches `\\..*$` \"\" $iconName }}\n              {{ $extension := \"svg\" }}\n\n              {{ if findMatch `\\.png$` $iconName }}\n                {{ $extension = \"png\" }}\n              {{ end }}\n\n              {{ $iconURL = concat\n                \"https://cdn.jsdelivr.net/gh/selfhst/icons/\"\n                $extension\n                \"/\"\n                $basename\n                \".\"\n                $extension\n              }}\n            {{ end }}\n\n            {{/*\n              A link-level empty string explicitly disables the global fallback.\n              Fallback accepts a direct URL or /assets/... path, optionally\n              prefixed with \"auto-invert \".\n            */}}\n            {{ $iconFallback := $globalIconFallback }}\n            {{ $rawIconFallback := index $link \"icon-fallback\" }}\n            {{ if eq (printf \"%T\" $rawIconFallback) \"string\" }}\n              {{ $iconFallback = $rawIconFallback }}\n            {{ end }}\n\n            {{ $fallbackURL := $iconFallback }}\n            {{ $fallbackFlatIcon := false }}\n            {{ if findMatch `^auto-invert ` $iconFallback }}\n              {{ $fallbackURL = trimPrefix \"auto-invert \" $iconFallback }}\n              {{ $fallbackFlatIcon = true }}\n            {{ end }}\n\n            <img\n              class=\"icon-bigger-bookmarks{{ if $flatIcon }} flat-icon{{ end }}\"\n              src=\"{{ $iconURL }}\"\n              {{ if $fallbackURL }}\n              data-icon-fallback-src=\"{{ $fallbackURL }}\"\n              data-icon-fallback-flat=\"{{ $fallbackFlatIcon }}\"\n              {{ end }}\n              onerror=\"if (this.dataset.iconFallbackSrc) { const fallback = this.dataset.iconFallbackSrc; delete this.dataset.iconFallbackSrc; this.classList.toggle('flat-icon', this.dataset.iconFallbackFlat === 'true'); this.src = fallback; } else { this.onerror = null; this.style.visibility = 'hidden'; }\"\n              alt=\"\"\n              loading=\"lazy\"\n            >\n          {{ end }}\n\n          <div class=\"grow min-width-0\">\n            <span class=\"size-h3 color-highlight text-truncate block\">\n              {{ index $link \"title\" }}\n            </span>\n\n            {{ with $description := index $link \"description\" }}\n              <ul class=\"list-horizontal-text\">\n                <li>{{ $description }}</li>\n              </ul>\n            {{ end }}\n          </div>\n\n          {{ if not $hideArrow }}\n            <span class=\"status-icon-bigger-bookmarks\" aria-hidden=\"true\">\n              <span\n                class=\"arrow-bigger-bookmarks{{ if not $color }} color-primary{{ end }}\"\n                {{ if $color }}style=\"color: hsl({{ $color }});\"{{ end }}\n              >↗</span>\n            </span>\n          {{ end }}\n        </a>\n      </li>\n\n    {{ end }}\n    </ul>\n",
+     "variables": [
+      "BIGGER_BOOKMARKS_TITLE",
+      "BIGGER_BOOKMARKS_URL",
+      "BIGGER_BOOKMARKS_ICON",
+      "BIGGER_BOOKMARKS_DESCRIPTION"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Configuration: More Bookmarks",
+     "yaml": "- type: custom-api\n  title: More Bookmarks\n  template: *bigger-bookmarks-template\n  options:\n    icon-fallback: auto-invert /assets/icons/fallback.svg\n    links:\n      - title: Shared Fallback\n        url: https://example.com/\n        icon: /assets/icons/example.svg\n      - title: Custom Fallback\n        url: https://example.com/custom\n        icon: /assets/icons/custom.svg\n        icon-fallback: /assets/icons/custom-fallback.png\n      - title: No Fallback\n        url: https://example.com/no-fallback\n        icon: /assets/icons/optional.svg\n        icon-fallback: \"\"\n",
+     "variables": [],
+     "check": {
+      "ok": false,
+      "message": "This copy reuses the first one's template through a YAML anchor; add Bigger Bookmarks again instead."
+     }
+    }
+   ]
+  },
+  {
    "dir": "calibre-web-stats",
    "title": "Calibre-Web Stats",
    "description": "Display a summary of books from your Calibre-Web server.",
@@ -3682,6 +4214,28 @@
    ]
   },
   {
+   "dir": "crypto-wallet-balance-sochain",
+   "title": "Crypto wallet balance (SoChain)",
+   "description": "Balances and last activity of your Bitcoin, Litecoin, Dogecoin and Zcash addresses",
+   "author": "doersf",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Wallet balance",
+     "yaml": "- type: custom-api\n  title: Wallets\n  cache: 10m\n  options:\n    api-key: \"${SOCHAIN_API_KEY}\"\n    wallets:\n      - label: \"${SOCHAIN_LABEL}\"\n        network: ${SOCHAIN_NETWORK}\n        address: ${SOCHAIN_ADDRESS}\n  template: |\n    {{ $key := .Options.StringOr \"api-key\" \"\" }}\n    <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"5\">\n    {{ range .Options.wallets }}\n      {{ $network := index . \"network\" }}\n      {{ $address := index . \"address\" }}\n      {{ $request := newRequest (printf \"https://sochain.com/api/v3/address_summary/%s/%s\" $network $address) }}\n      {{ if ne $key \"\" }}{{ $request = $request | withHeader \"API-KEY\" $key }}{{ end }}\n      {{ $wallet := $request | getResponse }}\n      <li>\n        <div class=\"flex justify-between items-center gap-10\">\n          <a class=\"size-h4 color-highlight\" href=\"https://sochain.com/{{ $network }}/address/{{ $address }}\" target=\"_blank\" rel=\"noreferrer\">{{ or (index . \"label\") $network }}</a>\n          {{ if eq $wallet.Response.StatusCode 200 }}\n            <span class=\"size-h4 color-primary\">{{ $wallet.JSON.String \"data.confirmed_balance\" }} {{ $network }}</span>\n          {{ else }}\n            <span class=\"color-negative\">Error {{ $wallet.Response.StatusCode }}</span>\n          {{ end }}\n        </div>\n        <div class=\"size-h6 color-subdue\" style=\"overflow-wrap: anywhere;\">{{ $address }}</div>\n        {{ if eq $wallet.Response.StatusCode 200 }}\n          <ul class=\"list-horizontal-text size-h6\">\n            <li>{{ $wallet.JSON.Int \"data.txs_total\" | formatNumber }} transactions</li>\n            {{ if ne ($wallet.JSON.String \"data.unconfirmed_balance\") \"0.00000000\" }}\n              <li class=\"color-positive\">{{ $wallet.JSON.String \"data.unconfirmed_balance\" }} unconfirmed</li>\n            {{ end }}\n            {{ if $wallet.JSON.Exists \"data.last_active.time\" }}\n              <li>Last active <span {{ printf \"%d\" ($wallet.JSON.Int \"data.last_active.time\") | parseTime \"unix\" | toRelativeTime }}></span> ago</li>\n            {{ end }}\n          </ul>\n        {{ end }}\n      </li>\n    {{ end }}\n    </ul>\n",
+     "variables": [
+      "SOCHAIN_API_KEY",
+      "SOCHAIN_LABEL",
+      "SOCHAIN_NETWORK",
+      "SOCHAIN_ADDRESS"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
    "dir": "cryptopanic-news",
    "title": "Cryptopanic News",
    "description": "A real-time cryptocurrency news widget that displays filtered news from CryptoPanic.com with configurable filters for news type, regions, and currencies.",
@@ -3805,6 +4359,27 @@
    ]
   },
   {
+   "dir": "dockhand",
+   "title": "Dockhand",
+   "description": "show running/stopped container counts, image, volume, network and stack totals from a Dockhand-managed Docker environment",
+   "author": "tnusch",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Dockhand",
+     "yaml": "- type: custom-api\n  title: Dockhand\n  title-url: ${DOCKHAND_URL}\n  cache: 1h\n\n  url: ${DOCKHAND_URL}/api/environments\n\n  headers:\n    Authorization: Bearer ${DOCKHAND_API_TOKEN}\n\n  subrequests:\n    containers:\n      url: ${DOCKHAND_URL}/api/containers?env=${DOCKHAND_ENV_ID}\n      headers:\n        Authorization: Bearer ${DOCKHAND_API_TOKEN}\n    images:\n      url: ${DOCKHAND_URL}/api/images?env=${DOCKHAND_ENV_ID}\n      headers:\n        Authorization: Bearer ${DOCKHAND_API_TOKEN}\n    networks:\n      url: ${DOCKHAND_URL}/api/networks?env=${DOCKHAND_ENV_ID}\n      headers:\n        Authorization: Bearer ${DOCKHAND_API_TOKEN}\n    volumes:\n      url: ${DOCKHAND_URL}/api/volumes?env=${DOCKHAND_ENV_ID}\n      headers:\n        Authorization: Bearer ${DOCKHAND_API_TOKEN}\n    stacks:\n      url: ${DOCKHAND_URL}/api/stacks?env=${DOCKHAND_ENV_ID}\n      headers:\n        Authorization: Bearer ${DOCKHAND_API_TOKEN}\n    updates:\n      url: ${DOCKHAND_URL}/api/containers/check-updates?env=${DOCKHAND_ENV_ID}\n      headers:\n        Authorization: Bearer ${DOCKHAND_API_TOKEN}\n\n  template: |\n    {{ $envName := .JSON.String \"#(id==${DOCKHAND_ENV_ID}).name\" }}\n    {{ $iconStyle := \"height: 1.5em; stroke: gray; fill: none; margin-bottom: 0.25em;\" | safeCSS }}\n    {{ $iconStyleSmall := \"height: 1.15em; stroke: gray; fill: none; margin-bottom: 0.25em;\" | safeCSS }}\n\n    {{ $containers := (.Subrequest \"containers\").JSON.Array \"\" }}\n    {{ $images := (.Subrequest \"images\").JSON.Array \"\" }}\n    {{ $networks := (.Subrequest \"networks\").JSON.Array \"\" }}\n    {{ $volumes := (.Subrequest \"volumes\").JSON.Array \"\" }}\n    {{ $stacks := (.Subrequest \"stacks\").JSON.Array \"\" }}\n    {{ $pendingUpdates := (.Subrequest \"updates\").JSON.Array \"pendingUpdates\" }}\n\n    {{ $running := 0 }}\n    {{ $stopped := 0 }}\n    {{ $unhealthy := 0 }}\n    {{ range $containers }}\n      {{ if ne (.String \"state\") \"running\" }}\n        {{ $stopped = add $stopped 1 }}\n      {{ else if eq (.String \"health\") \"unhealthy\" }}\n        {{ $unhealthy = add $unhealthy 1 }}\n      {{ else }}\n        {{ $running = add $running 1 }}\n      {{ end }}\n    {{ end }}\n\n    {{ if $envName }}\n      <div class=\"size-h6 color-subdue\" style=\"margin-top:0.5em;\">{{ $envName }}</div>\n    {{ end }}\n\n    {{ $totalUp := add $running $unhealthy }}\n    <div class=\"flex items-center gap-5\" style=\"margin-top:0.5em;\">\n      {{ if eq $totalUp 0 }}\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"height:1.1em; stroke:currentColor; fill:none;\">\n          <path d=\"M12 2v10\"/>\n          <path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\"/>\n        </svg>\n        <span class=\"size-h6 color-negative\">No containers running</span>\n      {{ else if gt $unhealthy 0 }}\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"height:1.1em; stroke:currentColor; fill:none;\">\n          <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"/>\n          <path d=\"M12 9v4\"/>\n          <path d=\"M12 17h.01\"/>\n        </svg>\n        <span class=\"size-h6 color-negative\">{{ $unhealthy }} container{{ if gt $unhealthy 1 }}s{{ end }} unhealthy</span>\n      {{ else }}\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"height:1.1em; stroke:currentColor; fill:none;\">\n          <circle cx=\"12\" cy=\"12\" r=\"9\"/>\n          <path d=\"m8 12.5 2.5 2.5 5-5\"/>\n        </svg>\n        <span class=\"size-h6 color-positive\">All containers healthy</span>\n      {{ end }}\n    </div>\n\n    <div style=\"display:flex; justify-content:space-between; gap:12px; margin-top:0.5em;\">\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 color-highlight\">{{ $running }}</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Running containers</div>\n          {{ range $containers }}\n            {{ if and (eq (.String \"state\") \"running\") (ne (.String \"health\") \"unhealthy\") }}\n              <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n                <div class=\"size-h5 text-compact\">{{ .String \"name\" }}</div>\n                <div class=\"size-h5 color-subdue\">{{ .String \"image\" }}</div>\n              </div>\n            {{ end }}\n          {{ end }}\n          {{ if eq $running 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyle }}\">\n          <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/>\n          <path d=\"m3.3 7 8.7 5 8.7-5\"/>\n          <path d=\"M12 22V12\"/>\n          <polygon points=\"16,12.75 16,22 24.25,17.875\" fill=\"#22c55e\" stroke=\"none\"/>\n        </svg>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 color-highlight\">{{ $stopped }}</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Stopped containers</div>\n          {{ range $containers }}\n            {{ if ne (.String \"state\") \"running\" }}\n              <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n                <div class=\"size-h5 text-compact\">{{ .String \"name\" }}</div>\n                <div class=\"size-h5 color-subdue\">{{ .String \"status\" }}</div>\n              </div>\n            {{ end }}\n          {{ end }}\n          {{ if eq $stopped 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyle }}\">\n          <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/>\n          <path d=\"m3.3 7 8.7 5 8.7-5\"/>\n          <path d=\"M12 22V12\"/>\n          <rect x=\"16.0\" y=\"13.75\" width=\"8.25\" height=\"8.25\" fill=\"#ef4444\" stroke=\"none\" />\n        </svg>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h3 color-highlight\">{{ $unhealthy }}</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Unhealthy containers</div>\n          {{ range $containers }}\n            {{ if and (eq (.String \"state\") \"running\") (eq (.String \"health\") \"unhealthy\") }}\n              <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n                <div class=\"size-h5 text-compact\">{{ .String \"name\" }}</div>\n                <div class=\"size-h5 color-subdue\">{{ .String \"status\" }}</div>\n              </div>\n            {{ end }}\n          {{ end }}\n          {{ if eq $unhealthy 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyle }}\">\n          <path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/>\n          <path d=\"m3.3 7 8.7 5 8.7-5\"/>\n          <path d=\"M12 22V12\"/>\n          <circle cx=\"20.125\" cy=\"17.5\" r=\"4.25\" fill=\"#f59e0b\" stroke=\"none\"/>\n        </svg>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-margin=\"0.2rem\" data-popover-position=\"below\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Pending updates</div>\n          {{ range $pendingUpdates }}\n            <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n              <div class=\"size-h5 text-compact\">{{ .String \"containerName\" }}</div>\n              <div class=\"size-h5 color-subdue\">{{ .String \"currentImage\" }}</div>\n            </div>\n          {{ end }}\n          {{ if eq (len $pendingUpdates) 0 }}\n            <div class=\"size-h5 color-subdue\">Everything up to date</div>\n          {{ end }}\n        </div>\n        <div class=\"size-h3 {{ if gt (len $pendingUpdates) 0 }}color-negative{{ else }}color-highlight{{ end }}\">{{ len $pendingUpdates }}</div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyle }}\">\n          <path d=\"M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/>\n          <path d=\"M3 3v5h5\"/>\n          <path d=\"M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16\"/>\n          <path d=\"M16 16h5v5\"/>\n        </svg>\n      </div>\n\n    </div>\n\n    <div style=\"display:flex; justify-content:space-between; gap:12px; margin-top:0.75em; padding-top:0.75em; border-top: 1px solid var(--color-separator);\">\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\"\n          data-popover-margin=\"0.2rem\"\n          style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n\n        <div class=\"size-h4 color-subdue\">{{ len $images }}</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Images</div>\n\n          {{ $unused := 0 }}\n          {{ $totalBytes := 0 }}\n          {{ range $images }}\n            {{ if eq (.Int \"containers\") 0 }}\n              {{ $unused = add $unused 1 }}\n            {{ end }}\n            {{ $totalBytes = add $totalBytes (.Int \"size\") }}\n          {{ end }}\n\n          {{ $totalGB := div $totalBytes 1073741824 }}\n          {{ $decimal := mod (div $totalBytes 1048576) 1024 }}\n\n          <div style=\"display:flex; justify-content:space-between; gap:0.5rem;\">\n            <div>Unused images: </div>\n            <div class=\"color-highlight\">{{ $unused }}</div>\n          </div>\n          <div style=\"display:flex; justify-content:space-between; gap:0.5rem;\">\n            <div>Total size:</div>\n            <div class=\"color-highlight\">{{ printf \"%d.%02d GB\" $totalGB $decimal }}</div>\n          </div>\n        </div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyleSmall }} margin-top:0.25rem;\">\n          <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/>\n          <circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/>\n          <path d=\"M21 15l-5-5L5 21\"/>\n        </svg>\n      </div>\n\n      <div data-popover-type=\"text\" data-popover-text=\"Volumes\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h4 color-subdue\">{{ len $volumes }}</div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyleSmall }}\">\n          <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/>\n          <path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/>\n          <path d=\"M3 12A9 3 0 0 0 21 12\"/>\n        </svg>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-margin=\"0.2rem\" data-popover-position=\"below\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Networks</div>\n          {{ range $networks }}\n            <div style=\"display:flex; justify-content:space-between; gap:1rem; min-width:220px;\">\n              <div class=\"size-h5 text-compact\">{{ .String \"name\" }}</div>\n              <div class=\"size-h5 color-highlight\">\n                {{ $cfg := .Array \"ipam.config\" }}\n                {{ if gt (len $cfg) 0 }}\n                  {{ (index $cfg 0).String \"subnet\" }}\n                {{ else }}\n                  —\n                {{ end }}\n              </div>\n            </div>\n          {{ end }}\n        </div>\n        <div class=\"size-h4 color-subdue\">{{ len $networks }}</div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyleSmall }}\">\n          <rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/>\n          <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/>\n          <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/>\n          <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/>\n          <path d=\"M12 12V8\"/>\n        </svg>\n      </div>\n\n      <div data-popover-type=\"html\" data-popover-position=\"below\" data-popover-margin=\"0.2rem\"\n           style=\"flex:1; display:flex; flex-direction:column; align-items:center;\">\n        <div class=\"size-h4 color-subdue\">{{ len $stacks }}</div>\n        <div data-popover-html=\"\">\n          <div style=\"margin-bottom:0.75rem;\">Stacks</div>\n\n          {{ $runningStacks := 0 }}\n          {{ range $stacks }}{{ if eq (.String \"status\") \"running\" }}{{ $runningStacks = add $runningStacks 1 }}{{ end }}{{ end }}\n          {{ if gt $runningStacks 0 }}\n            <div class=\"size-h6 color-subdue\" style=\"margin-top:0.5rem;\">running</div>\n            {{ range $stacks }}\n              {{ if eq (.String \"status\") \"running\" }}\n                <div class=\"size-h5 text-compact\" style=\"min-width:220px;\">{{ .String \"name\" }}</div>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n\n          {{ $partialStacks := 0 }}\n          {{ range $stacks }}{{ if eq (.String \"status\") \"partial\" }}{{ $partialStacks = add $partialStacks 1 }}{{ end }}{{ end }}\n          {{ if gt $partialStacks 0 }}\n            <div class=\"size-h6 color-negative\" style=\"margin-top:0.5rem;\">partial</div>\n            {{ range $stacks }}\n              {{ if eq (.String \"status\") \"partial\" }}\n                <div class=\"size-h5 text-compact\" style=\"min-width:220px;\">{{ .String \"name\" }}</div>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n\n          {{ $stoppedStacks := 0 }}\n          {{ range $stacks }}{{ if eq (.String \"status\") \"stopped\" }}{{ $stoppedStacks = add $stoppedStacks 1 }}{{ end }}{{ end }}\n          {{ if gt $stoppedStacks 0 }}\n            <div class=\"size-h6 color-subdue\" style=\"margin-top:0.5rem;\">stopped</div>\n            {{ range $stacks }}\n              {{ if eq (.String \"status\") \"stopped\" }}\n                <div class=\"size-h5 text-compact\" style=\"min-width:220px;\">{{ .String \"name\" }}</div>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n\n          {{ $createdStacks := 0 }}\n          {{ range $stacks }}{{ if eq (.String \"status\") \"created\" }}{{ $createdStacks = add $createdStacks 1 }}{{ end }}{{ end }}\n          {{ if gt $createdStacks 0 }}\n            <div class=\"size-h6 color-subdue\" style=\"margin-top:0.5rem;\">created</div>\n            {{ range $stacks }}\n              {{ if eq (.String \"status\") \"created\" }}\n                <div class=\"size-h5 text-compact\" style=\"min-width:220px;\">{{ .String \"name\" }}</div>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n\n          {{ if eq (len $stacks) 0 }}\n            <div class=\"size-h5 color-subdue\">None</div>\n          {{ end }}\n        </div>\n        <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" stroke-width=\"2\" style=\"{{ $iconStyleSmall }}\">\n          <path d=\"M12 2 3 7l9 5 9-5-9-5z\"/>\n          <path d=\"M3 12l9 5 9-5\"/>\n          <path d=\"M3 17l9 5 9-5\"/>\n        </svg>\n      </div>\n\n    </div>\n",
+     "variables": [
+      "DOCKHAND_URL",
+      "DOCKHAND_API_TOKEN",
+      "DOCKHAND_ENV_ID"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
    "dir": "duolingo-stats",
    "title": "Duolingo Stats",
    "description": "Show your Duolingo stats in glance.",
@@ -3816,6 +4391,28 @@
      "variables": [
       "DUO_USER_ID",
       "DUO_JWT_TOKEN"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "earnings-calendar",
+   "title": "Earnings Calendar",
+   "description": "Upcoming earnings dates and EPS estimates for a stock watchlist and for large cap stocks",
+   "author": "wamuir",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Earnings Calendar",
+     "yaml": "- type: custom-api\n  title: Earnings Calendar\n  cache: 6h\n  options:\n    watchlist: \"${EARNINGS_WATCHLIST}\"\n    days: ${EARNINGS_DAYS}\n    min-market-cap: ${EARNINGS_MIN_MARKET_CAP}\n    collapse-after: ${EARNINGS_COLLAPSE_AFTER}\n  template: |\n    {{ define \"time-icon\" }}\n      {{ if eq . \"time-pre-market\" }}\n        <span title=\"Before open\" style=\"display: inline-flex;\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg></span>\n      {{ else if eq . \"time-after-hours\" }}\n        <span title=\"After close\" style=\"display: inline-flex;\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></span>\n      {{ else }}\n        <span title=\"Time not announced\" class=\"color-subdue\" style=\"display: inline-flex; opacity: 0.5;\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/></svg></span>\n      {{ end }}\n    {{ end }}\n\n    {{ $ua := \"glance-earnings-calendar\" }}\n    {{ $days := .Options.IntOr \"days\" 7 }}\n    {{ $collapse := .Options.IntOr \"collapse-after\" 3 }}\n    {{ $minB := .Options.IntOr \"min-market-cap\" 100 }}\n    {{ $minCap := \"0\" }}\n    {{ if gt $minB 0 }}{{ $minCap = printf \"%d000000000\" $minB }}{{ end }}\n    {{ $windowEnd := (parseLocalTime \"2006-01-02\" (offsetNow (printf \"%dh\" (mul $days 24)) | formatTime \"2006-01-02\")).Unix }}\n    {{ $today := (parseLocalTime \"2006-01-02\" (now | formatTime \"2006-01-02\")).Unix }}\n    {{ $failed := 0 }}\n\n    {{ $list := .Options.StringOr \"watchlist\" \"\" }}\n    {{ $acc := \"\" }}\n    {{ $soon := 0 }}{{ $later := 0 }}{{ $tba := 0 }}\n    {{ range $i := 20 }}\n      {{ $sym := findSubmatch (printf `^(?:[^,]+,){%d}\\s*([^,\\s]+)` $i) $list }}\n      {{ if ne $sym \"\" }}\n        {{ $r := newRequest (concat \"https://api.nasdaq.com/api/analyst/\" $sym \"/earnings-date\") | withHeader \"User-Agent\" $ua | withHeader \"Accept\" \"application/json\" | getResponse }}\n        {{ if ne $r.Response.StatusCode 200 }}\n          {{ $failed = add $failed 1 }}\n        {{ else }}\n          {{ $ann := $r.JSON.String \"data.announcement\" }}\n          {{ $date := findSubmatch `: ([A-Z][a-z]{2} \\d{1,2}, \\d{4})` $ann }}\n          {{ if ne $date \"\" }}\n            {{ $u := (parseLocalTime \"Jan 2, 2006\" $date).Unix }}\n            {{ if ge $u $today }}\n              {{ $text := $r.JSON.String \"data.reportText\" }}\n              {{ $eps := findSubmatch `consensus EPS forecast for the quarter is (\\$-?[0-9]+(?:\\.[0-9]+)?)` $text }}\n              {{ $tm := findSubmatch `(before market open|after market close)` $text }}\n              {{ if eq $tm \"before market open\" }}{{ $tm = \"time-pre-market\" }}{{ else if eq $tm \"after market close\" }}{{ $tm = \"time-after-hours\" }}{{ end }}\n              {{ $acc = concat $acc (printf \"%d|%s|%s|%s|%s;\" $u $sym $eps $tm $date) }}\n              {{ if lt $u $windowEnd }}{{ $soon = add $soon 1 }}{{ else }}{{ $later = add $later 1 }}{{ end }}\n            {{ end }}\n          {{ else if ne (findMatch `:\\s*$` $ann) \"\" }}\n            {{ $acc = concat $acc (printf \"0|%s|||;\" $sym) }}\n            {{ $tba = add $tba 1 }}\n          {{ else }}\n            {{ $failed = add $failed 1 }}\n          {{ end }}\n        {{ end }}\n      {{ end }}\n    {{ end }}\n\n    {{ range $section := 3 }}\n      {{ $n := $soon }}{{ $label := printf \"WATCHLIST · NEXT %d DAYS\" $days }}\n      {{ if eq $section 1 }}{{ $n = $later }}{{ $label = \"WATCHLIST · LATER\" }}{{ end }}\n      {{ if eq $section 2 }}{{ $n = $tba }}{{ $label = \"WATCHLIST · DATE TBA\" }}{{ end }}\n      {{ if gt $n 0 }}\n        <div class=\"size-h6 color-subdue\" style=\"margin: {{ if eq $section 0 }}0{{ else }}1rem{{ end }} 0 0.5rem;\">{{ $label }}</div>\n        <ul class=\"list list-gap-10\" style=\"display: flex; flex-direction: column;\">\n          {{ range $j := 20 }}\n            {{ $e := findSubmatch (printf `^(?:[^;]*;){%d}([^;]+)` $j) $acc }}\n            {{ if ne $e \"\" }}\n              {{ $us := findSubmatch `^(\\d+)\\|` $e }}\n              {{ $sym := findSubmatch `^\\d+\\|([^|]+)\\|` $e }}\n              {{ $eps := findSubmatch `^\\d+\\|[^|]+\\|([^|]*)\\|` $e }}\n              {{ $tm := findSubmatch `^\\d+\\|[^|]+\\|[^|]*\\|([^|]*)\\|` $e }}\n              {{ $d := findSubmatch `\\|([^|]*)$` $e }}\n              {{ $in := 2 }}\n              {{ $at := now }}\n              {{ if ne $d \"\" }}\n                {{ $at = parseLocalTime \"Jan 2, 2006\" $d }}\n                {{ $in = 1 }}{{ if lt $at.Unix $windowEnd }}{{ $in = 0 }}{{ end }}\n              {{ end }}\n              {{ if eq $in $section }}\n                <li class=\"flex items-center gap-10\" style=\"order: {{ $us }};\">\n                  {{ template \"time-icon\" $tm }}\n                  <a class=\"color-highlight visited-indicator shrink-0\" style=\"width: 7ch; white-space: nowrap;\" href=\"https://www.nasdaq.com/market-activity/stocks/{{ $sym }}/earnings\" target=\"_blank\" rel=\"noreferrer\">{{ $sym }}</a>\n                  <div class=\"size-h6\" style=\"flex: 1; white-space: nowrap;\">{{ if ne $d \"\" }}{{ $at | formatTime \"Jan 2\" }} <span class=\"color-subdue\">&middot; <span {{ $at | toRelativeTime }}></span></span>{{ else }}<span class=\"color-subdue\">not yet announced</span>{{ end }}</div>\n                  <div class=\"size-h6 color-subdue\">{{ if ne $eps \"\" }}est {{ $eps }}{{ end }}</div>\n                </li>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n        </ul>\n      {{ end }}\n    {{ end }}\n\n    <div class=\"size-h6 color-subdue\" style=\"margin: 1.5rem 0 0;\">NOTABLE · NEXT {{ $days }} DAYS</div>\n    {{ $total := 0 }}\n    {{ range $i := $days }}\n      {{ $day := offsetNow (printf \"%dh\" (mul $i 24)) }}\n      {{ $dow := $day | formatTime \"Mon\" }}\n      {{ if and (ne $dow \"Sat\") (ne $dow \"Sun\") }}\n        {{ $r := newRequest \"https://api.nasdaq.com/api/calendar/earnings\" | withParameter \"date\" ($day | formatTime \"2006-01-02\") | withHeader \"User-Agent\" $ua | withHeader \"Accept\" \"application/json\" | getResponse }}\n        {{ if ne $r.Response.StatusCode 200 }}\n          {{ $failed = add $failed 1 }}\n        {{ else }}\n          {{ $n := 0 }}{{ $valid := 0 }}{{ $prev := \"\" }}\n          {{ range $r.JSON.Array \"data.rows\" }}\n            {{ $cap := replaceAll \",\" \"\" (replaceAll \"$\" \"\" (.String \"marketCap\")) }}\n            {{ if ne (findMatch `^[0-9]+$` $cap) \"\" }}{{ $valid = add $valid 1 }}{{ end }}\n            {{ if and (ne (.String \"name\") $prev) (ne (findMatch `^[0-9]+$` $cap) \"\") (or (gt (len $cap) (len $minCap)) (and (eq (len $cap) (len $minCap)) (ge $cap $minCap))) }}\n              {{ $n = add $n 1 }}{{ $prev = .String \"name\" }}\n            {{ end }}\n          {{ end }}\n          {{ if and (gt (len ($r.JSON.Array \"data.rows\")) 0) (eq $valid 0) }}{{ $failed = add $failed 1 }}{{ end }}\n          {{ if gt $n 0 }}\n            {{ $total = add $total $n }}\n            <div class=\"flex justify-between size-h6\" style=\"margin: 1rem 0 0.5rem;\">\n              <span class=\"color-highlight\">{{ if eq $i 0 }}Today{{ else if eq $i 1 }}Tomorrow{{ else }}{{ $day | formatTime \"Monday\" }}{{ end }} <span class=\"color-subdue\">&middot; {{ $day | formatTime \"Jan 2\" }}</span></span>\n              <span class=\"color-subdue\">{{ $n }}</span>\n            </div>\n            <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"{{ $collapse }}\">\n              {{ $prev = \"\" }}\n              {{ range $r.JSON.Array \"data.rows\" }}\n                {{ $cap := replaceAll \",\" \"\" (replaceAll \"$\" \"\" (.String \"marketCap\")) }}\n                {{ if and (ne (.String \"name\") $prev) (ne (findMatch `^[0-9]+$` $cap) \"\") (or (gt (len $cap) (len $minCap)) (and (eq (len $cap) (len $minCap)) (ge $cap $minCap))) }}\n                  {{ $prev = .String \"name\" }}\n                  {{ $url := concat \"https://www.nasdaq.com/market-activity/stocks/\" (.String \"symbol\") \"/earnings\" }}\n                  <li class=\"flex items-center gap-10\">\n                    {{ template \"time-icon\" (.String \"time\") }}\n                    <a class=\"color-highlight visited-indicator shrink-0\" style=\"width: 7ch; white-space: nowrap;\" href=\"{{ $url }}\" target=\"_blank\" rel=\"noreferrer\">{{ .String \"symbol\" }}</a>\n                    <a class=\"text-truncate size-h6\" style=\"flex: 1; min-width: 0;\" title=\"{{ .String \"name\" }}\" href=\"{{ $url }}\" target=\"_blank\" rel=\"noreferrer\">{{ .String \"name\" }}</a>\n                    <div class=\"size-h6 color-subdue shrink-0\">{{ with .String \"epsForecast\" }}est {{ . }}{{ end }}</div>\n                  </li>\n                {{ end }}\n              {{ end }}\n            </ul>\n          {{ end }}\n        {{ end }}\n      {{ end }}\n    {{ end }}\n    {{ if and (eq $total 0) (eq $failed 0) }}<p class=\"color-subdue\" style=\"margin-top: 0.5rem;\">Nothing above the market cap cutoff.</p>{{ end }}\n    {{ if gt $failed 0 }}<p class=\"color-negative size-h6\" style=\"margin-top: 1rem;\">{{ $failed }} request{{ if gt $failed 1 }}s{{ end }} to Nasdaq failed or returned unexpected data</p>{{ end }}\n",
+     "variables": [
+      "EARNINGS_WATCHLIST",
+      "EARNINGS_DAYS",
+      "EARNINGS_MIN_MARKET_CAP",
+      "EARNINGS_COLLAPSE_AFTER"
      ],
      "check": {
       "ok": true
@@ -3882,6 +4479,54 @@
    ]
   },
   {
+   "dir": "figure-card",
+   "title": "Figure Card",
+   "description": "A simple image widget with optional links, captions, an internal frame, and padding controls.",
+   "author": "undecV",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Figure Card",
+     "yaml": "- type: custom-api\n  frameless: true\n  title: Figure\n  options:\n    src: \"${FIGURE_IMAGE}\"\n    alt: \"${FIGURE_ALT}\"\n    url: \"${FIGURE_LINK}\"\n    same-tab: false\n    target: _blank\n    caption: \"${FIGURE_CAPTION}\"\n    frameless: ${FIGURE_FRAMELESS}\n    padding: ${FIGURE_PADDING}\n  template: &figure-card-template |\n    {{ $src := .Options.StringOr \"src\" \"\" }}\n    {{ $alt := .Options.StringOr \"alt\" \"\" }}\n    {{ $url := .Options.StringOr \"url\" \"\" }}\n    {{ $caption := .Options.StringOr \"caption\" \"\" }}\n    {{ $frameless := .Options.BoolOr \"frameless\" false }}\n    {{ $padding := .Options.BoolOr \"padding\" false }}\n\n    {{ $target := \"_blank\" }}\n    {{ if .Options.BoolOr \"same-tab\" false }}\n      {{ $target = \"\" }}\n    {{ end }}\n    {{ with $configuredTarget := .Options.StringOr \"target\" \"\" }}\n      {{ $target = $configuredTarget }}\n    {{ end }}\n\n    {{ if $src }}\n      {{ if $url }}\n        <a\n          class=\"block\"\n          href=\"{{ $url | safeURL }}\"\n          {{ if $target }}target=\"{{ $target }}\"{{ end }}\n          rel=\"noopener noreferrer\"\n          style=\"text-decoration: none;\"\n          {{ if and (not $alt) (not $caption) }}aria-label=\"{{ $url }}\"{{ end }}\n        >\n      {{ end }}\n\n      <figure\n        class=\"card{{ if not $frameless }} widget-content-frame{{ else }} rounded{{ end }}\"\n        style=\"\n          margin: 0;\n          overflow: hidden;\n          {{ if $padding }}padding: var(--widget-content-padding);{{ end }}\n        \"\n      >\n        <img\n          {{ if or $frameless $padding }}class=\"rounded\"{{ end }}\n          loading=\"lazy\"\n          decoding=\"async\"\n          src=\"{{ $src }}\"\n          alt=\"{{ $alt }}\"\n          style=\"display: block; width: 100%; height: auto;\"\n        >\n\n        {{ with $caption }}\n          <figcaption\n            class=\"\n              margin-top-10\n              flex\n              flex-column\n              grow\n              color-subdue\n              {{ if not $padding }}padding-inline-widget margin-bottom-widget{{ end }}\n            \"\n          >\n            {{ . }}\n          </figcaption>\n        {{ end }}\n      </figure>\n\n      {{ if $url }}\n        </a>\n      {{ end }}\n    {{ end }}\n",
+     "variables": [
+      "FIGURE_IMAGE",
+      "FIGURE_ALT",
+      "FIGURE_LINK",
+      "FIGURE_CAPTION",
+      "FIGURE_FRAMELESS",
+      "FIGURE_PADDING"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "filtered-github-repos",
+   "title": "Filtered GitHub Repos",
+   "description": "Rising GitHub repositories filtered by language, topic, age and stars, using the GitHub search API",
+   "author": "darkbringer1",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Filtered GitHub Repos",
+     "yaml": "- type: custom-api\n  title: Rising GitHub Repos\n  cache: 6h\n  body-type: string\n  skip-json-validation: true\n  options:\n    language: \"${FILTERED_REPOS_LANGUAGE}\"\n    topic: \"${FILTERED_REPOS_TOPIC}\"\n    query: \"${FILTERED_REPOS_QUERY}\"\n    days: ${FILTERED_REPOS_DAYS}\n    min-stars: ${FILTERED_REPOS_MIN_STARS}\n    limit: ${FILTERED_REPOS_LIMIT}\n  template: |\n    {{ $q := \"\" }}\n    {{ $language := .Options.StringOr \"language\" \"\" }}\n    {{ if $language }}{{ $q = printf \"%s language:%s\" $q $language }}{{ end }}\n    {{ $topic := .Options.StringOr \"topic\" \"\" }}\n    {{ if $topic }}{{ $q = printf \"%s topic:%s\" $q $topic }}{{ end }}\n    {{ $extra := .Options.StringOr \"query\" \"\" }}\n    {{ if $extra }}{{ $q = printf \"%s %s\" $q $extra }}{{ end }}\n    {{ $hours := mul (.Options.IntOr \"days\" 30) 24 }}\n    {{ $since := (offsetNow (printf \"-%dh\" $hours)).Format \"2006-01-02\" }}\n    {{ $q = printf \"%s created:>%s stars:>=%d\" $q $since (.Options.IntOr \"min-stars\" 5) }}\n    {{ $r := newRequest \"https://api.github.com/search/repositories\"\n       | withParameter \"q\" $q\n       | withParameter \"sort\" \"stars\"\n       | withParameter \"order\" \"desc\"\n       | withParameter \"per_page\" (printf \"%d\" (.Options.IntOr \"limit\" 10))\n       | withHeader \"Accept\" \"application/vnd.github+json\"\n       | getResponse }}\n    {{ if ne $r.Response.StatusCode 200 }}\n    <p class=\"color-negative\">GitHub returned {{ $r.Response.StatusCode }}</p>\n    {{ else }}\n    <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"5\">\n      {{ range $r.JSON.Array \"items\" }}\n      <li>\n        <div class=\"flex justify-between gap-10\">\n          <a class=\"color-primary-if-not-visited min-width-0\" href=\"{{ .String \"html_url\" }}\" target=\"_blank\" rel=\"noreferrer\">{{ .String \"full_name\" }}</a>\n          <span class=\"shrink-0 color-highlight\">★ {{ .Int \"stargazers_count\" }}</span>\n        </div>\n        <p class=\"size-h6 color-subdue\">{{ .String \"description\" }}</p>\n      </li>\n      {{ end }}\n    </ul>\n    {{ end }}\n",
+     "variables": [
+      "FILTERED_REPOS_LANGUAGE",
+      "FILTERED_REPOS_TOPIC",
+      "FILTERED_REPOS_QUERY",
+      "FILTERED_REPOS_DAYS",
+      "FILTERED_REPOS_MIN_STARS",
+      "FILTERED_REPOS_LIMIT"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
    "dir": "football-fixtures",
    "title": "Football Fixtures",
    "description": "show the last match and the next match of your favourite football team using football-data api",
@@ -3923,6 +4568,29 @@
    ]
   },
   {
+   "dir": "football-team-fixtures",
+   "title": "Football Team Fixtures",
+   "description": "Next matches and recent results with crests for any club or national team, using ESPN's public site API",
+   "author": "darkbringer1",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Football Team Fixtures",
+     "yaml": "- type: custom-api\n  title: Fixtures\n  cache: 30m\n  options:\n    team-id: ${FOOTBALL_ESPN_TEAM_ID}        # ESPN team id, see README\n    language: ${FOOTBALL_ESPN_LANGUAGE}         # en, tr, de, es, fr, pt, it\n    next-count: ${FOOTBALL_ESPN_NEXT_COUNT}\n    result-count: ${FOOTBALL_ESPN_RESULT_COUNT}\n    time-format: \"${FOOTBALL_ESPN_TIME_FORMAT}\"\n    # season: 2026           # only if results stay empty after a season ends\n    # label-next: Upcoming   # any label can be overridden, see README\n  template: |\n    {{ $id := printf \"%d\" (.Options.IntOr \"team-id\" 1895) }}\n    {{ $lang := .Options.StringOr \"language\" \"en\" }}\n    {{ $L := \"next=Next|results=Results|none=No upcoming matches|noresults=No recent results|W=W|D=D|L=L|days=Sun Mon Tue Wed Thu Fri Sat|months=Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec\" }}\n    {{ if eq $lang \"tr\" }}{{ $L = \"next=Sıradaki|results=Sonuçlar|none=Yaklaşan maç yok|noresults=Son maç yok|W=G|D=B|L=M|days=Paz Pzt Sal Çar Per Cum Cmt|months=Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara\" }}{{ end }}\n    {{ if eq $lang \"de\" }}{{ $L = \"next=Nächste Spiele|results=Ergebnisse|none=Keine anstehenden Spiele|noresults=Keine aktuellen Ergebnisse|W=S|D=U|L=N|days=So Mo Di Mi Do Fr Sa|months=Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez\" }}{{ end }}\n    {{ if eq $lang \"es\" }}{{ $L = \"next=Próximos|results=Resultados|none=Sin próximos partidos|noresults=Sin resultados recientes|W=G|D=E|L=P|days=dom lun mar mié jue vie sáb|months=ene feb mar abr may jun jul ago sep oct nov dic\" }}{{ end }}\n    {{ if eq $lang \"fr\" }}{{ $L = \"next=À venir|results=Résultats|none=Aucun match à venir|noresults=Aucun résultat récent|W=V|D=N|L=D|days=dim lun mar mer jeu ven sam|months=janv févr mars avr mai juin juil août sept oct nov déc\" }}{{ end }}\n    {{ if eq $lang \"pt\" }}{{ $L = \"next=Próximos|results=Resultados|none=Sem jogos agendados|noresults=Sem resultados recentes|W=V|D=E|L=D|days=dom seg ter qua qui sex sáb|months=jan fev mar abr mai jun jul ago set out nov dez\" }}{{ end }}\n    {{ if eq $lang \"it\" }}{{ $L = \"next=Prossime|results=Risultati|none=Nessuna partita in programma|noresults=Nessun risultato recente|W=V|D=N|L=P|days=dom lun mar mer gio ven sab|months=gen feb mar apr mag giu lug ago set ott nov dic\" }}{{ end }}\n    {{ $tNext := .Options.StringOr \"label-next\" (findSubmatch \"next=([^|]*)\" $L) }}\n    {{ $tResults := .Options.StringOr \"label-results\" (findSubmatch \"results=([^|]*)\" $L) }}\n    {{ $tNone := .Options.StringOr \"label-no-matches\" (findSubmatch \"none=([^|]*)\" $L) }}\n    {{ $tNoRes := .Options.StringOr \"label-no-results\" (findSubmatch \"noresults=([^|]*)\" $L) }}\n    {{ $tW := .Options.StringOr \"label-win\" (findSubmatch \"W=([^|]*)\" $L) }}\n    {{ $tD := .Options.StringOr \"label-draw\" (findSubmatch \"D=([^|]*)\" $L) }}\n    {{ $tL := .Options.StringOr \"label-loss\" (findSubmatch \"L=([^|]*)\" $L) }}\n    {{ $days := .Options.StringOr \"day-names\" (findSubmatch \"days=([^|]*)\" $L) }}\n    {{ $months := .Options.StringOr \"month-names\" (findSubmatch \"months=([^|]*)\" $L) }}\n    {{ $clock := .Options.StringOr \"time-format\" \"15:04\" }}\n    {{ $espnLang := \"lang=en\" }}{{ if eq $lang \"es\" }}{{ $espnLang = \"lang=es&region=es\" }}{{ end }}{{ if eq $lang \"pt\" }}{{ $espnLang = \"lang=pt&region=br\" }}{{ end }}\n    {{ $base := printf \"https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/%s/schedule?%s\" $id $espnLang }}\n    {{ $next := newRequest $base | withParameter \"fixture\" \"true\" | getResponse }}\n    {{ $season := .Options.IntOr \"season\" 0 }}\n    {{ $past := newRequest $base | getResponse }}\n    {{ if $season }}{{ $past = newRequest $base | withParameter \"season\" (printf \"%d\" $season) | getResponse }}{{ end }}\n    {{ if and (eq $season 0) (eq (len ($past.JSON.Array \"events\")) 0) }}\n      {{ $past = newRequest $base | withParameter \"season\" (printf \"%d\" now.Year) | getResponse }}\n    {{ end }}\n    {{ $layout := \"2006-01-02T15:04Z07:00\" }}\n    {{ $crest := \"https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/%s.png&w=56&h=56\" }}\n    {{ if or (ne $next.Response.StatusCode 200) (ne $past.Response.StatusCode 200) }}\n      <p class=\"color-negative\">ESPN: HTTP {{ $next.Response.StatusCode }} / {{ $past.Response.StatusCode }}</p>\n    {{ else }}\n      {{ $standing := $past.JSON.String \"team.standingSummary\" }}\n      {{ if not (or (eq $lang \"en\") (eq $lang \"es\") (eq $lang \"pt\")) }}{{ $standing = replaceMatches `^(\\d+)(st|nd|rd|th) in (.+)$` \"#$1 · $3\" $standing }}{{ end }}\n      <div style=\"display:flex;align-items:center;gap:12px;margin-bottom:14px;\">\n        <img src=\"{{ printf $crest $id }}\" alt=\"\" style=\"display:inline-block;width:40px;height:40px;object-fit:contain;\">\n        <div style=\"min-width:0;\">\n          <p class=\"color-highlight size-h3\">{{ $past.JSON.String \"team.displayName\" }}</p>\n          {{ if $standing }}<p class=\"size-h6 color-subdue\">{{ $standing }}</p>{{ end }}\n        </div>\n      </div>\n      {{ $events := $next.JSON.Array \"events\" }}\n      <p class=\"size-h6 color-subdue\" style=\"text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;\">{{ $tNext }}</p>\n      {{ if eq (len $events) 0 }}<p class=\"color-subdue\">{{ $tNone }}</p>{{ end }}\n      <ul class=\"list list-gap-10\">\n      {{ range $i, $e := $events }}{{ if lt $i ($.Options.IntOr \"next-count\" 4) }}\n        {{ $t := (parseTime $layout ($e.String \"date\")).Local }}\n        {{ $day := findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }}\n        {{ $mon := findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Month) (printf \"_ %s\" $months) }}\n        {{ $state := $e.String \"competitions.0.status.type.state\" }}\n        <li>\n          <div style=\"display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;\">\n            {{ range $j, $c := $e.Array \"competitions.0.competitors\" }}\n              {{ if eq $j 1 }}<span class=\"{{ if eq $state \"in\" }}color-negative{{ else }}color-highlight{{ end }} size-h5\" style=\"text-align:center;white-space:nowrap;\">{{ if eq $state \"in\" }}{{ $c.String \"score.displayValue\" }}{{ else }}{{ $t.Format $clock }}{{ end }}</span>{{ end }}\n              <span style=\"display:flex;align-items:center;gap:6px;min-width:0;{{ if eq $j 0 }}justify-content:flex-end;text-align:right;{{ end }}\">\n                {{ if eq $j 1 }}<img src=\"{{ printf $crest ($c.String \"team.id\") }}\" alt=\"\" style=\"display:inline-block;width:20px;height:20px;object-fit:contain;flex:none;\">{{ end }}\n                <span class=\"{{ if eq ($c.String \"team.id\") $id }}color-highlight{{ end }}\" style=\"overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">{{ $c.String \"team.displayName\" }}</span>\n                {{ if eq $j 0 }}<img src=\"{{ printf $crest ($c.String \"team.id\") }}\" alt=\"\" style=\"display:inline-block;width:20px;height:20px;object-fit:contain;flex:none;\">{{ end }}\n              </span>\n            {{ end }}\n          </div>\n          <p class=\"size-h6 color-subdue\" style=\"text-align:center;margin-top:2px;\">{{ $day }} {{ $t.Format \"02\" }} {{ $mon }} · {{ $e.String \"league.shortName\" }}{{ if eq $i 0 }}{{ with $e.String \"competitions.0.venue.fullName\" }} · {{ . }}{{ end }}{{ end }}</p>\n        </li>\n      {{ end }}{{ end }}\n      </ul>\n      <p class=\"size-h6 color-subdue\" style=\"text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px;\">{{ $tResults }}</p>\n      {{ if eq (len ($past.JSON.Array \"events\")) 0 }}<p class=\"color-subdue\">{{ $tNoRes }}</p>{{ end }}\n      <ul class=\"list list-gap-8\">\n      {{ range $i, $e := $past.JSON.Array \"events\" }}{{ if lt $i ($.Options.IntOr \"result-count\" 5) }}\n        {{ $t := (parseTime $layout ($e.String \"date\")).Local }}\n        {{ $mon := findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Month) (printf \"_ %s\" $months) }}\n        {{ $opp := \"\" }}{{ $oppId := \"\" }}{{ $ms := 0 }}{{ $os := 0 }}{{ $home := false }}\n        {{ range $e.Array \"competitions.0.competitors\" }}\n          {{ if eq (.String \"team.id\") $id }}{{ $ms = .Int \"score.value\" }}{{ $home = eq (.String \"homeAway\") \"home\" }}\n          {{ else }}{{ $opp = .String \"team.displayName\" }}{{ $oppId = .String \"team.id\" }}{{ $os = .Int \"score.value\" }}{{ end }}\n        {{ end }}\n        {{ $r := $tD }}{{ $col := \"color-subdue\" }}\n        {{ if gt $ms $os }}{{ $r = $tW }}{{ $col = \"color-positive\" }}{{ else if lt $ms $os }}{{ $r = $tL }}{{ $col = \"color-negative\" }}{{ end }}\n        <li style=\"display:flex;align-items:center;gap:8px;\">\n          <span class=\"{{ $col }}\" style=\"flex:none;width:20px;height:20px;border:1px solid currentColor;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;\">{{ $r }}</span>\n          <img src=\"{{ printf $crest $oppId }}\" alt=\"\" style=\"display:inline-block;width:18px;height:18px;object-fit:contain;flex:none;\">\n          <span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;\">{{ if $home }}{{ $opp }}{{ else }}@ {{ $opp }}{{ end }}</span>\n          <span class=\"color-highlight\" style=\"flex:none;\">{{ $ms }}–{{ $os }}</span>\n          <span class=\"size-h6 color-subdue\" style=\"flex:none;width:56px;text-align:right;\">{{ $t.Format \"02\" }} {{ $mon }}</span>\n        </li>\n      {{ end }}{{ end }}\n      </ul>\n    {{ end }}\n",
+     "variables": [
+      "FOOTBALL_ESPN_TEAM_ID",
+      "FOOTBALL_ESPN_LANGUAGE",
+      "FOOTBALL_ESPN_NEXT_COUNT",
+      "FOOTBALL_ESPN_RESULT_COUNT",
+      "FOOTBALL_ESPN_TIME_FORMAT"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
    "dir": "forgejo-repos",
    "title": "Forgejo repos",
    "description": "show data about latest repos from forgejo instance.",
@@ -3935,6 +4603,57 @@
      "variables": [
       "FORGEJO_URL",
       "FORGEJO_TOKEN"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "formula1-weekend-map",
+   "title": "Formula 1 Weekend Map",
+   "description": "Next Grand Prix with the circuit outline and every session in your local time, plus drivers' and constructors' standings and the last race, using the Jolpica F1 API",
+   "author": "darkbringer1",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Next Grand Prix",
+     "yaml": "- type: custom-api\n  title: Next Grand Prix\n  cache: 1h\n  url: https://api.jolpi.ca/ergast/f1/current/next.json\n  options:\n    language: ${F1_WEEKEND_LANGUAGE}         # en, tr, de, es, fr, pt, it\n    map: ${F1_WEEKEND_MAP}           # track (circuit outline), osm (street map) or none\n    time-format: \"${F1_WEEKEND_TIME_FORMAT}\"\n    # track-color: \"#e5d486\" # default: the theme's primary colour\n  template: |\n    {{ $lang := .Options.StringOr \"language\" \"en\" }}\n    {{ $L := \"fp1=Practice 1|fp2=Practice 2|fp3=Practice 3|sq=Sprint Qualifying|sprint=Sprint|quali=Qualifying|race=Race|map=Larger map|round=Round|days=Sun Mon Tue Wed Thu Fri Sat\" }}\n    {{ if eq $lang \"tr\" }}{{ $L = \"fp1=1. Antrenman|fp2=2. Antrenman|fp3=3. Antrenman|sq=Sprint Sıralama|sprint=Sprint|quali=Sıralama|race=Yarış|map=Büyük harita|round=Etap|days=Paz Pzt Sal Çar Per Cum Cmt\" }}{{ end }}\n    {{ if eq $lang \"de\" }}{{ $L = \"fp1=1. Training|fp2=2. Training|fp3=3. Training|sq=Sprint-Qualifying|sprint=Sprint|quali=Qualifying|race=Rennen|map=Größere Karte|round=Runde|days=So Mo Di Mi Do Fr Sa\" }}{{ end }}\n    {{ if eq $lang \"es\" }}{{ $L = \"fp1=Libres 1|fp2=Libres 2|fp3=Libres 3|sq=Clasificación sprint|sprint=Sprint|quali=Clasificación|race=Carrera|map=Mapa más grande|round=Ronda|days=dom lun mar mié jue vie sáb\" }}{{ end }}\n    {{ if eq $lang \"fr\" }}{{ $L = \"fp1=Essais libres 1|fp2=Essais libres 2|fp3=Essais libres 3|sq=Qualifications sprint|sprint=Sprint|quali=Qualifications|race=Course|map=Agrandir la carte|round=Manche|days=dim lun mar mer jeu ven sam\" }}{{ end }}\n    {{ if eq $lang \"pt\" }}{{ $L = \"fp1=Treino livre 1|fp2=Treino livre 2|fp3=Treino livre 3|sq=Classificação sprint|sprint=Sprint|quali=Classificação|race=Corrida|map=Mapa maior|round=Etapa|days=dom seg ter qua qui sex sáb\" }}{{ end }}\n    {{ if eq $lang \"it\" }}{{ $L = \"fp1=Prove libere 1|fp2=Prove libere 2|fp3=Prove libere 3|sq=Qualifiche sprint|sprint=Sprint|quali=Qualifiche|race=Gara|map=Mappa più grande|round=Round|days=dom lun mar mer gio ven sab\" }}{{ end }}\n    {{ $days := .Options.StringOr \"day-names\" (findSubmatch \"days=([^|]*)\" $L) }}\n    {{ $clock := .Options.StringOr \"time-format\" \"15:04\" }}\n    {{ $mode := .Options.StringOr \"map\" \"track\" }}\n    {{ $r := \"MRData.RaceTable.Races.0\" }}\n    {{ $season := .JSON.Int \"MRData.RaceTable.season\" }}\n    {{ $lat := .JSON.Float (printf \"%s.Circuit.Location.lat\" $r) }}\n    {{ $lon := .JSON.Float (printf \"%s.Circuit.Location.long\" $r) }}\n    {{ $cid := .JSON.String (printf \"%s.Circuit.circuitId\" $r) }}\n    {{ $keys := \"albert_park=10|shanghai=49|suzuka=46|bahrain=63|jeddah=149|miami=151|villeneuve=23|monaco=22|catalunya=15|red_bull_ring=19|silverstone=2|spa=7|hungaroring=4|zandvoort=55|monza=39|madring=153|baku=144|sepang=12|marina_bay=61|americas=9|rodriguez=65|interlagos=14|vegas=152|losail=150|yas_marina=70|imola=6|portimao=147|ricard=28|istanbul=59|mugello=146|nurburgring=72|hockenheimring=34|sochi=79\" }}\n    {{ $key := findSubmatch (printf `(?:^|\\|)%s=(\\d+)` $cid) $keys }}\n    {{ $mv := 0 }}{{ $hasTrack := false }}\n    {{ if and (eq $mode \"track\") (ne $key \"\") }}\n      {{ $mv = newRequest (printf \"https://api.multiviewer.app/api/v1/circuits/%s/%d\" $key $season) | getResponse }}\n      {{ if eq $mv.Response.StatusCode 200 }}{{ $hasTrack = true }}{{ else }}\n        {{ $mv = newRequest (printf \"https://api.multiviewer.app/api/v1/circuits/%s/%d\" $key (toInt (sub (toFloat $season) 1))) | getResponse }}\n        {{ if eq $mv.Response.StatusCode 200 }}{{ $hasTrack = true }}{{ end }}\n      {{ end }}\n    {{ end }}\n    {{ if and (eq $mode \"track\") (not $hasTrack) }}{{ $mode = \"osm\" }}{{ end }}\n    <div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: center;\">\n      {{ if $hasTrack }}\n        {{ $deg := toInt ($mv.JSON.Float \"rotation\") }}{{ $deg = mod $deg 360 }}{{ if gt $deg 180 }}{{ $deg = add (toFloat $deg) -360.0 | toInt }}{{ end }}{{ if lt $deg -180 }}{{ $deg = add (toFloat $deg) 360.0 | toInt }}{{ end }}\n        {{ $a := mul (toFloat $deg) 0.0174533 }}{{ $a2 := mul $a $a }}\n        {{ $sin := mul $a (add 1.0 (mul $a2 (add -0.1666667 (mul $a2 (add 0.0083333 (mul $a2 (add -0.000198413 (mul $a2 (add 0.0000027557 (mul $a2 -0.0000000251)))))))))) }}\n        {{ $cos := add 1.0 (mul $a2 (add -0.5 (mul $a2 (add 0.0416667 (mul $a2 (add -0.00138889 (mul $a2 (add 0.0000248016 (mul $a2 (add -0.000000275573 (mul $a2 0.00000000208768))))))))))) }}\n        {{ $ys := $mv.JSON.Array \"y\" }}\n        {{ $minx := 1e9 }}{{ $maxx := -1e9 }}{{ $miny := 1e9 }}{{ $maxy := -1e9 }}{{ $pts := \"\" }}{{ $sx := 0.0 }}{{ $sy := 0.0 }}\n        {{ range $i, $e := $mv.JSON.Array \"x\" }}\n          {{ $x0 := $e.Float \"\" }}{{ $y0 := (index $ys $i).Float \"\" }}\n          {{ $x := sub (mul $x0 $cos) (mul $y0 $sin) }}{{ $y := mul (add (mul $x0 $sin) (mul $y0 $cos)) -1.0 }}\n          {{ if eq $i 0 }}{{ $sx = $x }}{{ $sy = $y }}{{ end }}\n          {{ if lt $x $minx }}{{ $minx = $x }}{{ end }}{{ if gt $x $maxx }}{{ $maxx = $x }}{{ end }}\n          {{ if lt $y $miny }}{{ $miny = $y }}{{ end }}{{ if gt $y $maxy }}{{ $maxy = $y }}{{ end }}\n          {{ $pts = printf \"%s%.0f,%.0f \" $pts $x $y }}\n        {{ end }}\n        {{ $w := sub $maxx $minx }}{{ $h := sub $maxy $miny }}{{ $pad := div (add $w $h) 25.0 }}\n        <svg viewBox=\"{{ printf \"%.0f %.0f %.0f %.0f\" (sub $minx $pad) (sub $miny $pad) (add $w (mul $pad 2.0)) (add $h (mul $pad 2.0)) }}\" role=\"img\" aria-label=\"Circuit outline\" class=\"color-primary\" style=\"width: 100%; max-height: 280px;\">\n          <polygon points=\"{{ $pts }}\" fill=\"none\" stroke=\"{{ .Options.StringOr \"track-color\" \"currentColor\" }}\" stroke-width=\"{{ printf \"%.0f\" (div (add $w $h) 90.0) }}\" stroke-linejoin=\"round\"/>\n          <circle cx=\"{{ printf \"%.0f\" $sx }}\" cy=\"{{ printf \"%.0f\" $sy }}\" r=\"{{ printf \"%.0f\" (div (add $w $h) 70.0) }}\" fill=\"var(--color-negative)\"/>\n        </svg>\n      {{ else if eq $mode \"osm\" }}\n      <iframe loading=\"lazy\" referrerpolicy=\"no-referrer\" title=\"Circuit map\" style=\"width: 100%; height: 320px; border: 0; border-radius: var(--border-radius);\"\n        src=\"https://www.openstreetmap.org/export/embed.html?bbox={{ sub $lon 0.018 }}%2C{{ sub $lat 0.011 }}%2C{{ add $lon 0.018 }}%2C{{ add $lat 0.011 }}&amp;layer=mapnik&amp;marker={{ $lat }}%2C{{ $lon }}\"></iframe>\n      {{ end }}\n      <div>\n        <p class=\"size-h6 color-subdue\">{{ $season }} · {{ .Options.StringOr \"label-round\" (findSubmatch \"round=([^|]*)\" $L) }} {{ .JSON.String (printf \"%s.round\" $r) }}</p>\n        <p class=\"color-highlight\">{{ .JSON.String (printf \"%s.raceName\" $r) }}</p>\n        <p class=\"size-h6 color-subdue\">{{ .JSON.String (printf \"%s.Circuit.circuitName\" $r) }}, {{ .JSON.String (printf \"%s.Circuit.Location.locality\" $r) }}, {{ .JSON.String (printf \"%s.Circuit.Location.country\" $r) }}</p>\n        <ul class=\"list list-gap-6\" style=\"margin-top: 10px;\">\n          {{ if .JSON.Exists (printf \"%s.FirstPractice\" $r) }}{{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.FirstPractice.date\" $r)) (.JSON.String (printf \"%s.FirstPractice.time\" $r)))).Local }}<li class=\"flex justify-between gap-10\"><span>{{ .Options.StringOr \"label-fp1\" (findSubmatch \"fp1=([^|]*)\" $L) }}</span><span class=\"color-subdue\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>{{ end }}\n          {{ if .JSON.Exists (printf \"%s.SecondPractice\" $r) }}{{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.SecondPractice.date\" $r)) (.JSON.String (printf \"%s.SecondPractice.time\" $r)))).Local }}<li class=\"flex justify-between gap-10\"><span>{{ .Options.StringOr \"label-fp2\" (findSubmatch \"fp2=([^|]*)\" $L) }}</span><span class=\"color-subdue\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>{{ end }}\n          {{ if .JSON.Exists (printf \"%s.ThirdPractice\" $r) }}{{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.ThirdPractice.date\" $r)) (.JSON.String (printf \"%s.ThirdPractice.time\" $r)))).Local }}<li class=\"flex justify-between gap-10\"><span>{{ .Options.StringOr \"label-fp3\" (findSubmatch \"fp3=([^|]*)\" $L) }}</span><span class=\"color-subdue\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>{{ end }}\n          {{ if .JSON.Exists (printf \"%s.SprintQualifying\" $r) }}{{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.SprintQualifying.date\" $r)) (.JSON.String (printf \"%s.SprintQualifying.time\" $r)))).Local }}<li class=\"flex justify-between gap-10\"><span>{{ .Options.StringOr \"label-sq\" (findSubmatch \"sq=([^|]*)\" $L) }}</span><span class=\"color-subdue\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>{{ end }}\n          {{ if .JSON.Exists (printf \"%s.Sprint\" $r) }}{{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.Sprint.date\" $r)) (.JSON.String (printf \"%s.Sprint.time\" $r)))).Local }}<li class=\"flex justify-between gap-10\"><span>{{ .Options.StringOr \"label-sprint\" (findSubmatch \"sprint=([^|]*)\" $L) }}</span><span class=\"color-subdue\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>{{ end }}\n          {{ if .JSON.Exists (printf \"%s.Qualifying\" $r) }}{{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.Qualifying.date\" $r)) (.JSON.String (printf \"%s.Qualifying.time\" $r)))).Local }}<li class=\"flex justify-between gap-10\"><span>{{ .Options.StringOr \"label-quali\" (findSubmatch \"quali=([^|]*)\" $L) }}</span><span class=\"color-subdue\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>{{ end }}\n          {{ $t := (parseTime \"RFC3339\" (printf \"%sT%s\" (.JSON.String (printf \"%s.date\" $r)) (.JSON.String (printf \"%s.time\" $r)))).Local }}\n          <li class=\"flex justify-between gap-10\"><span class=\"color-primary\">{{ .Options.StringOr \"label-race\" (findSubmatch \"race=([^|]*)\" $L) }}</span><span class=\"color-highlight\">{{ findSubmatch (printf `^(?:\\S+ ){%d}(\\S+)` $t.Weekday) $days }} {{ $t.Format $clock }}</span></li>\n        </ul>\n        <p class=\"size-h6 color-subdue\" style=\"margin-top: 8px;\"><a href=\"https://www.openstreetmap.org/?mlat={{ $lat }}&amp;mlon={{ $lon }}#map=15/{{ $lat }}/{{ $lon }}\" target=\"_blank\" rel=\"noreferrer\">{{ .Options.StringOr \"label-map\" (findSubmatch \"map=([^|]*)\" $L) }}</a></p>\n      </div>\n    </div>\n",
+     "variables": [
+      "F1_WEEKEND_LANGUAGE",
+      "F1_WEEKEND_MAP",
+      "F1_WEEKEND_TIME_FORMAT"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Drivers' Championship",
+     "yaml": "- type: custom-api\n  title: Drivers' Championship\n  cache: 1h\n  url: https://api.jolpi.ca/ergast/f1/current/driverStandings.json\n  options:\n    language: ${F1_WEEKEND_LANGUAGE}         # en, tr, de, es, fr, pt, it\n    limit: 10\n  template: |\n    {{ $lang := .Options.StringOr \"language\" \"en\" }}\n    {{ $L := \"pts=pts|win=win|wins=wins|after=After round %s\" }}\n    {{ if eq $lang \"tr\" }}{{ $L = \"pts=puan|win=galibiyet|wins=galibiyet|after=%s. yarıştan sonra\" }}{{ end }}\n    {{ if eq $lang \"de\" }}{{ $L = \"pts=Pkt.|win=Sieg|wins=Siege|after=Nach Runde %s\" }}{{ end }}\n    {{ if eq $lang \"es\" }}{{ $L = \"pts=pts|win=victoria|wins=victorias|after=Tras la ronda %s\" }}{{ end }}\n    {{ if eq $lang \"fr\" }}{{ $L = \"pts=pts|win=victoire|wins=victoires|after=Après la manche %s\" }}{{ end }}\n    {{ if eq $lang \"pt\" }}{{ $L = \"pts=pts|win=vitória|wins=vitórias|after=Após a etapa %s\" }}{{ end }}\n    {{ if eq $lang \"it\" }}{{ $L = \"pts=punti|win=vittoria|wins=vittorie|after=Dopo il round %s\" }}{{ end }}\n    {{ $s := \"MRData.StandingsTable.StandingsLists.0\" }}\n    {{ $limit := .Options.IntOr \"limit\" 10 }}\n    <ul class=\"list list-gap-6\">\n      {{ range $i, $d := .JSON.Array (printf \"%s.DriverStandings\" $s) }}{{ if lt $i $limit }}\n      <li class=\"flex items-center gap-10\">\n        <span class=\"color-subdue\" style=\"min-width: 2ch; text-align: right;\">{{ $d.String \"positionText\" }}</span>\n        <div class=\"grow min-width-0\">\n          <p class=\"{{ if eq $i 0 }}color-primary{{ else }}color-highlight{{ end }} text-truncate\">{{ $d.String \"Driver.givenName\" }} {{ $d.String \"Driver.familyName\" }}</p>\n          <p class=\"size-h6 color-subdue text-truncate\">{{ $d.String \"Constructors.0.name\" | trimSuffix \" F1 Team\" | replaceMatches \"^RB$\" \"Racing Bulls\" }}{{ if gt ($d.Int \"wins\") 0 }} · {{ $d.String \"wins\" }} {{ if eq ($d.Int \"wins\") 1 }}{{ findSubmatch \"win=([^|]*)\" $L }}{{ else }}{{ findSubmatch \"wins=([^|]*)\" $L }}{{ end }}{{ end }}</p>\n        </div>\n        <span class=\"{{ if eq $i 0 }}color-primary{{ else }}color-highlight{{ end }}\">{{ $d.String \"points\" }} <span class=\"size-h6 color-subdue\">{{ findSubmatch \"pts=([^|]*)\" $L }}</span></span>\n      </li>\n      {{ end }}{{ end }}\n    </ul>\n    <p class=\"size-h6 color-subdue\" style=\"margin-top: 8px;\">{{ .JSON.String \"MRData.StandingsTable.season\" }} · {{ printf (findSubmatch \"after=([^|]*)\" $L) (.JSON.String (printf \"%s.round\" $s)) }}</p>\n",
+     "variables": [
+      "F1_WEEKEND_LANGUAGE"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Constructors' Championship",
+     "yaml": "- type: custom-api\n  title: Constructors' Championship\n  cache: 1h\n  url: https://api.jolpi.ca/ergast/f1/current/constructorStandings.json\n  options:\n    language: ${F1_WEEKEND_LANGUAGE}         # en, tr, de, es, fr, pt, it\n    limit: 11\n  template: |\n    {{ $lang := .Options.StringOr \"language\" \"en\" }}\n    {{ $L := \"pts=pts|win=win|wins=wins|after=After round %s\" }}\n    {{ if eq $lang \"tr\" }}{{ $L = \"pts=puan|win=galibiyet|wins=galibiyet|after=%s. yarıştan sonra\" }}{{ end }}\n    {{ if eq $lang \"de\" }}{{ $L = \"pts=Pkt.|win=Sieg|wins=Siege|after=Nach Runde %s\" }}{{ end }}\n    {{ if eq $lang \"es\" }}{{ $L = \"pts=pts|win=victoria|wins=victorias|after=Tras la ronda %s\" }}{{ end }}\n    {{ if eq $lang \"fr\" }}{{ $L = \"pts=pts|win=victoire|wins=victoires|after=Après la manche %s\" }}{{ end }}\n    {{ if eq $lang \"pt\" }}{{ $L = \"pts=pts|win=vitória|wins=vitórias|after=Após a etapa %s\" }}{{ end }}\n    {{ if eq $lang \"it\" }}{{ $L = \"pts=punti|win=vittoria|wins=vittorie|after=Dopo il round %s\" }}{{ end }}\n    {{ $s := \"MRData.StandingsTable.StandingsLists.0\" }}\n    {{ $limit := .Options.IntOr \"limit\" 11 }}\n    <ul class=\"list list-gap-6\">\n      {{ range $i, $d := .JSON.Array (printf \"%s.ConstructorStandings\" $s) }}{{ if lt $i $limit }}\n      <li class=\"flex items-center gap-10\">\n        <span class=\"color-subdue\" style=\"min-width: 2ch; text-align: right;\">{{ $d.String \"positionText\" }}</span>\n        <div class=\"grow min-width-0\">\n          <p class=\"{{ if eq $i 0 }}color-primary{{ else }}color-highlight{{ end }} text-truncate\">{{ $d.String \"Constructor.name\" | trimSuffix \" F1 Team\" | replaceMatches \"^RB$\" \"Racing Bulls\" }}</p>\n          <p class=\"size-h6 color-subdue text-truncate\">{{ $d.String \"Constructor.nationality\" }}{{ if gt ($d.Int \"wins\") 0 }} · {{ $d.String \"wins\" }} {{ if eq ($d.Int \"wins\") 1 }}{{ findSubmatch \"win=([^|]*)\" $L }}{{ else }}{{ findSubmatch \"wins=([^|]*)\" $L }}{{ end }}{{ end }}</p>\n        </div>\n        <span class=\"{{ if eq $i 0 }}color-primary{{ else }}color-highlight{{ end }}\">{{ $d.String \"points\" }} <span class=\"size-h6 color-subdue\">{{ findSubmatch \"pts=([^|]*)\" $L }}</span></span>\n      </li>\n      {{ end }}{{ end }}\n    </ul>\n    <p class=\"size-h6 color-subdue\" style=\"margin-top: 8px;\">{{ .JSON.String \"MRData.StandingsTable.season\" }} · {{ printf (findSubmatch \"after=([^|]*)\" $L) (.JSON.String (printf \"%s.round\" $s)) }}</p>\n",
+     "variables": [
+      "F1_WEEKEND_LANGUAGE"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Last Race",
+     "yaml": "- type: custom-api\n  title: Last Race\n  cache: 1h\n  url: https://api.jolpi.ca/ergast/f1/current/last/results.json\n  options:\n    language: ${F1_WEEKEND_LANGUAGE}         # en, tr, de, es, fr, pt, it\n    limit: 10\n  template: |\n    {{ $lang := .Options.StringOr \"language\" \"en\" }}\n    {{ $L := \"pts=pts|fl=Fastest lap|Retired=Retired|Lapped=Lapped|Disqualified=Disqualified|Did not start=Did not start\" }}\n    {{ if eq $lang \"tr\" }}{{ $L = \"pts=puan|fl=En hızlı tur|Retired=Yarış dışı|Lapped=Tur geride|Disqualified=Diskalifiye|Did not start=Başlamadı\" }}{{ end }}\n    {{ if eq $lang \"de\" }}{{ $L = \"pts=Pkt.|fl=Schnellste Runde|Retired=Ausgefallen|Lapped=Überrundet|Disqualified=Disqualifiziert|Did not start=Nicht gestartet\" }}{{ end }}\n    {{ if eq $lang \"es\" }}{{ $L = \"pts=pts|fl=Vuelta rápida|Retired=Abandono|Lapped=Doblado|Disqualified=Descalificado|Did not start=No tomó la salida\" }}{{ end }}\n    {{ if eq $lang \"fr\" }}{{ $L = \"pts=pts|fl=Meilleur tour|Retired=Abandon|Lapped=Doublé|Disqualified=Disqualifié|Did not start=Non partant\" }}{{ end }}\n    {{ if eq $lang \"pt\" }}{{ $L = \"pts=pts|fl=Volta mais rápida|Retired=Abandono|Lapped=Retardatário|Disqualified=Desclassificado|Did not start=Não largou\" }}{{ end }}\n    {{ if eq $lang \"it\" }}{{ $L = \"pts=punti|fl=Giro più veloce|Retired=Ritirato|Lapped=Doppiato|Disqualified=Squalificato|Did not start=Non partito\" }}{{ end }}\n    {{ $r := \"MRData.RaceTable.Races.0\" }}\n    {{ $limit := .Options.IntOr \"limit\" 10 }}\n    <p class=\"color-highlight\">{{ .JSON.String (printf \"%s.raceName\" $r) }}</p>\n    <p class=\"size-h6 color-subdue\">{{ .JSON.String (printf \"%s.Circuit.circuitName\" $r) }} · {{ (parseTime \"DateOnly\" (.JSON.String (printf \"%s.date\" $r))).Format \"02.01.2006\" }}</p>\n    <ul class=\"list list-gap-6\" style=\"margin-top: 10px;\">\n      {{ range $i, $d := .JSON.Array (printf \"%s.Results\" $r) }}{{ if lt $i $limit }}\n      <li class=\"flex items-center gap-10\">\n        <span class=\"color-subdue\" style=\"min-width: 2ch; text-align: right;\">{{ $d.String \"positionText\" }}</span>\n        <div class=\"grow min-width-0\">\n          <p class=\"{{ if eq $i 0 }}color-primary{{ else }}color-highlight{{ end }} text-truncate\">{{ $d.String \"Driver.givenName\" }} {{ $d.String \"Driver.familyName\" }}</p>\n          <p class=\"size-h6 color-subdue text-truncate\">{{ $d.String \"Constructor.name\" | trimSuffix \" F1 Team\" | replaceMatches \"^RB$\" \"Racing Bulls\" }}{{ if eq ($d.String \"FastestLap.rank\") \"1\" }} · {{ findSubmatch \"fl=([^|]*)\" $L }}{{ end }}</p>\n        </div>\n        <span class=\"size-h6 color-subdue text-right\">{{ if $d.Exists \"Time.time\" }}{{ $d.String \"Time.time\" }}{{ else }}{{ $st := $d.String \"status\" }}{{ $tr := findSubmatch (printf `(?:^|\\|)%s=([^|]*)` $st) $L }}{{ if $tr }}{{ $tr }}{{ else }}{{ $st }}{{ end }}{{ end }}</span>\n      </li>\n      {{ end }}{{ end }}\n    </ul>\n",
+     "variables": [
+      "F1_WEEKEND_LANGUAGE"
      ],
      "check": {
       "ok": true
@@ -3989,6 +4708,46 @@
      ],
      "check": {
       "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "fpl-team-rank",
+   "title": "FPL Team Rank",
+   "description": "Shows Fantasy Premier League team rank, current gameweek points, total points, and rank delta",
+   "author": "jlioanag",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "FPL Team Rank",
+     "yaml": "- type: custom-api\n  title: FPL Team Rank\n  cache: 5m\n  url: https://fantasy.premierleague.com/api/entry/${FPL_TEAM_ID}/history/\n  template: |\n    {{ $data := .JSON }}\n    {{ $current := $data.Array \"current\" }}\n    {{ if ge (len $current) 1 }}\n      {{ $last := index $current (sub (len $current) 1) }}\n      {{ $gwPoints := $last.Int \"points\" }}\n      {{ $total := $last.Int \"total_points\" }}\n      {{ $rank := $last.Int \"overall_rank\" }}\n      <div class=\"flex flex-column gap-10\">\n        <div class=\"flex justify-between\">\n          <div class=\"size-h6\">TOTAL POINTS</div>\n          <div class=\"color-highlight size-h3\">{{ $total | formatNumber }}</div>\n        </div>\n        <div class=\"flex justify-between\">\n          <div class=\"size-h6\">GW POINTS</div>\n          <div class=\"color-primary size-h3\">{{ $gwPoints | formatNumber }}</div>\n        </div>\n        <div class=\"flex justify-between\">\n          <div class=\"size-h6\">OVERALL RANK</div>\n          <div class=\"size-h3\">{{ $rank | formatNumber }}</div>\n        </div>\n        {{ if ge (len $current) 2 }}\n          {{ $prev := index $current (sub (len $current) 2) }}\n          {{ $prevValue := $prev.Int \"overall_rank\" }}\n          {{ $currValue := $last.Int \"overall_rank\" }}\n          {{ $delta := sub $currValue $prevValue }}\n          <div class=\"flex justify-between\">\n            <div class=\"size-h6\">Δ</div>\n            {{ if gt $delta 0 }}\n              <div class=\"color-negative size-h5\">+{{ $delta | formatNumber }} ({{ $prevValue | formatNumber}})</div>\n            {{ else if lt $delta 0 }}\n              <div class=\"color-positive size-h5\">{{ $delta | formatNumber }} ({{ $prevValue | formatNumber}})</div>\n            {{ else }}\n              <div class=\"color-subdue size-h5\">-</div>\n            {{ end }}\n          </div>\n        {{ end }}\n      </div>\n    {{ end }}\n",
+     "variables": [
+      "FPL_TEAM_ID"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "freshrss-unread",
+   "title": "FreshRSS Unread",
+   "description": "show the unread count and the latest unread articles from FreshRSS",
+   "author": "Hellraiser28",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "",
+     "yaml": "- type: custom-api\n  title: FreshRSS\n  title-url: ${FRESHRSS_URL}\n  cache: 5m\n  url: ${FRESHRSS_URL}/api/greader.php/reader/api/0/unread-count?output=json\n  headers:\n    Authorization: GoogleLogin auth=${FRESHRSS_API_TOKEN}\n  options:\n    item-count: 5\n  template: |\n    {{ $unread := 0 }}\n    {{ range .JSON.Array \"unreadcounts\" }}\n      {{ if eq (.String \"id\") \"user/-/state/com.google/reading-list\" }}{{ $unread = .Int \"count\" }}{{ end }}\n    {{ end }}\n\n    <div class=\"flex justify-between items-center margin-bottom-15\">\n      <span class=\"color-subdue\">Unread articles</span>\n      <span class=\"color-highlight size-h3\">{{ $unread | formatNumber }}</span>\n    </div>\n\n    {{ $stream := newRequest (printf \"%s/api/greader.php/reader/api/0/stream/contents/user/-/state/com.google/reading-list?output=json&xt=user/-/state/com.google/read&n=%d\" \"${FRESHRSS_URL}\" (.Options.IntOr \"item-count\" 5))\n        | withHeader \"Authorization\" \"GoogleLogin auth=${FRESHRSS_API_TOKEN}\"\n        | getResponse }}\n\n    {{ if ne $stream.Response.StatusCode 200 }}\n      <p class=\"color-negative\">Could not load the articles: {{ $stream.Response.Status }}</p>\n    {{ else }}\n      {{ $items := $stream.JSON.Array \"items\" }}\n      {{ if eq (len $items) 0 }}\n        <p class=\"color-positive\">All caught up</p>\n      {{ else }}\n        <ul class=\"list list-gap-10\">\n          {{ range $items }}\n            {{/* FreshRSS sends \"&\" as the full-width \"＆\" for compatibility with older clients */}}\n            {{ $title := .String \"title\" | replaceAll \"＆\" \"&\" }}\n            {{ $href := \"\" }}\n            {{ range .Array \"alternate\" }}{{ $href = .String \"href\" }}{{ end }}\n            <li>\n              {{ if $href }}\n                <a class=\"size-h5 color-primary-if-not-visited text-truncate-2-lines\" href=\"{{ $href }}\" target=\"_blank\" rel=\"noreferrer\">{{ $title }}</a>\n              {{ else }}\n                <span class=\"size-h5 text-truncate-2-lines\">{{ $title }}</span>\n              {{ end }}\n              <ul class=\"list-horizontal-text color-subdue size-h6\">\n                <li>{{ .String \"origin.title\" | replaceAll \"＆\" \"&\" }}</li>\n                <li {{ .String \"published\" | parseRelativeTime \"unix\" }}></li>\n              </ul>\n            </li>\n          {{ end }}\n        </ul>\n      {{ end }}\n    {{ end }}\n",
+     "variables": [
+      "FRESHRSS_URL",
+      "FRESHRSS_API_TOKEN"
+     ],
+     "check": {
+      "ok": false,
+      "message": "Needs an API token fetched by hand with a curl command, which the editor can't do."
      }
     }
    ]
@@ -4254,6 +5013,42 @@
      "check": {
       "ok": false,
       "message": "Needs a Google sign-in done by hand (a browser address and a curl command) to get a refresh token, which the editor can't do."
+     }
+    }
+   ]
+  },
+  {
+   "dir": "google-tasks",
+   "title": "Google Tasks",
+   "description": "Read-only Google Tasks with due dates, subtasks and optional notes, using OAuth refresh credentials.",
+   "author": "chius-me",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Configuration",
+     "yaml": "- type: custom-api\n  title: Tasks\n  title-url: https://tasks.google.com/\n  cache: 15m\n  options:\n    client-id: \"${GOOGLE_CLIENT_ID}\"\n    client-secret: \"${GOOGLE_CLIENT_SECRET}\"\n    refresh-token: \"${GOOGLE_REFRESH_TOKEN}\"\n    list-id: \"@default\"\n    collapse-after: 5\n    show-notes: false\n  template: |\n    {{ $clientID := .Options.StringOr \"client-id\" \"\" | trimSpace }}\n    {{ $clientSecret := .Options.StringOr \"client-secret\" \"\" | trimSpace }}\n    {{ $refreshToken := .Options.StringOr \"refresh-token\" \"\" | trimSpace }}\n    {{ if or (eq $clientID \"\") (eq $clientSecret \"\") (eq $refreshToken \"\") }}\n      <p class=\"color-subdue\">Authorization needed.</p>\n    {{ else }}\n      {{ $body := printf \"client_id=%s&client_secret=%s&refresh_token=%s&grant_type=refresh_token\" (urlquery $clientID) (urlquery $clientSecret) (urlquery $refreshToken) }}\n      {{ $token := newRequest \"https://oauth2.googleapis.com/token\"\n        | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n        | withStringBody $body\n        | getResponse }}\n      {{ if ne $token.Response.StatusCode 200 }}\n        <p class=\"color-negative\">Authorization failed. Reconnect Google.</p>\n      {{ else }}\n        {{ $listID := .Options.StringOr \"list-id\" \"@default\" | trimSpace }}\n        {{ if eq $listID \"\" }}{{ $listID = \"@default\" }}{{ end }}\n        {{ $tasks := newRequest (concat \"https://tasks.googleapis.com/tasks/v1/lists/\" (urlquery $listID) \"/tasks\")\n          | withParameter \"showCompleted\" \"false\"\n          | withParameter \"showDeleted\" \"false\"\n          | withParameter \"showHidden\" \"false\"\n          | withParameter \"showAssigned\" \"true\"\n          | withParameter \"maxResults\" \"100\"\n          | withHeader \"Authorization\" (print \"Bearer \" ($token.JSON.String \"access_token\"))\n          | getResponse }}\n        {{ if ne $tasks.Response.StatusCode 200 }}\n          <p class=\"color-negative\">Unavailable (HTTP {{ $tasks.Response.StatusCode }})</p>\n        {{ else }}\n          {{ $today := now.Local | formatTime \"2006-01-02\" }}\n          {{ $showNotes := .Options.BoolOr \"show-notes\" false }}\n          {{ $collapseAfter := .Options.IntOr \"collapse-after\" 5 }}\n          {{ if lt $collapseAfter 1 }}{{ $collapseAfter = 5 }}{{ end }}\n          {{ $count := 0 }}\n          <ul class=\"list list-gap-14 collapsible-container\" data-collapse-after=\"{{ $collapseAfter }}\">\n            {{ range $tasks.JSON.Array \"items\" }}\n              {{ if and (ne (.String \"status\") \"completed\") (not (.Bool \"deleted\")) (not (.Bool \"hidden\")) }}\n                {{ $count = add $count 1 }}\n                {{ $title := .String \"title\" }}\n                {{ if eq $title \"\" }}{{ $title = \"Untitled\" }}{{ end }}\n                {{ $link := .String \"webViewLink\" }}\n                {{ if eq $link \"\" }}{{ $link = \"https://tasks.google.com/\" }}{{ end }}\n                <li class=\"flex items-start gap-10\" {{ if ne (.String \"parent\") \"\" }}style=\"margin-left: 1.8rem;\"{{ end }}>\n                  <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink: 0; margin-top: 3px;\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>\n                  <div class=\"grow min-width-0\">\n                    <a class=\"color-primary\" href=\"{{ $link }}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"overflow-wrap: anywhere;\">{{ $title }}</a>\n                    {{ $due := .String \"due\" }}\n                    {{ if ne $due \"\" }}\n                      {{ $date := $due | parseTime \"rfc3339\" }}\n                      {{ $day := $date | formatTime \"2006-01-02\" }}\n                      <div class=\"size-h6 {{ if lt $day $today }}color-negative{{ else if eq $day $today }}color-primary{{ else }}color-subdue{{ end }}\">\n                        {{ if lt $day $today }}Overdue · {{ $date | formatTime \"Jan 02\" }}{{ else if eq $day $today }}Today{{ else }}{{ $date | formatTime \"Jan 02\" }}{{ end }}\n                      </div>\n                    {{ end }}\n                    {{ if and $showNotes (ne (.String \"notes\") \"\") }}\n                      <p class=\"size-h6 color-subdue\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">{{ .String \"notes\" }}</p>\n                    {{ end }}\n                  </div>\n                </li>\n              {{ end }}\n            {{ end }}\n          </ul>\n          {{ if eq $count 0 }}<p class=\"color-subdue\">No tasks.</p>{{ end }}\n          {{ if ne ($tasks.JSON.String \"nextPageToken\") \"\" }}\n            <p class=\"size-h6 color-subdue margin-top-10\">Showing the first 100 tasks. <a class=\"color-primary\" href=\"https://tasks.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Tasks →</a></p>\n          {{ end }}\n        {{ end }}\n      {{ end }}\n    {{ end }}\n",
+     "variables": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_REFRESH_TOKEN"
+     ],
+     "check": {
+      "ok": false,
+      "message": "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
+     }
+    },
+    {
+     "name": "Group example",
+     "yaml": "- type: group\n  widgets:\n    - &google-tasks-widget\n      type: custom-api\n      title: Personal\n      title-url: https://tasks.google.com/\n      cache: 15m\n      options: &google-tasks-options\n        client-id: \"${GOOGLE_CLIENT_ID}\"\n        client-secret: \"${GOOGLE_CLIENT_SECRET}\"\n        refresh-token: \"${GOOGLE_REFRESH_TOKEN}\"\n        list-id: \"@default\"\n        collapse-after: 5\n        show-notes: false\n      template: |\n        {{ $clientID := .Options.StringOr \"client-id\" \"\" | trimSpace }}\n        {{ $clientSecret := .Options.StringOr \"client-secret\" \"\" | trimSpace }}\n        {{ $refreshToken := .Options.StringOr \"refresh-token\" \"\" | trimSpace }}\n        {{ if or (eq $clientID \"\") (eq $clientSecret \"\") (eq $refreshToken \"\") }}\n          <p class=\"color-subdue\">Authorization needed.</p>\n        {{ else }}\n          {{ $body := printf \"client_id=%s&client_secret=%s&refresh_token=%s&grant_type=refresh_token\" (urlquery $clientID) (urlquery $clientSecret) (urlquery $refreshToken) }}\n          {{ $token := newRequest \"https://oauth2.googleapis.com/token\"\n            | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n            | withStringBody $body\n            | getResponse }}\n          {{ if ne $token.Response.StatusCode 200 }}\n            <p class=\"color-negative\">Authorization failed. Reconnect Google.</p>\n          {{ else }}\n            {{ $listID := .Options.StringOr \"list-id\" \"@default\" | trimSpace }}\n            {{ if eq $listID \"\" }}{{ $listID = \"@default\" }}{{ end }}\n            {{ $tasks := newRequest (concat \"https://tasks.googleapis.com/tasks/v1/lists/\" (urlquery $listID) \"/tasks\")\n              | withParameter \"showCompleted\" \"false\"\n              | withParameter \"showDeleted\" \"false\"\n              | withParameter \"showHidden\" \"false\"\n              | withParameter \"showAssigned\" \"true\"\n              | withParameter \"maxResults\" \"100\"\n              | withHeader \"Authorization\" (print \"Bearer \" ($token.JSON.String \"access_token\"))\n              | getResponse }}\n            {{ if ne $tasks.Response.StatusCode 200 }}\n              <p class=\"color-negative\">Unavailable (HTTP {{ $tasks.Response.StatusCode }})</p>\n            {{ else }}\n              {{ $today := now.Local | formatTime \"2006-01-02\" }}\n              {{ $showNotes := .Options.BoolOr \"show-notes\" false }}\n              {{ $collapseAfter := .Options.IntOr \"collapse-after\" 5 }}\n              {{ if lt $collapseAfter 1 }}{{ $collapseAfter = 5 }}{{ end }}\n              {{ $count := 0 }}\n              <ul class=\"list list-gap-14 collapsible-container\" data-collapse-after=\"{{ $collapseAfter }}\">\n                {{ range $tasks.JSON.Array \"items\" }}\n                  {{ if and (ne (.String \"status\") \"completed\") (not (.Bool \"deleted\")) (not (.Bool \"hidden\")) }}\n                    {{ $count = add $count 1 }}\n                    {{ $title := .String \"title\" }}\n                    {{ if eq $title \"\" }}{{ $title = \"Untitled\" }}{{ end }}\n                    {{ $link := .String \"webViewLink\" }}\n                    {{ if eq $link \"\" }}{{ $link = \"https://tasks.google.com/\" }}{{ end }}\n                    <li class=\"flex items-start gap-10\" {{ if ne (.String \"parent\") \"\" }}style=\"margin-left: 1.8rem;\"{{ end }}>\n                      <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" style=\"flex-shrink: 0; margin-top: 3px;\"><circle cx=\"8\" cy=\"8\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>\n                      <div class=\"grow min-width-0\">\n                        <a class=\"color-primary\" href=\"{{ $link }}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"overflow-wrap: anywhere;\">{{ $title }}</a>\n                        {{ $due := .String \"due\" }}\n                        {{ if ne $due \"\" }}\n                          {{ $date := $due | parseTime \"rfc3339\" }}\n                          {{ $day := $date | formatTime \"2006-01-02\" }}\n                          <div class=\"size-h6 {{ if lt $day $today }}color-negative{{ else if eq $day $today }}color-primary{{ else }}color-subdue{{ end }}\">\n                            {{ if lt $day $today }}Overdue · {{ $date | formatTime \"Jan 02\" }}{{ else if eq $day $today }}Today{{ else }}{{ $date | formatTime \"Jan 02\" }}{{ end }}\n                          </div>\n                        {{ end }}\n                        {{ if and $showNotes (ne (.String \"notes\") \"\") }}\n                          <p class=\"size-h6 color-subdue\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\">{{ .String \"notes\" }}</p>\n                        {{ end }}\n                      </div>\n                    </li>\n                  {{ end }}\n                {{ end }}\n              </ul>\n              {{ if eq $count 0 }}<p class=\"color-subdue\">No tasks.</p>{{ end }}\n              {{ if ne ($tasks.JSON.String \"nextPageToken\") \"\" }}\n                <p class=\"size-h6 color-subdue margin-top-10\">Showing the first 100 tasks. <a class=\"color-primary\" href=\"https://tasks.google.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Open Tasks →</a></p>\n              {{ end }}\n            {{ end }}\n          {{ end }}\n        {{ end }}\n\n    - <<: *google-tasks-widget\n      title: Work\n      options:\n        <<: *google-tasks-options\n        list-id: \"${GOOGLE_TASKS_WORK_LIST_ID}\"\n",
+     "variables": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "GOOGLE_REFRESH_TOKEN",
+      "GOOGLE_TASKS_WORK_LIST_ID"
+     ],
+     "check": {
+      "ok": false,
+      "message": "Needs a Google sign-in done by hand (Google's Python quickstart) to get a refresh token, which the editor can't do."
      }
     }
    ]
@@ -4855,6 +5650,54 @@
       "MEDIATRACKER_API_KEY",
       "MEDIATRACKER_MEDIA_TYPE",
       "MEDIATRACKER_ITEMS"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "memos-latest",
+   "title": "Memos Latest",
+   "description": "show the latest memos from Memos, with pinned memos marked",
+   "author": "Hellraiser28",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Memos Latest",
+     "yaml": "- type: custom-api\n  title: Memos\n  title-url: ${MEMOS_URL}\n  cache: 5m\n  url: ${MEMOS_URL}/api/v1/memos\n  parameters:\n    pageSize: ${MEMOS_PAGE_SIZE}\n  headers:\n    Authorization: Bearer ${MEMOS_TOKEN}\n  template: |\n    {{ if ne .Response.StatusCode 200 }}\n      <p class=\"color-negative\">Memos returned HTTP {{ .Response.StatusCode }}. Check MEMOS_URL and MEMOS_TOKEN.</p>\n    {{ else }}\n      {{ $memos := .JSON.Array \"memos\" }}\n      {{ if eq (len $memos) 0 }}\n        <p class=\"color-subdue\">No memos yet</p>\n      {{ else }}\n        <ul class=\"list list-gap-10\">\n          {{ range $memos }}\n            {{ $text := .String \"snippet\" | trimSpace }}\n            {{ if eq $text \"\" }}{{ $text = .String \"content\" | trimSpace }}{{ end }}\n            {{ if eq $text \"\" }}{{ $text = \"(no text)\" }}{{ end }}\n            <li>\n              <a class=\"size-h5 color-primary-if-not-visited text-truncate-2-lines\" href=\"${MEMOS_URL}/{{ .String \"name\" }}\" target=\"_blank\" rel=\"noreferrer\">{{ $text }}</a>\n              <ul class=\"list-horizontal-text color-subdue size-h6\">\n                <li {{ .String \"createTime\" | parseRelativeTime \"rfc3339\" }}></li>\n                {{ if .Bool \"pinned\" }}<li>Pinned</li>{{ end }}\n              </ul>\n            </li>\n          {{ end }}\n        </ul>\n      {{ end }}\n    {{ end }}\n",
+     "variables": [
+      "MEMOS_URL",
+      "MEMOS_PAGE_SIZE",
+      "MEMOS_TOKEN"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "mikrotik",
+   "title": "MikroTik",
+   "description": "Display information about your MikroTik device, such as resources, WAN traffic, temperature, uptime, among other things",
+   "author": "henriquesebastiao",
+   "preview": "preview.png",
+   "needs": "The router needs a read-only user and the www-ssl service, set up with the commands on the widget's page.",
+   "variants": [
+    {
+     "name": "MikroTik",
+     "yaml": "- type: custom-api\n  title: MikroTik\n  cache: 30s\n  options:\n    # General options (all optional)\n    show-ports: ${MIKROTIK_SHOW_PORTS}      # set of physical ports (Ether/SFP)\n    show-clients: ${MIKROTIK_SHOW_CLIENTS}    # DHCP lease and Wi-Fi client count\n    show-updates: ${MIKROTIK_SHOW_UPDATES}    # notification of a new RouterOS version (the router needs to run check-for-updates)\n    # One item per device. URL/username/password come from environment variables.\n    devices:\n      - url: ${MIKROTIK_URL}               # e.g.: https://192.168.88.1:3443\n        username: \"${MIKROTIK_USER}\"\n        password: \"${MIKROTIK_PASS}\"\n        allow-insecure: ${MIKROTIK_ALLOW_INSECURE}                   # self-signed certificate on www-ssl\n        wan: \"${MIKROTIK_WAN}\"                            # optional: WAN interface (traffic + IP)\n  template: |\n    <style>\n      .mkt-device + .mkt-device { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--color-separator); }\n      .mkt-head { display: flex; align-items: center; gap: 1rem; min-width: 0; }\n      .mkt-logo { width: 2.6rem; height: 2.6rem; flex-shrink: 0; color: var(--color-text-subdue); }\n      .mkt-online .mkt-logo { color: var(--color-text-base); }\n      .mkt-dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; flex-shrink: 0; background: var(--color-negative); }\n      .mkt-online .mkt-dot { background: var(--color-positive); }\n      .mkt-facts { margin-top: 0.9rem; }\n      .list-horizontal-text.mkt-facts > *:not(:last-child)::after { content: none; }\n      .list-horizontal-text.mkt-facts > *:not(:last-child) { margin-right: 1.2rem; }\n      .mkt-fact { display: inline-flex; align-items: center; gap: 0.4rem; }\n      .mkt-fact svg { width: 1.1em; height: 1.1em; flex-shrink: 0; }\n      .mkt-stats { display: flex; gap: 1.5rem; margin-top: 1.2rem; }\n      .mkt-stats > * { flex: 1; min-width: 0; }\n      .mkt-wan { margin-top: 1.2rem; }\n      .mkt-rates { display: flex; gap: 1.5rem; margin-top: 0.3rem; }\n      .mkt-ports { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }\n      .mkt-port {\n        min-width: 2.2rem; height: 1.8rem; padding-inline: 0.3rem; border-radius: 0.3rem;\n        display: inline-flex; align-items: center; justify-content: center;\n        font-size: var(--font-size-h6); font-variant-numeric: tabular-nums;\n        border: 1px solid var(--color-progress-border); color: var(--color-text-subdue);\n      }\n      .mkt-port { --mkt-port-color: var(--color-positive); }\n      .mkt-port-up { background: var(--mkt-port-color); border-color: var(--mkt-port-color); color: var(--color-widget-background); }\n      .mkt-poe-auto { --mkt-port-color: hsl(135, 50%, 52%); }     /* PoE out auto-on */\n      .mkt-poe-forced { --mkt-port-color: var(--color-negative); } /* PoE out forced-on */\n      .mkt-poe-auto:not(.mkt-port-up), .mkt-poe-forced:not(.mkt-port-up) { border-color: var(--mkt-port-color); color: var(--mkt-port-color); }\n      .mkt-port-off { border-style: dashed; opacity: 0.45; }\n      .mkt-port-wan { outline: 1px solid var(--color-text-base); outline-offset: 2px; }\n      .mkt-debug { margin-top: 1rem; font-size: var(--font-size-h6); color: var(--color-text-subdue); white-space: pre-line; overflow-wrap: anywhere; }\n      @container widget (min-width: 600px) {\n        .mkt-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; align-items: end; }\n      }\n    </style>\n\n    {{- define \"mkt-bps\" -}}\n      {{- if ge . 1e9 }}{{ printf \"%.2f\" (div . 1e9) }}<span class=\"color-base size-h6\"> Gbps</span>\n      {{- else if ge . 1e6 }}{{ printf \"%.1f\" (div . 1e6) }}<span class=\"color-base size-h6\"> Mbps</span>\n      {{- else if ge . 1e3 }}{{ printf \"%.0f\" (div . 1e3) }}<span class=\"color-base size-h6\"> kbps</span>\n      {{- else }}{{ printf \"%.0f\" . }}<span class=\"color-base size-h6\"> bps</span>{{ end -}}\n    {{- end -}}\n\n    {{- define \"mkt-bytes\" -}}\n      {{- if ge . 1073741824.0 }}{{ printf \"%.1f\" (div . 1073741824.0) }} GiB\n      {{- else }}{{ printf \"%.0f\" (div . 1048576.0) }} MiB{{ end -}}\n    {{- end -}}\n\n    {{- $showPorts := .Options.BoolOr \"show-ports\" true }}\n    {{- $showClients := .Options.BoolOr \"show-clients\" true }}\n    {{- $showUpdates := .Options.BoolOr \"show-updates\" true }}\n    {{- $debug := .Options.BoolOr \"debug\" false }}\n    {{- $tplVersion := \"2026-10-21 v4 (rate)\" }}\n    {{- $devices := .JSON.Get (concat \"!\" (.Options.JSON \"devices\")) }}\n\n    {{- range $devices.Array \"\" }}\n      {{- $base := .String \"url\" | trimSuffix \"/\" }}\n      {{- $api := concat $base \"/rest\" }}\n      {{- $user := .String \"username\" }}\n      {{- $pass := .String \"password\" }}\n      {{- $insecure := .Bool \"allow-insecure\" }}\n      {{- $wan := .String \"wan\" }}\n      {{- $name := .String \"name\" }}\n\n      {{- $res := newRequest (concat $api \"/system/resource\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n      {{- $online := eq $res.Response.StatusCode 200 }}\n\n      {{- if and $online (not $name) }}\n        {{- $id := newRequest (concat $api \"/system/identity\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n        {{- $name = $id.JSON.String \"name\" }}\n      {{- end }}\n      {{- if not $name }}{{ $name = $base | replaceMatches \"^https?://\" \"\" }}{{ end }}\n\n    <div class=\"mkt-device{{ if $online }} mkt-online{{ end }}\">\n      <div class=\"mkt-head\">\n        <svg class=\"mkt-logo\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M23.041 6.188a1.404 1.404 0 0 0-.218-.36c-.24-.296-.634-.586-1.14-.864l-4.052-2.22L13.576.519C13.074.243 12.61.065 12.22.013A1.772 1.772 0 0 0 12 0c-.432 0-.974.192-1.576.52L6.37 2.74 2.317 4.96c-.504.279-.9.569-1.14.867a1.59 1.59 0 0 0-.122.17 1.654 1.654 0 0 0-.096.19c-.15.348-.22.816-.22 1.368v8.887c0 .66.1 1.2.316 1.558.216.356.66.706 1.262 1.036l4.054 2.22 4.053 2.223c.504.276.966.456 1.36.506.145.02.291.02.436 0 .39-.05.852-.228 1.356-.506l8.107-4.443c.6-.33 1.046-.68 1.262-1.036.036-.06.068-.123.096-.188.15-.348.22-.818.22-1.37V7.556c0-.552-.07-1.02-.22-1.368zM7.233 16.618c0 .2-.218.33-.396.233l-1.45-.796a1.066 1.066 0 0 1-.552-.934v-4.296c0-.2.216-.33.394-.235l1.728.947a.53.53 0 0 1 .276.468v4.612zm11.934-1.497c0 .39-.213.748-.554.936l-1.45.794a.266.266 0 0 1-.394-.234v-5.692c0-.2-.217-.33-.395-.232l-2.62 1.434c-.34.187-.552.545-.552.934v5.646a.532.532 0 0 1-.278.468l-.41.224c-.32.176-.707.176-1.026 0l-.408-.224a.532.532 0 0 1-.278-.468v-5.646c0-.389-.212-.747-.552-.934L4.835 9.16v-.28c0-.388.212-.746.552-.934l.6-.328a1.064 1.064 0 0 1 1.022 0l4.48 2.452c.318.176.704.176 1.021 0l2.07-1.134a.266.266 0 0 0 0-.468L9.932 5.922a.266.266 0 0 1 0-.468l1.556-.852c.32-.176.707-.176 1.026 0l6.1 3.34c.342.188.554.547.553.936v6.243z\"/></svg>\n        <div class=\"grow min-width-0\">\n          <a class=\"size-h3 color-highlight block text-truncate\" href=\"{{ $base }}\" target=\"_blank\" rel=\"noreferrer\">{{ $name }}</a>\n          {{- if $online }}\n          {{- $rb := newRequest (concat $api \"/system/routerboard\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n          {{- $fwCur := $rb.JSON.String \"current-firmware\" }}\n          {{- $fwNew := $rb.JSON.String \"upgrade-firmware\" }}\n          {{- $version := $res.JSON.String \"version\" | replaceMatches \" \\\\(.*\\\\)$\" \"\" }}\n          {{- $updOk := false }}\n          {{- $updStatus := \"\" }}\n          {{- $updLatest := \"\" }}\n          {{- $updChannel := \"\" }}\n          {{- if $showUpdates }}\n            {{- $upd := newRequest (concat $api \"/system/package/update\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n            {{- $updOk = eq $upd.Response.StatusCode 200 }}\n            {{- $updStatus = $upd.JSON.String \"status\" }}\n            {{- $updLatest = $upd.JSON.String \"latest-version\" }}\n            {{- $updChannel = $upd.JSON.String \"channel\" }}\n          {{- end }}\n          <ul class=\"list-horizontal-text size-h6 text-truncate\">\n            <li>{{ $res.JSON.String \"board-name\" }}</li>\n            {{- if and $updOk (eq $updStatus \"New version is available\") }}\n            <li class=\"color-primary\" data-popover-type=\"text\" data-popover-text=\"RouterOS {{ $updLatest }} disponível no canal {{ $updChannel }}. Para instalar: /system/package/update/install\">RouterOS {{ $version }} → {{ $updLatest }}</li>\n            {{- else if $updOk }}\n            <li data-popover-type=\"text\" data-popover-text=\"Canal {{ $updChannel }}: {{ if eq $updStatus \"System is already up to date\" }}sistema atualizado{{ else if $updStatus }}{{ $updStatus }}{{ else }}nenhuma verificação desde o boot (check-for-updates não rodou){{ end }}\">RouterOS {{ $version }}</li>\n            {{- else }}\n            <li>RouterOS {{ $version }}</li>\n            {{- end }}\n            {{- if and $fwCur $fwNew (ne $fwCur $fwNew) }}\n            <li class=\"color-negative\" data-popover-type=\"text\" data-popover-text=\"Firmware RouterBOOT {{ $fwCur }} → {{ $fwNew }}: /system/routerboard/upgrade e reboot\">firmware desatualizado</li>\n            {{- end }}\n          </ul>\n          {{- else }}\n          <div class=\"size-h6 color-negative text-truncate\" data-popover-type=\"text\" data-popover-text=\"{{ $res.Response.Status }}\">\n            {{- if eq $res.Response.StatusCode 401 }}credenciais recusadas (401)\n            {{- else if $res.Response.StatusCode }}erro {{ $res.Response.Status }}\n            {{- else }}sem resposta{{ end -}}\n          </div>\n          {{- end }}\n        </div>\n        <span class=\"mkt-dot\" data-popover-type=\"text\" data-popover-text=\"{{ if $online }}Online{{ else if $res.Response.StatusCode }}Responde, mas a API retornou erro{{ else }}Offline{{ end }}\"></span>\n      </div>\n\n      {{- if $online }}\n      {{- $dbg := \"\" }}\n      {{- $health := newRequest (concat $api \"/system/health\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n      {{- $tempQuery := `#(name==\"cpu-temperature\").value` }}\n      {{- if not ($health.JSON.Exists $tempQuery) }}{{ $tempQuery = `#(name==\"temperature\").value` }}{{ end }}\n      {{- if not ($health.JSON.Exists $tempQuery) }}{{ $tempQuery = `#(name==\"board-temperature1\").value` }}{{ end }}\n      {{- $hasTemp := $health.JSON.Exists $tempQuery }}\n      {{- $voltQuery := `#(name==\"voltage\").value` }}\n      {{- if not ($health.JSON.Exists $voltQuery) }}{{ $voltQuery = `#(name==\"psu1-voltage\").value` }}{{ end }}\n      {{- $volt := $health.JSON.String $voltQuery }}\n\n      <ul class=\"list-horizontal-text mkt-facts\">\n        {{- $uptime := $res.JSON.String \"uptime\" }}\n        <li class=\"mkt-fact\" data-popover-type=\"text\" data-popover-text=\"Uptime: {{ $uptime }}\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z\"/></svg>\n          {{ $uptime | replaceMatches \"^([0-9]+[wdhm])([0-9]+[dhms])?.*$\" \"$1 $2\" | trimSpace }}\n        </li>\n        {{- if $showClients }}\n          {{- $leases := newRequest (concat $api \"/ip/dhcp-server/lease?status=bound&.proplist=address\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n          {{- $leaseCount := len ($leases.JSON.Array \"\") }}\n          {{- if gt $leaseCount 0 }}\n        <li class=\"mkt-fact\" data-popover-type=\"text\" data-popover-text=\"{{ $leaseCount }} leases DHCP ativos\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25\"/></svg>\n          {{ $leaseCount }}\n        </li>\n          {{- end }}\n          {{- /* Clientes Wi-Fi: soma as tabelas de registro de todos os subsistemas sem fio que tenham\n                interfaces neste aparelho (não depende do campo \"type\" nem de qual pacote está instalado):\n                - /interface/wifi     pacote novo (wifi-qcom/-ac) e CAPsMAN novo; existe em todo RouterOS >= 7.13, mas vazio sem rádio\n                - /interface/wireless pacote \"wireless\" legado; inclui interfaces físicas e APs virtuais (wlan1, wlan2...)\n                - /caps-man           CAPsMAN legado (controlador)\n                No legado, entradas com ap=true (o aparelho é estação e esse é o AP dele) ou wds=true (enlace WDS)\n                não são clientes: entram como \"enlaces\" no popover. */ -}}\n          {{- $hasRadio := false }}\n          {{- $wifiCount := 0 }}\n          {{- $wifiLinks := 0 }}\n          {{- $wifiPerIface := \"\" }}\n          {{- $wifiErr := \"\" }}\n          {{- range ($.JSON.Get `![{\"list\":\"/interface/wifi\",\"table\":\"/interface/wifi/registration-table\",\"props\":\"interface\"},{\"list\":\"/interface/wireless\",\"table\":\"/interface/wireless/registration-table\",\"props\":\"interface,ap,wds\"},{\"list\":\"/caps-man/interface\",\"table\":\"/caps-man/registration-table\",\"props\":\"interface\"}]`).Array \"\" }}\n            {{- $radios := newRequest (concat $api (.String \"list\") \"?.proplist=name\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n            {{- $listStatus := $radios.Response.StatusCode }}\n            {{- $dbg = concat $dbg \"\\n\" (.String \"list\") \": \" (or $radios.Response.Status \"sem resposta\") }}\n            {{- if eq $listStatus 200 }}{{ $dbg = concat $dbg \", \" (printf \"%d\" (len ($radios.JSON.Array \"\"))) \" interface(s)\" }}{{ end }}\n            {{- if and (eq $listStatus 200) (gt (len ($radios.JSON.Array \"\")) 0) }}\n              {{- $hasRadio = true }}\n              {{- $reg := newRequest (concat $api (.String \"table\") \"?.proplist=\" (.String \"props\")) | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n              {{- if ne $reg.Response.StatusCode 200 }}\n                {{- /* algumas versões podem recusar o filtro: tenta de novo sem .proplist */ -}}\n                {{- $dbg = concat $dbg \"\\n\" (.String \"table\") \" com .proplist: \" (or $reg.Response.Status \"sem resposta\") \", tentando sem filtro\" }}\n                {{- $reg = newRequest (concat $api (.String \"table\")) | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n              {{- end }}\n              {{- $dbg = concat $dbg \"\\n\" (.String \"table\") \": \" (or $reg.Response.Status \"sem resposta\") }}\n              {{- if eq $reg.Response.StatusCode 200 }}{{ $dbg = concat $dbg \", \" (printf \"%d\" (len ($reg.JSON.Array \"\"))) \" entrada(s)\" }}{{ end }}\n              {{- if eq $reg.Response.StatusCode 200 }}\n                {{- $clients := $reg.JSON.Get \"@this\" }}\n                {{- if $clients.Exists \"0.ap\" }}{{ $clients = $clients.Get `#(ap!=\"true\")#` }}{{ end }}\n                {{- if $clients.Exists \"0.wds\" }}{{ $clients = $clients.Get `#(wds!=\"true\")#` }}{{ end }}\n                {{- $n := len ($clients.Array \"\") }}\n                {{- $wifiCount = add $wifiCount $n }}\n                {{- $wifiLinks = add $wifiLinks (sub (len ($reg.JSON.Array \"\")) $n) }}\n                {{- range sortByString \"interface\" \"asc\" (unique \"interface\" ($clients.Array \"\")) }}\n                  {{- $ifc := .String \"interface\" }}\n                  {{- $wifiPerIface = concat $wifiPerIface \", \" $ifc \": \" (printf \"%d\" (len ($clients.Array (concat \"#(interface==\\\"\" $ifc \"\\\")#\")))) }}\n                {{- end }}\n              {{- else }}\n                {{- $wifiErr = concat $wifiErr \" \" (.String \"table\") \" (\" (or $reg.Response.Status \"sem resposta\") \")\" }}\n              {{- end }}\n            {{- else if and (ne $listStatus 200) (ne $listStatus 400) (ne $listStatus 404) }}\n              {{- /* 400/404 = menu inexistente (normal). Timeout, 401, 403, 500... são falhas reais: mostra \"?\" em vez de esconder */ -}}\n              {{- $hasRadio = true }}\n              {{- $wifiErr = concat $wifiErr \" \" (.String \"list\") \" (\" (or $radios.Response.Status \"sem resposta\") \")\" }}\n            {{- end }}\n          {{- end }}\n          {{- if $hasRadio }}\n        <li class=\"mkt-fact{{ if $wifiErr }} color-negative{{ end }}\" data-popover-type=\"text\" data-popover-text=\"{{ $wifiCount }} clientes Wi-Fi{{ with trimPrefix \", \" $wifiPerIface }} ({{ . }}){{ end }}{{ if gt $wifiLinks 0 }}. Fora da contagem: {{ $wifiLinks }} enlace{{ if gt $wifiLinks 1 }}s{{ end }} com AP/WDS{{ end }}{{ if $wifiErr }}. Falha ao ler:{{ $wifiErr }}{{ end }}\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M8.288 15.038a5.25 5.25 0 0 1 7.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z\"/></svg>\n          {{ if and $wifiErr (eq $wifiCount 0) }}?{{ else }}{{ $wifiCount }}{{ end }}\n        </li>\n          {{- end }}\n        {{- end }}\n        {{- if $hasTemp }}\n        <li class=\"mkt-fact{{ if ge ($health.JSON.Float $tempQuery) 70.0 }} color-negative{{ end }}\" data-popover-type=\"text\" data-popover-text=\"Temperatura\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z\"/></svg>\n          {{ $health.JSON.String $tempQuery }} °C\n        </li>\n        {{- end }}\n        {{- if $volt }}\n        <li class=\"mkt-fact\" data-popover-type=\"text\" data-popover-text=\"Tensão de entrada (alimentação do aparelho)\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 2 4 14h7l-1 8 9-12h-7l1-8Z\"/></svg>\n          {{ $volt }} V\n        </li>\n        {{- end }}\n      </ul>\n\n      <div class=\"mkt-body\">\n        {{- $cpu := $res.JSON.Int \"cpu-load\" }}\n        {{- $memTotal := $res.JSON.Float \"total-memory\" }}\n        {{- $memUsed := sub $memTotal ($res.JSON.Float \"free-memory\") }}\n        {{- $memPct := div (mul $memUsed 100.0) $memTotal | toInt }}\n        {{- $hddTotal := $res.JSON.Float \"total-hdd-space\" }}\n        {{- $hddUsed := sub $hddTotal ($res.JSON.Float \"free-hdd-space\") }}\n        {{- $hddPct := div (mul $hddUsed 100.0) $hddTotal | toInt }}\n        <div class=\"mkt-stats\">\n          <div data-popover-type=\"html\">\n            <div data-popover-html>\n              <div class=\"color-highlight\">{{ $res.JSON.String \"cpu\" }}</div>\n              <div class=\"size-h5 margin-top-3\">{{ $res.JSON.String \"cpu-count\" }} × {{ $res.JSON.String \"cpu-frequency\" }} MHz ({{ $res.JSON.String \"architecture-name\" }})</div>\n            </div>\n            <div class=\"flex justify-between items-end size-h5\">\n              <div>CPU</div>\n              <div class=\"color-highlight text-very-compact\">{{ $cpu }} <span class=\"color-base\">%</span></div>\n            </div>\n            <div class=\"progress-bar\"><div class=\"progress-value{{ if ge $cpu 85 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $cpu }}\"></div></div>\n          </div>\n          <div data-popover-type=\"html\">\n            <div data-popover-html>\n              <div class=\"color-highlight\">{{ template \"mkt-bytes\" $memUsed }} <span class=\"color-base size-h5\">/</span> {{ template \"mkt-bytes\" $memTotal }}</div>\n            </div>\n            <div class=\"flex justify-between items-end size-h5\">\n              <div>RAM</div>\n              <div class=\"color-highlight text-very-compact\">{{ $memPct }} <span class=\"color-base\">%</span></div>\n            </div>\n            <div class=\"progress-bar\"><div class=\"progress-value{{ if ge $memPct 85 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $memPct }}\"></div></div>\n          </div>\n          <div data-popover-type=\"html\">\n            <div data-popover-html>\n              <div class=\"color-highlight\">{{ template \"mkt-bytes\" $hddUsed }} <span class=\"color-base size-h5\">/</span> {{ template \"mkt-bytes\" $hddTotal }}</div>\n            </div>\n            <div class=\"flex justify-between items-end size-h5\">\n              <div>Disco</div>\n              <div class=\"color-highlight text-very-compact\">{{ $hddPct }} <span class=\"color-base\">%</span></div>\n            </div>\n            <div class=\"progress-bar\"><div class=\"progress-value{{ if ge $hddPct 85 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $hddPct }}\"></div></div>\n          </div>\n        </div>\n\n        {{- if $wan }}\n        {{- $traffic := newRequest (concat $api \"/interface/monitor-traffic\") | withHeader \"Content-Type\" \"application/json\" | withStringBody (concat `{\"interface\":\"` $wan `\",\"once\":\"\",\".proplist\":\"rx-bits-per-second,tx-bits-per-second\"}`) | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n        {{- $addr := newRequest (concat $api \"/ip/address\") | withParameter \"interface\" $wan | withParameter \".proplist\" \"address\" | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n        <div class=\"mkt-wan\">\n          <div class=\"flex justify-between items-end size-h5 gap-10\">\n            <div class=\"shrink-0\">WAN <span class=\"color-subdue\">{{ $wan }}</span></div>\n            <div class=\"text-truncate\">{{ $addr.JSON.String \"0.address\" | replaceMatches \"/[0-9]+$\" \"\" }}</div>\n          </div>\n          {{- if eq $traffic.Response.StatusCode 200 }}\n          <div class=\"mkt-rates size-h3 color-highlight\">\n            <div data-popover-type=\"text\" data-popover-text=\"Download (rx em {{ $wan }})\">↓ {{ template \"mkt-bps\" ($traffic.JSON.Float \"0.rx-bits-per-second\") }}</div>\n            <div data-popover-type=\"text\" data-popover-text=\"Upload (tx em {{ $wan }})\">↑ {{ template \"mkt-bps\" ($traffic.JSON.Float \"0.tx-bits-per-second\") }}</div>\n          </div>\n          {{- else }}\n          <div class=\"size-h6 color-negative\">monitor-traffic falhou: {{ $traffic.Response.Status }}</div>\n          {{- end }}\n        </div>\n        {{- end }}\n      </div>\n\n      {{- if $showPorts }}\n      {{- $ifaces := newRequest (concat $api \"/interface?type=ether&.proplist=name,running,disabled,comment\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n      {{- $poe := newRequest (concat $api \"/interface/ethernet/poe?.proplist=.id,name,poe-out\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n      {{- $poeIds := \"\" }}\n      {{- if eq $poe.Response.StatusCode 200 }}\n        {{- range $poe.JSON.Array \"\" }}{{ $poeIds = concat $poeIds \",\" (.String `\\.id`) }}{{ end }}\n      {{- end }}\n      {{- $poeIds = trimPrefix \",\" $poeIds }}\n      {{- $poeMon := $poe }}\n      {{- if $poeIds }}\n        {{- $poeMon = newRequest (concat $api \"/interface/ethernet/poe/monitor\") | withHeader \"Content-Type\" \"application/json\" | withStringBody (concat `{\"numbers\":\"` $poeIds `\",\"once\":\"\"}`) | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n        {{- $dbg = concat $dbg \"\\n/interface/ethernet/poe/monitor: \" (or $poeMon.Response.Status \"sem resposta\") }}\n      {{- end }}\n      {{- /* Rate negociado: /interface/ethernet/monitor com os .id do próprio menu ethernet, uma chamada para todas as portas */ -}}\n      {{- $eth := newRequest (concat $api \"/interface/ethernet?.proplist=.id,name\") | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n      {{- $ethIds := \"\" }}\n      {{- if eq $eth.Response.StatusCode 200 }}\n        {{- range $eth.JSON.Array \"\" }}{{ $ethIds = concat $ethIds \",\" (.String `\\.id`) }}{{ end }}\n      {{- end }}\n      {{- $ethIds = trimPrefix \",\" $ethIds }}\n      {{- $ethMon := $eth }}\n      {{- if $ethIds }}\n        {{- $ethMon = newRequest (concat $api \"/interface/ethernet/monitor\") | withHeader \"Content-Type\" \"application/json\" | withStringBody (concat `{\"numbers\":\"` $ethIds `\",\"once\":\"\",\".proplist\":\"name,status,rate,full-duplex,auto-negotiation\"}`) | withBasicAuth $user $pass | withAllowInsecure $insecure | getResponse }}\n        {{- $dbg = concat $dbg \"\\n/interface/ethernet/monitor: \" (or $ethMon.Response.Status \"sem resposta\") }}\n      {{- end }}\n      {{- $ethOk := and $ethIds (eq $ethMon.Response.StatusCode 200) }}\n      {{- if eq $ifaces.Response.StatusCode 200 }}\n      <div class=\"mkt-ports\">\n        {{- range $ifaces.JSON.Array \"\" }}\n          {{- $ifName := .String \"name\" }}\n          {{- $up := .Bool \"running\" }}\n          {{- $off := .Bool \"disabled\" }}\n          {{- $label := findMatch \"[0-9]+$\" $ifName }}\n          {{- if findMatch \"^(q?sfp|combo)\" $ifName }}{{ $label = concat \"S\" $label }}{{ end }}\n          {{- $rate := \"\" }}{{ $fullDuplex := \"\" }}{{ $autoNeg := \"\" }}\n          {{- if $ethOk }}\n            {{- $em := $ethMon.JSON.Get (concat \"#(name==\\\"\" $ifName \"\\\")\") }}\n            {{- $rate = $em.String \"rate\" }}\n            {{- $fullDuplex = $em.String \"full-duplex\" }}\n            {{- $autoNeg = $em.String \"auto-negotiation\" }}\n          {{- end }}\n          {{- $halfDuplex := or (eq $fullDuplex \"false\") (eq $fullDuplex \"no\") }}\n          {{- /* PoE out: config em /interface/ethernet/poe, leituras em .../poe/monitor */ -}}\n          {{- $poeOut := \"\" }}{{ $poeStatus := \"\" }}{{ $poeI := \"\" }}{{ $poeV := \"\" }}{{ $poeW := \"\" }}\n          {{- if $poeIds }}\n            {{- $q := concat \"#(name==\\\"\" $ifName \"\\\")\" }}\n            {{- $poeOut = $poe.JSON.String (concat $q \".poe-out\") }}\n            {{- $pm := $poeMon.JSON.Get $q }}\n            {{- $poeStatus = $pm.String \"poe-out-status\" }}\n            {{- $poeI = $pm.String \"poe-out-current\" | replaceMatches \"\\\\s*mA$\" \"\" }}\n            {{- /* REST devolve volts/watts. Se a tensão vier em décimos (519 = 51.9 V): PoE nunca passa de ~57 V, então >60 indica escala x10, que vale também para a potência */ -}}\n            {{- $scale := 1.0 }}\n            {{- if gt ($pm.Float \"poe-out-voltage\") 60.0 }}{{ $scale = 10.0 }}{{ end }}\n            {{- $rawV := $pm.String \"poe-out-voltage\" }}\n            {{- if findMatch \"[A-Za-z]\" $rawV }}{{ $poeV = $rawV | replaceMatches \"\\\\s*V$\" \"\" }}{{ else if $rawV }}{{ $poeV = printf \"%.1f\" (div ($pm.Float \"poe-out-voltage\") $scale) }}{{ end }}\n            {{- $rawW := $pm.String \"poe-out-power\" }}\n            {{- if findMatch \"[A-Za-z]\" $rawW }}{{ $poeW = $rawW | replaceMatches \"\\\\s*W$\" \"\" }}{{ else if $rawW }}{{ $poeW = printf \"%.1f\" (div ($pm.Float \"poe-out-power\") $scale) }}{{ end }}\n          {{- end }}\n        <div class=\"mkt-port{{ if $off }} mkt-port-off{{ else if $up }} mkt-port-up{{ end }}{{ if eq $poeOut \"auto-on\" }} mkt-poe-auto{{ else if eq $poeOut \"forced-on\" }} mkt-poe-forced{{ end }}{{ if eq $ifName $wan }} mkt-port-wan{{ end }}\" data-popover-type=\"html\">\n          <div data-popover-html>\n            <div class=\"color-highlight\">{{ $ifName }}{{ if eq $ifName $wan }}, porta WAN{{ end }}: {{ if $off }}desabilitada{{ else if $up }}link ativo{{ else }}sem link{{ end }}</div>\n            {{- with .String \"comment\" }}\n            <div class=\"size-h6\">{{ . }}</div>\n            {{- end }}\n            {{- if and $up $rate }}\n            <div class=\"flex margin-top-7\">\n              <div class=\"size-h5\">Rate</div>\n              <div class=\"value-separator\"></div>\n              <div class=\"{{ if or $halfDuplex (eq $autoNeg \"failed\") }}color-negative{{ else }}color-highlight{{ end }}\">{{ $rate }}{{ if $halfDuplex }} half-duplex{{ else if $fullDuplex }} full-duplex{{ end }}</div>\n            </div>\n            {{- if eq $autoNeg \"failed\" }}\n            <div class=\"size-h6 color-negative\">auto-negociação falhou</div>\n            {{- else if eq $autoNeg \"disabled\" }}\n            <div class=\"size-h6\">velocidade fixa (auto-negociação desligada)</div>\n            {{- end }}\n            {{- end }}\n            {{- if $poeOut }}\n            <div class=\"size-h5 margin-top-7\">PoE out <span class=\"color-highlight\">{{ $poeOut }}</span>{{ with $poeStatus }} ({{ . }}){{ end }}</div>\n            <div class=\"flex margin-top-3\"><div class=\"size-h5\">Corrente</div><div class=\"value-separator\"></div><div class=\"color-highlight text-very-compact\">{{ if $poeI }}{{ $poeI }} <span class=\"color-base size-h5\">mA</span>{{ else }}—{{ end }}</div></div>\n            <div class=\"flex margin-top-3\"><div class=\"size-h5\">Tensão</div><div class=\"value-separator\"></div><div class=\"color-highlight text-very-compact\">{{ if $poeV }}{{ $poeV }} <span class=\"color-base size-h5\">V</span>{{ else }}—{{ end }}</div></div>\n            <div class=\"flex margin-top-3\"><div class=\"size-h5\">Potência</div><div class=\"value-separator\"></div><div class=\"color-highlight text-very-compact\">{{ if $poeW }}{{ $poeW }} <span class=\"color-base size-h5\">W</span>{{ else }}—{{ end }}</div></div>\n            {{- end }}\n          </div>\n          {{ or $label $ifName }}\n        </div>\n        {{- end }}\n      </div>\n      {{- end }}\n      {{- end }}\n      {{- if $debug }}\n      <div class=\"mkt-debug\">template {{ $tplVersion }}{{ $dbg }}</div>\n      {{- end }}\n      {{- end }}\n    </div>\n    {{- end }}\n",
+     "variables": [
+      "MIKROTIK_SHOW_PORTS",
+      "MIKROTIK_SHOW_CLIENTS",
+      "MIKROTIK_SHOW_UPDATES",
+      "MIKROTIK_URL",
+      "MIKROTIK_USER",
+      "MIKROTIK_PASS",
+      "MIKROTIK_ALLOW_INSECURE",
+      "MIKROTIK_WAN"
      ],
      "check": {
       "ok": true
@@ -5479,6 +6322,28 @@
    ]
   },
   {
+   "dir": "proxmox-ve-influxdb-stats",
+   "title": "Proxmox VE InfluxDB Stats",
+   "description": "Hostname, uptime, CPU, RAM, disk and guest counts per Proxmox VE node, pulled from InfluxDB instead of the Proxmox API",
+   "author": "ddrimus",
+   "preview": "preview.png",
+   "needs": "Proxmox VE must send its metrics to an InfluxDB 2 bucket (Datacenter → Metric Server → Add → InfluxDB).",
+   "variants": [
+    {
+     "name": "Proxmox VE InfluxDB Stats",
+     "yaml": "- type: custom-api\n  title: Proxmox VE Stats\n  cache: 1m\n  url: ${PVE_INFLUXDB_URL}/query\n  headers:\n    Authorization: Token ${PVE_INFLUXDB_TOKEN}\n  parameters:\n    db: ${PVE_INFLUXDB_BUCKET}\n    q: |\n      SELECT last(\"cpus\") AS cpus FROM \"cpustat\" WHERE time > now() - 24h GROUP BY \"host\";\n      SELECT last(\"avg1\") AS avg1, last(\"avg15\") AS avg15, last(\"cpus\") AS cpus, last(\"wait\") AS wait FROM \"cpustat\" WHERE time > now() - 1m GROUP BY \"host\";\n      SELECT last(\"memused\") AS memused, last(\"memtotal\") AS memtotal, last(\"swapused\") AS swapused, last(\"swaptotal\") AS swaptotal, last(\"arcsize\") AS arcsize FROM \"memory\" WHERE time > now() - 1m GROUP BY \"host\";\n      SELECT last(\"uptime\") AS uptime FROM \"system\" WHERE \"object\"='nodes' AND time > now() - 1m GROUP BY \"host\";\n      SELECT last(\"used\") AS used, last(\"total\") AS total, last(\"used\")*100/last(\"total\") AS pct FROM \"system\" WHERE \"object\"='storages' AND time > now() - 1m GROUP BY \"nodename\",\"host\";\n      SELECT last(\"status\") AS status, last(\"template\") AS template FROM \"system\" WHERE \"object\"='qemu' AND time > now() - 1m GROUP BY \"nodename\",\"vmid\";\n      SELECT last(\"status\") AS status, last(\"template\") AS template FROM \"system\" WHERE \"object\"='lxc' AND time > now() - 1m GROUP BY \"nodename\",\"vmid\"\n  template: |\n    {{ define \"fmtBytes\" }}\n      {{- if lt . 1000000000.0 -}}\n        {{ printf \"%.0f\" (div . 1000000.0) }} <span class=\"color-base size-h5\">MB</span>\n      {{- else if lt . 1000000000000.0 -}}\n        {{ printf \"%.1f\" (div . 1000000000.0) }} <span class=\"color-base size-h5\">GB</span>\n      {{- else -}}\n        {{ printf \"%.1f\" (div . 1000000000000.0) }} <span class=\"color-base size-h5\">TB</span>\n      {{- end -}}\n    {{ end }}\n\n    <svg style=\"display:none\" aria-hidden=\"true\">\n        <symbol id=\"proxmox-stats-server-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-width=\"1.5\">\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21.75 17.25v-.228a4.5 4.5 0 0 0-.12-1.03l-2.268-9.64a3.375 3.375 0 0 0-3.285-2.602H7.923a3.375 3.375 0 0 0-3.285 2.602l-2.268 9.64a4.5 4.5 0 0 0-.12 1.03v.228m19.5 0a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3m19.5 0a3 3 0 0 0-3-3H5.25a3 3 0 0 0-3 3m16.5 0h.008v.008h-.008v-.008Zm-3 0h.008v.008h-.008v-.008Z\" />\n        </symbol>\n    </svg>\n\n    {{ $nodes := sortByString \"tags.host\" \"asc\" (.JSON.Array \"results.0.series\") }}\n    {{ $storagesRaw := .JSON.Array \"results.4.series\" }}\n    {{ $storagesByUsage := sortByFloat \"values.0.3\" \"desc\" $storagesRaw }}\n    {{ $storagesAlpha := sortByString \"tags.host\" \"asc\" $storagesRaw }}\n\n    {{ if eq (len $nodes) 0 }}\n    <p class=\"color-negative\">No Proxmox nodes found in InfluxDB.</p>\n    {{ end }}\n\n    {{ range $nodes }}\n      {{ $host := .String \"tags.host\" }}\n      {{ $name := $.Options.StringOr (concat $host \"-name\") $host }}\n      {{ $d1Name := $.Options.StringOr (concat $host \"-disk-1\") \"\" }}\n      {{ $d2Name := $.Options.StringOr (concat $host \"-disk-2\") \"\" }}\n\n      {{/* --- CPU --- */}}\n      {{ $reachable := false }}\n      {{ $cpus := 0.0 }}\n      {{ $avg1 := 0.0 }}\n      {{ $avg15 := 0.0 }}\n      {{ $wait := 0.0 }}\n      {{ range $.JSON.Array \"results.1.series\" }}\n        {{ if eq (.String \"tags.host\") $host }}\n          {{ $reachable = true }}\n          {{ $avg1 = .Float \"values.0.1\" }}\n          {{ $avg15 = .Float \"values.0.2\" }}\n          {{ $cpus = .Float \"values.0.3\" }}\n          {{ $wait = .Float \"values.0.4\" }}\n        {{ end }}\n      {{ end }}\n      {{ $load1 := div (mul $avg1 100.0) $cpus }}\n      {{ if gt $load1 100.0 }}{{ $load1 = 100.0 }}{{ end }}\n      {{ $load15 := div (mul $avg15 100.0) $cpus }}\n      {{ if gt $load15 100.0 }}{{ $load15 = 100.0 }}{{ end }}\n      {{ $iowaitPct := mul $wait 100.0 }}\n\n      {{/* --- RAM --- */}}\n      {{ $memUsed := 0.0 }}\n      {{ $memTotal := 0.0 }}\n      {{ $swapUsed := 0.0 }}\n      {{ $swapTotal := 0.0 }}\n      {{ $arc := 0.0 }}\n      {{ range $.JSON.Array \"results.2.series\" }}\n        {{ if eq (.String \"tags.host\") $host }}\n          {{ $memUsed = .Float \"values.0.1\" }}\n          {{ $memTotal = .Float \"values.0.2\" }}\n          {{ $swapUsed = .Float \"values.0.3\" }}\n          {{ $swapTotal = .Float \"values.0.4\" }}\n          {{ $arc = .Float \"values.0.5\" }}\n        {{ end }}\n      {{ end }}\n      {{ $memPct := div (mul $memUsed 100.0) $memTotal }}\n      {{ $swapPct := div (mul $swapUsed 100.0) $swapTotal }}\n\n      {{/* --- Uptime --- */}}\n      {{ $uptime := 0 }}\n      {{ range $.JSON.Array \"results.3.series\" }}\n        {{ if eq (.String \"tags.host\") $host }}{{ $uptime = .Int \"values.0.1\" }}{{ end }}\n      {{ end }}\n\n      {{/* --- Disk: ranked from the shared sorted-by-usage array, filtered to this node --- */}}\n      {{ $diskCount := 0 }}\n      {{ $d1Found := false }}\n      {{ $d1Label := \"\" }}\n      {{ $d1Pct := 0.0 }}\n      {{ $d2Found := false }}\n      {{ $d2Label := \"\" }}\n      {{ $d2Pct := 0.0 }}\n      {{ $rank := 0 }}\n      {{ range $storagesByUsage }}\n        {{ if eq (.String \"tags.nodename\") $host }}\n          {{ $sName := .String \"tags.host\" }}\n          {{ $diskCount = add $diskCount 1 }}\n          {{ $rank = add $rank 1 }}\n          {{ if or (eq $sName $d1Name) (and (eq $d1Name \"\") (eq $rank 1)) }}\n            {{ $d1Found = true }}{{ $d1Label = $sName }}{{ $d1Pct = .Float \"values.0.3\" }}\n          {{ end }}\n          {{ if or (eq $sName $d2Name) (and (eq $d2Name \"\") (eq $rank 2)) }}\n            {{ $d2Found = true }}{{ $d2Label = $sName }}{{ $d2Pct = .Float \"values.0.3\" }}\n          {{ end }}\n        {{ end }}\n      {{ end }}\n\n      {{/* --- Guests (qemu + lxc), templates excluded --- */}}\n      {{ $guestsTotal := 0 }}\n      {{ $guestsRunning := 0 }}\n      {{ range $.JSON.Array \"results.5.series\" }}\n        {{ if and (eq (.String \"tags.nodename\") $host) (ne (.Float \"values.0.2\") 1.0) }}\n          {{ $guestsTotal = add $guestsTotal 1 }}\n          {{ if eq (.String \"values.0.1\") \"running\" }}{{ $guestsRunning = add $guestsRunning 1 }}{{ end }}\n        {{ end }}\n      {{ end }}\n      {{ range $.JSON.Array \"results.6.series\" }}\n        {{ if and (eq (.String \"tags.nodename\") $host) (ne (.Float \"values.0.2\") 1.0) }}\n          {{ $guestsTotal = add $guestsTotal 1 }}\n          {{ if eq (.String \"values.0.1\") \"running\" }}{{ $guestsRunning = add $guestsRunning 1 }}{{ end }}\n        {{ end }}\n      {{ end }}\n\n      <div class=\"server\">\n          <div class=\"server-info\">\n              <div class=\"server-details\">\n                  <div class=\"server-name color-highlight size-h3\">{{ $name }}</div>\n                  <div>\n                      {{- if $reachable }}\n                      <ul class=\"list-horizontal-text\">\n                          <li><span {{ offsetNow (printf \"-%ds\" $uptime) | toRelativeTime }}></span> uptime</li>\n                          <li>{{ $guestsRunning }}/{{ $guestsTotal }} guests running</li>\n                      </ul>\n                      {{- else }}\n                          unreachable\n                      {{- end }}\n                  </div>\n              </div>\n              <div class=\"shrink-0\">\n                  <svg class=\"server-icon\" stroke=\"var(--color-{{ if $reachable }}positive{{ else }}negative{{ end }})\" xmlns=\"http://www.w3.org/2000/svg\">\n                      <use href=\"#proxmox-stats-server-icon\" />\n                  </svg>\n              </div>\n          </div>\n          <div class=\"server-stats\">\n              <div class=\"flex-1{{ if not $reachable }} server-stat-unavailable{{ end }}\">\n                  <div class=\"flex justify-between items-end size-h5\">\n                      <div>CPU</div>\n                      <div class=\"color-highlight text-very-compact\">{{ if $reachable }}{{ $load1 | toInt }} <span class=\"color-base\">%</span>{{ else }}n/a{{ end }}</div>\n                  </div>\n                  <div{{ if $reachable }} data-popover-type=\"html\"{{ end }}>\n                      {{- if $reachable }}\n                      <div data-popover-html>\n                          <div class=\"flex\">\n                              <div class=\"size-h5\">1M AVG</div>\n                              <div class=\"value-separator\"></div>\n                              <div class=\"color-highlight text-very-compact\">{{ $load1 | toInt }} <span class=\"color-base size-h5\">%</span></div>\n                          </div>\n                          <div class=\"flex margin-top-3\">\n                              <div class=\"size-h5\">15M AVG</div>\n                              <div class=\"value-separator\"></div>\n                              <div class=\"color-highlight text-very-compact\">{{ $load15 | toInt }} <span class=\"color-base size-h5\">%</span></div>\n                          </div>\n                          <div class=\"flex margin-top-3\">\n                              <div class=\"size-h5\">IOWAIT</div>\n                              <div class=\"value-separator\"></div>\n                              <div class=\"color-highlight text-very-compact\">{{ $iowaitPct | printf \"%.1f\" }} <span class=\"color-base size-h5\">%</span></div>\n                          </div>\n                      </div>\n                      {{- end }}\n                      <div class=\"progress-bar progress-bar-combined\">\n                          {{- if $reachable }}\n                          <div class=\"progress-value{{ if ge $load1 85.0 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $load1 | toInt }}\"></div>\n                          <div class=\"progress-value{{ if ge $load15 85.0 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $load15 | toInt }}\"></div>\n                          {{- end }}\n                      </div>\n                  </div>\n              </div>\n              <div class=\"flex-1{{ if not $reachable }} server-stat-unavailable{{ end }}\">\n                  <div class=\"flex justify-between items-end size-h5\">\n                      <div>RAM</div>\n                      <div class=\"color-highlight text-very-compact\">{{ if $reachable }}{{ $memPct | toInt }} <span class=\"color-base\">%</span>{{ else }}n/a{{ end }}</div>\n                  </div>\n                  <div{{ if $reachable }} data-popover-type=\"html\"{{ end }}>\n                      {{- if $reachable }}\n                      <div data-popover-html>\n                          <div class=\"flex\">\n                              <div class=\"size-h5\">RAM</div>\n                              <div class=\"value-separator\"></div>\n                              <div class=\"color-highlight text-very-compact\">\n                                  {{ template \"fmtBytes\" $memUsed }} <span class=\"color-base size-h5\">/</span> {{ template \"fmtBytes\" $memTotal }}\n                              </div>\n                          </div>\n                          {{- if gt $swapTotal 0.0 }}\n                          <div class=\"flex margin-top-3\">\n                              <div class=\"size-h5\">SWAP</div>\n                              <div class=\"value-separator\"></div>\n                              <div class=\"color-highlight text-very-compact\">\n                                  {{ template \"fmtBytes\" $swapUsed }} <span class=\"color-base size-h5\">/</span> {{ template \"fmtBytes\" $swapTotal }}\n                              </div>\n                          </div>\n                          {{- end }}\n                          {{- if gt $arc 0.0 }}\n                          <div class=\"flex margin-top-3\">\n                              <div class=\"size-h5\">ZFS ARC</div>\n                              <div class=\"value-separator\"></div>\n                              <div class=\"color-highlight text-very-compact\">{{ template \"fmtBytes\" $arc }}</div>\n                          </div>\n                          {{- end }}\n                      </div>\n                      {{- end }}\n                      <div class=\"progress-bar progress-bar-combined\">\n                          {{- if $reachable }}\n                          <div class=\"progress-value{{ if ge $memPct 85.0 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $memPct | toInt }}\"></div>\n                          {{- if gt $swapTotal 0.0 }}\n                          <div class=\"progress-value{{ if ge $swapPct 85.0 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $swapPct | toInt }}\"></div>\n                          {{- end }}\n                          {{- end }}\n                      </div>\n                  </div>\n              </div>\n              <div class=\"flex-1{{ if not $d1Found }} server-stat-unavailable{{ end }}\">\n                  <div class=\"flex justify-between items-end size-h5\">\n                      <div>DISK</div>\n                      <div class=\"color-highlight text-very-compact\">{{ if $d1Found }}{{ $d1Pct | toInt }} <span class=\"color-base\">%</span>{{ else }}n/a{{ end }}</div>\n                  </div>\n                  <div{{ if gt $diskCount 0 }} data-popover-type=\"html\"{{ end }}>\n                      {{- if gt $diskCount 0 }}\n                      <div data-popover-html>\n                          <ul class=\"list list-gap-2\">\n                              {{- range $storagesAlpha }}\n                              {{- if eq (.String \"tags.nodename\") $host }}\n                              <li class=\"flex\">\n                                  <div class=\"size-h5\">{{ .String \"tags.host\" }}{{ if eq (.String \"tags.host\") $d1Label }} ●{{ else if eq (.String \"tags.host\") $d2Label }} ○{{ end }}</div>\n                                  <div class=\"value-separator\"></div>\n                                  <div class=\"color-highlight text-very-compact\">\n                                      {{ template \"fmtBytes\" (.Float \"values.0.1\") }} <span class=\"color-base size-h5\">/</span> {{ template \"fmtBytes\" (.Float \"values.0.2\") }}\n                                  </div>\n                              </li>\n                              {{- end }}\n                              {{- end }}\n                          </ul>\n                      </div>\n                      {{- end }}\n                      <div class=\"progress-bar progress-bar-combined\">\n                          {{- if $d1Found }}\n                          <div class=\"progress-value{{ if ge $d1Pct 85.0 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $d1Pct | toInt }}\"></div>\n                          {{- end }}\n                          {{- if $d2Found }}\n                          <div class=\"progress-value{{ if ge $d2Pct 85.0 }} progress-value-notice{{ end }}\" style=\"--percent: {{ $d2Pct | toInt }}\"></div>\n                          {{- end }}\n                      </div>\n                  </div>\n              </div>\n          </div>\n      </div>\n    {{ end }}\n",
+     "variables": [
+      "PVE_INFLUXDB_URL",
+      "PVE_INFLUXDB_TOKEN",
+      "PVE_INFLUXDB_BUCKET"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
    "dir": "proxmox-ve-nodes",
    "title": "Proxmox VE Nodes",
    "description": "show the Node's CPU, RAM and Disk usage of your Proxmox Virtual Environment servers",
@@ -5823,6 +6688,27 @@
      "name": "Slack Status",
      "yaml": "- type: custom-api\n  title: Slack Status\n  cache: 1m\n  url: https://slack-status.com/api/v2.0.0/current\n  template: |\n   <div class=\"flex items-center gap-15\">\n     <svg class=\"monitor-site-icon flat-icon\" alt=\"Slack Logo\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z\"/></svg>\n     <div class=\"grow min-width-0\">\n       <a class=\"size-h3 color-highlight text-truncate block\" href=\"https://slack-status.com/\" target=\"_blank\" rel=\"noreferrer\" title=\"Slack Status\">Slack</a>\n       <ul class=\"list-horizontal-text\">\n         {{ if eq (.JSON.String \"status\") \"ok\" }}\n           <ul class=\"list-horizontal-text\">\n             <li>OK</li>\n             <li title=\"Time since last outage\" {{ .JSON.String \"date_updated\" | parseTime \"rfc3339\" | toRelativeTime }}></li>\n           </ul>\n         {{ else }}\n           <ul class=\"list-horizontal-text\">\n             <li class=\"color-negative\">OUTAGE</li>\n             <li title=\"Time outage was last updated\" {{ .JSON.String \"date_updated\" | parseTime \"rfc3339\" | toRelativeTime }}></li>\n           </ul>\n         {{ end }}\n       </ul>\n     </div>\n\n     <div class=\"monitor-site-status-icon\">\n         {{ if eq (.JSON.String \"status\") \"ok\" }}\n         <svg fill=\"var(--color-positive)\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\">\n             <path fill-rule=\"evenodd\" d=\"M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z\" clip-rule=\"evenodd\" />\n         </svg>\n         {{ else }}\n         <svg fill=\"var(--color-negative)\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\">\n             <path fill-rule=\"evenodd\" d=\"M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495ZM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5Zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z\" clip-rule=\"evenodd\"></path>\n         </svg>\n         {{ end }}\n     </div>\n   </div>\n",
      "variables": [],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "solidping",
+   "title": "SolidPing",
+   "description": "show the status and response time of your SolidPing checks",
+   "author": "fclairamb",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "SolidPing",
+     "yaml": "- type: custom-api\n  title: SolidPing\n  title-url: ${SOLIDPING_URL}\n  cache: 1m\n  url: ${SOLIDPING_URL}/api/v1/orgs/${SOLIDPING_ORG}/checks?with=last_result&limit=100\n  headers:\n    Authorization: Bearer ${SOLIDPING_TOKEN}\n    Accept: application/json\n  template: |\n    {{ if not (.JSON.Exists \"data\") }}\n    <p class=\"color-negative\">Could not read checks. Check SOLIDPING_URL, SOLIDPING_ORG and SOLIDPING_TOKEN.</p>\n    {{ else if eq (len (.JSON.Array \"data\")) 0 }}\n    <p>No checks yet.</p>\n    {{ else }}\n    {{ $up := 0 }}\n    {{ $down := 0 }}\n    {{ $other := 0 }}\n    {{ range .JSON.Array \"data\" }}\n      {{ $s := .String \"status\" }}\n      {{ if or (eq $s \"up\") (eq $s \"warning\") }}\n        {{ $up = add $up 1 }}\n      {{ else if or (eq $s \"down\") (eq $s \"validating\") (eq $s \"degraded\") }}\n        {{ $down = add $down 1 }}\n      {{ else }}\n        {{ $other = add $other 1 }}\n      {{ end }}\n    {{ end }}\n    <div class=\"widget-small-content-bounds\">\n      <div style=\"display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center;\">\n        <div>\n          <p class=\"size-h3 color-positive\">{{ $up }}</p>\n          <p class=\"size-h6\">UP</p>\n        </div>\n        <div>\n          <p class=\"size-h3 {{ if gt $down 0 }}color-negative{{ else }}color-highlight{{ end }}\">{{ $down }}</p>\n          <p class=\"size-h6\">DOWN</p>\n        </div>\n        <div>\n          <p class=\"size-h3 color-subdue\">{{ $other }}</p>\n          <p class=\"size-h6\">NO DATA</p>\n        </div>\n      </div>\n      <ul class=\"margin-top-15 list list-gap-10 collapsible-container\" data-collapse-after=\"6\">\n        {{ range .JSON.Array \"data\" }}\n          {{ $s := .String \"status\" }}\n          <li class=\"flex items-center justify-between gap-10\">\n            <div class=\"flex items-center gap-10 min-width-0\">\n              {{ if or (eq $s \"up\") (eq $s \"warning\") }}\n                <span style=\"width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--color-positive);\"></span>\n              {{ else if or (eq $s \"down\") (eq $s \"validating\") (eq $s \"degraded\") }}\n                <span style=\"width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--color-negative);\"></span>\n              {{ else }}\n                <span style=\"width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--color-text-subdue);\"></span>\n              {{ end }}\n              <p class=\"color-highlight text-truncate\" title=\"{{ .String \"type\" }}\">{{ .String \"name\" }}</p>\n            </div>\n            {{ if and (.Exists \"lastResult\") (or (eq $s \"up\") (eq $s \"warning\")) }}\n              <p class=\"size-h6 color-subdue shrink-0\">{{ .Float \"lastResult.durationMs\" | printf \"%.0f\" }} ms</p>\n            {{ else }}\n              <p class=\"size-h6 shrink-0 {{ if or (eq $s \"down\") (eq $s \"validating\") (eq $s \"degraded\") }}color-negative{{ else }}color-subdue{{ end }}\">{{ $s }}</p>\n            {{ end }}\n          </li>\n        {{ end }}\n      </ul>\n    </div>\n    {{ end }}\n",
+     "variables": [
+      "SOLIDPING_URL",
+      "SOLIDPING_ORG",
+      "SOLIDPING_TOKEN"
+     ],
      "check": {
       "ok": true
      }
@@ -6323,6 +7209,83 @@
       "TERMIX_URL",
       "TERMIX_API_KEY",
       "TERMIX_ALLOW_INSECURE"
+     ],
+     "check": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "dir": "thingport",
+   "title": "Thingport",
+   "description": "Library stats, model of the day, recent and popular models, top authors and an activity heatmap from your Thingport 3D model library",
+   "author": "TautvydasDerzinskas",
+   "preview": "preview.png",
+   "variants": [
+    {
+     "name": "Library stats",
+     "yaml": "- type: custom-api\n  title: Thingport\n  title-url: ${THINGPORT_URL}\n  cache: 10m\n  url: ${THINGPORT_URL}/api/dashboard/summary\n  headers:\n    Authorization: Bearer ${THINGPORT_API_KEY}\n  template: |\n    {{ if ne .Response.StatusCode 200 }}<p class=\"color-negative\">Thingport answered {{ .Response.Status }}</p>{{ else }}\n    <div class=\"flex justify-between text-center\">\n      <a href=\"${THINGPORT_URL}/models\">\n        <div class=\"color-highlight size-h3\">{{ .JSON.Int \"model_count\" | formatNumber }}</div>\n        <div class=\"size-h6\">MODELS</div>\n      </a>\n      <a href=\"${THINGPORT_URL}/models/collections\">\n        <div class=\"color-highlight size-h3\">{{ .JSON.Int \"collection_count\" | formatNumber }}</div>\n        <div class=\"size-h6\">COLLECTIONS</div>\n      </a>\n      <a href=\"${THINGPORT_URL}\">\n        <div class=\"color-highlight size-h3\">{{ .JSON.Int \"category_count\" | formatNumber }}</div>\n        <div class=\"size-h6\">CATEGORIES</div>\n      </a>\n      <a href=\"${THINGPORT_URL}\">\n        <div class=\"color-highlight size-h3\">{{ .JSON.Int \"author_count\" | formatNumber }}</div>\n        <div class=\"size-h6\">AUTHORS</div>\n      </a>\n    </div>\n    {{ $models := .JSON.Int \"model_count\" }}\n    {{ if gt $models 0 }}\n      <div class=\"flex\" style=\"height: 6px; gap: 2px; margin-top: 15px; border-radius: var(--border-radius); overflow: hidden;\">\n        {{ range $i, $provider := .JSON.Array \"top_providers\" }}\n          {{ $shade := sub 1.0 (mul (toFloat $i) 0.25) }}{{ if lt $shade 0.25 }}{{ $shade = 0.25 }}{{ end }}\n          <div style=\"flex: {{ $provider.Int \"model_count\" }}; background: var(--color-primary); opacity: {{ $shade }};\"></div>\n        {{ end }}\n      </div>\n      <ul class=\"list-horizontal-text size-h6\" style=\"margin-top: 8px;\">\n        {{ range $i, $provider := .JSON.Array \"top_providers\" }}\n          {{ $shade := sub 1.0 (mul (toFloat $i) 0.25) }}{{ if lt $shade 0.25 }}{{ $shade = 0.25 }}{{ end }}\n          {{ $name := $provider.String \"provider\" }}\n          {{ if eq $name \"makerworld\" }}{{ $name = \"MakerWorld\" }}{{ else if eq $name \"thingiverse\" }}{{ $name = \"Thingiverse\" }}{{ else if eq $name \"printables\" }}{{ $name = \"Printables\" }}{{ else if eq $name \"thingport\" }}{{ $name = \"Uploaded\" }}{{ else if eq $name \"crealitycloud\" }}{{ $name = \"Creality Cloud\" }}{{ else if eq $name \"cults3d\" }}{{ $name = \"Cults3D\" }}{{ else if eq $name \"myminifactory\" }}{{ $name = \"MyMiniFactory\" }}{{ else if eq $name \"thangs\" }}{{ $name = \"Thangs\" }}{{ else if eq $name \"makeronline\" }}{{ $name = \"MakerOnline\" }}{{ else if eq $name \"nexprint\" }}{{ $name = \"Nexprint\" }}{{ else if eq $name \"snapmaker\" }}{{ $name = \"Snapmaker\" }}{{ end }}\n          <li class=\"flex items-center\" style=\"gap: 5px;\">\n            <span style=\"width: 7px; height: 7px; border-radius: 2px; background: var(--color-primary); opacity: {{ $shade }};\"></span>\n            {{ $percent := div (mul ($provider.Int \"model_count\" | toFloat) 100.0) ($models | toFloat) | toInt }}\n            {{ $name }} <span class=\"color-highlight\">{{ if eq $percent 0 }}&lt;1{{ else }}{{ $percent }}{{ end }}%</span>\n          </li>\n        {{ end }}\n      </ul>\n    {{ end }}\n    {{ end }}\n",
+     "variables": [
+      "THINGPORT_URL",
+      "THINGPORT_API_KEY"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Model of the day",
+     "yaml": "- type: custom-api\n  title: Model of the day\n  title-url: ${THINGPORT_URL}\n  cache: 30m\n  template: |\n    {{ $featured := newRequest \"${THINGPORT_URL}/api/dashboard/featured\"\n      | withHeader \"Authorization\" \"Bearer ${THINGPORT_API_KEY}\"\n      | withParameter \"date\" (now | formatTime \"DateOnly\")\n      | getResponse }}\n    {{ if ne $featured.Response.StatusCode 200 }}\n      <p class=\"color-negative\">Thingport answered {{ $featured.Response.Status }}</p>\n    {{ else if not ($featured.JSON.Exists \"print.id\") }}\n      <p>Nothing featured today. Import a few models first.</p>\n    {{ else }}\n      {{ $model := $featured.JSON }}\n      {{ $name := $model.String \"print.title\" }}{{ if eq $name \"\" }}{{ $name = $model.String \"print.name\" }}{{ end }}\n      <a class=\"size-h3 color-highlight block\" href=\"${THINGPORT_URL}/models/{{ $model.String \"print.id\" }}\">{{ $name }}</a>\n      <ul class=\"list-horizontal-text\" style=\"margin-top: 2px;\">\n        {{ if $model.Exists \"print.category_name\" }}<li>{{ $model.String \"print.category_name\" }}</li>{{ end }}\n        <li>added <span {{ parseRelativeTime \"rfc3339\" ($model.String \"print.created_at\") }}></span> ago</li>\n      </ul>\n      {{ $notes := $model.String \"print.notes\" | replaceMatches \"[#*_`>\\\\[\\\\]]+\" \"\" | replaceMatches \"\\\\(https?://[^)]*\\\\)\" \"\" | replaceMatches \"\\\\s+\" \" \" | trimSpace }}\n      {{ if ne $notes \"\" }}\n        <p class=\"color-paragraph\" style=\"margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;\">{{ $notes }}</p>\n      {{ end }}\n      {{ $tags := $model.Array \"print.tags\" }}\n      {{ if gt (len $tags) 0 }}\n        <div class=\"flex flex-wrap\" style=\"gap: 5px; margin-top: 10px;\">\n          {{ range $i, $tag := $tags }}\n            {{ if lt $i 6 }}\n              <a class=\"size-h6\" style=\"padding: 1px 7px; border-radius: var(--border-radius); background: var(--color-widget-background-highlight);\" href=\"${THINGPORT_URL}/models/tags/{{ $tag.String \"\" }}\">#{{ $tag.String \"\" }}</a>\n            {{ end }}\n          {{ end }}\n        </div>\n      {{ end }}\n      <div class=\"flex flex-wrap items-center justify-between\" style=\"gap: 10px 15px; margin-top: 15px;\">\n        {{ if $model.Exists \"print.author.id\" }}\n          {{ $author := $model.String \"print.author.name\" }}{{ if eq $author \"\" }}{{ $author = $model.String \"print.author.handle\" }}{{ end }}\n          <a class=\"flex items-center min-width-0\" style=\"gap: 8px;\" href=\"${THINGPORT_URL}/authors/{{ $model.String \"print.author.id\" }}\">\n            <span class=\"flex items-center justify-center color-highlight\" style=\"position: relative; width: 2.4rem; height: 2.4rem; border-radius: 50%; flex-shrink: 0; overflow: hidden; background: var(--color-widget-background-highlight);\">\n              {{ findMatch \"^.\" $author }}\n              {{ if $model.Exists \"print.author.avatar_url\" }}\n                <img src=\"{{ $model.String \"print.author.avatar_url\" }}\" alt=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.remove()\" style=\"position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;\">\n              {{ end }}\n            </span>\n            <span class=\"text-truncate color-highlight\">{{ $author }}</span>\n          </a>\n        {{ else }}\n          <span></span>\n        {{ end }}\n        <ul class=\"list-horizontal-text\">\n          <li>{{ $model.Int \"print.view_count\" | formatNumber }} view{{ if ne ($model.Int \"print.view_count\") 1 }}s{{ end }}</li>\n          <li>{{ $model.Int \"print.print_count\" | formatNumber }} print{{ if ne ($model.Int \"print.print_count\") 1 }}s{{ end }}</li>\n          {{ if ne ($model.String \"print.source_url\") \"\" }}<li><a class=\"color-primary\" href=\"{{ $model.String \"print.source_url\" }}\" target=\"_blank\" rel=\"noreferrer\">source</a></li>{{ end }}\n        </ul>\n      </div>\n    {{ end }}\n",
+     "variables": [
+      "THINGPORT_URL",
+      "THINGPORT_API_KEY"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Models",
+     "yaml": "- type: group\n  widgets:\n    - type: custom-api\n      title: Recently added\n      title-url: ${THINGPORT_URL}/models?orderBy=newest\n      cache: 10m\n      url: ${THINGPORT_URL}/api/prints\n      parameters:\n        orderBy: newest\n        limit: 10\n      headers:\n        Authorization: Bearer ${THINGPORT_API_KEY}\n      template: |\n        {{ if ne .Response.StatusCode 200 }}<p class=\"color-negative\">Thingport answered {{ .Response.Status }}</p>{{ else }}\n        <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"5\">\n          {{ range .JSON.Array \"\" }}\n            {{ $name := .String \"title\" }}{{ if eq $name \"\" }}{{ $name = .String \"name\" }}{{ end }}\n            {{ $author := .String \"author.name\" }}{{ if eq $author \"\" }}{{ $author = .String \"author.handle\" }}{{ end }}\n            <li>\n              <a class=\"size-title-dynamic color-highlight text-truncate block\" href=\"${THINGPORT_URL}/models/{{ .String \"id\" }}\">{{ $name }}</a>\n              <ul class=\"list-horizontal-text\">\n                <li {{ parseRelativeTime \"rfc3339\" (.String \"created_at\") }}></li>\n                {{ if .Exists \"category_name\" }}<li class=\"text-truncate\">{{ .String \"category_name\" }}</li>{{ end }}\n                {{ if ne $author \"\" }}<li class=\"text-truncate\">{{ $author }}</li>{{ end }}\n              </ul>\n            </li>\n          {{ end }}\n        </ul>\n        {{ end }}\n    - type: custom-api\n      title: Top viewed\n      title-url: ${THINGPORT_URL}/models?orderBy=popular\n      cache: 10m\n      url: ${THINGPORT_URL}/api/dashboard/top-viewed\n      headers:\n        Authorization: Bearer ${THINGPORT_API_KEY}\n      template: |\n        {{ if ne .Response.StatusCode 200 }}<p class=\"color-negative\">Thingport answered {{ .Response.Status }}</p>{{ else }}\n        <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"5\">\n          {{ range $i, $model := .JSON.Array \"\" }}\n            {{ if lt $i 10 }}\n              <li class=\"flex items-center\" style=\"gap: 10px;\">\n                <span class=\"size-h4 color-subdue\" style=\"min-width: 1.6em; text-align: right;\">{{ add $i 1 }}</span>\n                <div class=\"min-width-0\">\n                  <a class=\"size-title-dynamic color-highlight text-truncate block\" href=\"${THINGPORT_URL}/models/{{ $model.String \"id\" }}\">{{ $model.String \"name\" }}</a>\n                  <ul class=\"list-horizontal-text\">\n                    <li class=\"color-primary\">{{ $model.Int \"view_count\" | formatNumber }} view{{ if ne ($model.Int \"view_count\") 1 }}s{{ end }}</li>\n                    <li>{{ $model.Int \"print_count\" | formatNumber }} print{{ if ne ($model.Int \"print_count\") 1 }}s{{ end }}</li>\n                    <li>added <span {{ parseRelativeTime \"rfc3339\" ($model.String \"created_at\") }}></span> ago</li>\n                  </ul>\n                </div>\n              </li>\n            {{ end }}\n          {{ end }}\n        </ul>\n        {{ end }}\n    - type: custom-api\n      title: Top printed\n      title-url: ${THINGPORT_URL}/models?orderBy=downloads\n      cache: 10m\n      url: ${THINGPORT_URL}/api/dashboard/top-printed\n      headers:\n        Authorization: Bearer ${THINGPORT_API_KEY}\n      template: |\n        {{ if ne .Response.StatusCode 200 }}<p class=\"color-negative\">Thingport answered {{ .Response.Status }}</p>{{ else }}\n        {{ $models := .JSON.Array \"\" }}\n        {{ if eq (len $models) 0 }}\n          <p>Nothing printed yet. Prints are counted when a model is opened in a slicer or downloaded.</p>\n        {{ else }}\n          <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"5\">\n            {{ range $i, $model := $models }}\n              {{ if lt $i 10 }}\n                <li class=\"flex items-center\" style=\"gap: 10px;\">\n                  <span class=\"size-h4 color-subdue\" style=\"min-width: 1.6em; text-align: right;\">{{ add $i 1 }}</span>\n                  <div class=\"min-width-0\">\n                    <a class=\"size-title-dynamic color-highlight text-truncate block\" href=\"${THINGPORT_URL}/models/{{ $model.String \"id\" }}\">{{ $model.String \"name\" }}</a>\n                    <ul class=\"list-horizontal-text\">\n                      <li class=\"color-primary\">{{ $model.Int \"print_count\" | formatNumber }} print{{ if ne ($model.Int \"print_count\") 1 }}s{{ end }}</li>\n                      <li>{{ $model.Int \"view_count\" | formatNumber }} view{{ if ne ($model.Int \"view_count\") 1 }}s{{ end }}</li>\n                    </ul>\n                  </div>\n                </li>\n              {{ end }}\n            {{ end }}\n          </ul>\n        {{ end }}\n        {{ end }}\n",
+     "variables": [
+      "THINGPORT_URL",
+      "THINGPORT_API_KEY"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Top authors",
+     "yaml": "- type: custom-api\n  title: Top authors\n  title-url: ${THINGPORT_URL}\n  cache: 1h\n  url: ${THINGPORT_URL}/api/dashboard/top-authors\n  headers:\n    Authorization: Bearer ${THINGPORT_API_KEY}\n  options:\n    limit: ${THINGPORT_AUTHORS_LIMIT}\n  template: |\n    {{ if ne .Response.StatusCode 200 }}<p class=\"color-negative\">Thingport answered {{ .Response.Status }}</p>{{ else }}\n    {{ $authors := .JSON.Array \"\" }}\n    {{ $limit := .Options.IntOr \"limit\" 10 }}\n    {{ $most := 1 }}{{ if gt (len $authors) 0 }}{{ $most = (index $authors 0).Int \"model_count\" }}{{ end }}\n    <ul class=\"list list-gap-10 collapsible-container\" data-collapse-after=\"5\">\n      {{ range $i, $author := $authors }}\n        {{ if lt $i $limit }}\n          {{ $name := $author.String \"name\" }}{{ if eq $name \"\" }}{{ $name = $author.String \"handle\" }}{{ end }}\n          <li>\n            <a class=\"flex items-center\" style=\"gap: 10px;\" href=\"${THINGPORT_URL}/authors/{{ $author.String \"id\" }}\">\n              <span class=\"flex items-center justify-center color-highlight\" style=\"position: relative; width: 2.6rem; height: 2.6rem; border-radius: 50%; flex-shrink: 0; overflow: hidden; background: var(--color-widget-background-highlight);\">\n                {{ findMatch \"^.\" $name }}\n                {{ if $author.Exists \"avatar_url\" }}\n                  <img src=\"{{ $author.String \"avatar_url\" }}\" alt=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer\" onerror=\"this.remove()\" style=\"position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;\">\n                {{ end }}\n              </span>\n              <div class=\"grow min-width-0\">\n                <div class=\"flex justify-between\" style=\"gap: 10px;\">\n                  <span class=\"color-highlight text-truncate\">{{ $name }}</span>\n                  <span class=\"shrink-0\">{{ $author.Int \"model_count\" | formatNumber }}</span>\n                </div>\n                <div style=\"height: 4px; margin-top: 4px; border-radius: 2px; background: var(--color-widget-background-highlight);\">\n                  <div style=\"height: 100%; width: {{ div (mul ($author.Int \"model_count\" | toFloat) 100.0) ($most | toFloat) }}%; border-radius: 2px; background: var(--color-primary);\"></div>\n                </div>\n              </div>\n            </a>\n          </li>\n        {{ end }}\n      {{ end }}\n    </ul>\n    {{ end }}\n",
+     "variables": [
+      "THINGPORT_URL",
+      "THINGPORT_API_KEY",
+      "THINGPORT_AUTHORS_LIMIT"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Activity heatmap",
+     "yaml": "- type: custom-api\n  title: Thingport activity\n  title-url: ${THINGPORT_URL}/profile\n  cache: 15m\n  options:\n    # How many weeks back to show: 26 fits a small column, 52 a full one.\n    weeks: ${THINGPORT_WEEKS}\n    # The time zone Thingport counts days in, as an IANA name.\n    timezone: ${THINGPORT_TIMEZONE}\n  template: |\n    {{ $weeks := .Options.IntOr \"weeks\" 26 }}\n    {{ $today := startOfDay now }}\n    {{ $weekday := 0 }}\n    {{ $dayName := $today.Format \"Mon\" }}\n    {{ if eq $dayName \"Tue\" }}{{ $weekday = 1 }}{{ else if eq $dayName \"Wed\" }}{{ $weekday = 2 }}{{ else if eq $dayName \"Thu\" }}{{ $weekday = 3 }}{{ else if eq $dayName \"Fri\" }}{{ $weekday = 4 }}{{ else if eq $dayName \"Sat\" }}{{ $weekday = 5 }}{{ else if eq $dayName \"Sun\" }}{{ $weekday = 6 }}{{ end }}\n    {{ $days := add (mul (sub $weeks 1) 7) (add $weekday 1) }}\n    {{ $start := $today.AddDate 0 0 (sub 1 $days) }}\n    {{ $activity := newRequest \"${THINGPORT_URL}/api/activity\"\n      | withHeader \"Authorization\" \"Bearer ${THINGPORT_API_KEY}\"\n      | withParameter \"from\" ($start | formatTime \"DateOnly\")\n      | withParameter \"to\" ($today | formatTime \"DateOnly\")\n      | withParameter \"tz\" (.Options.StringOr \"timezone\" \"UTC\")\n      | getResponse }}\n    {{ if ne $activity.Response.StatusCode 200 }}\n      <p class=\"color-negative\">Thingport answered {{ $activity.Response.Status }}</p>\n    {{ else }}\n      {{ $active := 0 }}{{ $streak := 0 }}{{ $longest := 0 }}\n      {{ $imports := 0 }}{{ $uploads := 0 }}{{ $downloads := 0 }}{{ $slicer := 0 }}\n      <div style=\"display: grid; grid-template-columns: repeat({{ $weeks }}, 1fr); gap: 2px; margin-bottom: 4px;\" class=\"size-h6\">\n        {{ $lastMonth := $start.Format \"Jan\" }}\n        {{ range $week := $weeks }}\n          {{ $month := ($start.AddDate 0 0 (mul $week 7)).Format \"Jan\" }}\n          {{ if and (ne $month $lastMonth) (lt $week (sub $weeks 2)) }}\n            <div style=\"grid-row: 1; grid-column: {{ add $week 1 }} / span 3; white-space: nowrap;\">{{ $month }}</div>\n          {{ end }}\n          {{ $lastMonth = $month }}\n        {{ end }}\n      </div>\n      <div style=\"display: grid; grid-template-columns: repeat({{ $weeks }}, 1fr); grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 2px;\">\n        {{ range $i := $days }}\n          {{ $day := $start.AddDate 0 0 $i }}\n          {{ $path := printf \"days.#(date==%q).counts.\" ($day | formatTime \"DateOnly\") }}\n          {{ $import := $activity.JSON.Int (concat $path \"import\") }}{{ $upload := $activity.JSON.Int (concat $path \"upload\") }}{{ $download := $activity.JSON.Int (concat $path \"download\") }}{{ $slice := $activity.JSON.Int (concat $path \"slicer\") }}{{ $delete := $activity.JSON.Int (concat $path \"delete\") }}\n          {{ $sum := add (add (add $import $upload) (add $download $slice)) $delete }}\n          {{ $label := $day.Format \"Mon, Jan 2\" }}\n          {{ if eq $sum 0 }}\n            {{ $streak = 0 }}\n            {{ $label = concat $label \": no activity\" }}\n          {{ else }}\n            {{ $active = add $active 1 }}{{ $streak = add $streak 1 }}{{ if gt $streak $longest }}{{ $longest = $streak }}{{ end }}\n            {{ $imports = add $imports $import }}{{ $uploads = add $uploads $upload }}{{ $downloads = add $downloads $download }}{{ $slicer = add $slicer $slice }}\n            {{ $label = concat $label \":\" }}\n            {{ if gt $import 0 }}{{ $label = concat $label (printf \" %d imported,\" $import) }}{{ end }}\n            {{ if gt $upload 0 }}{{ $label = concat $label (printf \" %d uploaded,\" $upload) }}{{ end }}\n            {{ if gt $download 0 }}{{ $label = concat $label (printf \" %d downloaded,\" $download) }}{{ end }}\n            {{ if gt $slice 0 }}{{ $label = concat $label (printf \" %d opened in slicer,\" $slice) }}{{ end }}\n            {{ if gt $delete 0 }}{{ $label = concat $label (printf \" %d deleted,\" $delete) }}{{ end }}\n            {{ $label = trimSuffix \",\" $label }}\n          {{ end }}\n          {{ $opacity := \"1\" }}\n          {{ if eq $sum 0 }}{{ $opacity = \"0\" }}{{ else if lt $sum 3 }}{{ $opacity = \"0.3\" }}{{ else if lt $sum 10 }}{{ $opacity = \"0.5\" }}{{ else if lt $sum 30 }}{{ $opacity = \"0.75\" }}{{ end }}\n          <div data-popover-type=\"text\" data-popover-text=\"{{ $label }}\" style=\"aspect-ratio: 1; border-radius: 2px; background: var(--color-widget-background-highlight); overflow: hidden;\">\n            <div style=\"width: 100%; height: 100%; background: var(--color-primary); opacity: {{ $opacity }};\"></div>\n          </div>\n        {{ end }}\n      </div>\n      <div class=\"flex flex-wrap justify-between items-center size-h6\" style=\"gap: 4px 10px; margin-top: 6px;\">\n        <span>{{ $active }} active {{ if eq $active 1 }}day{{ else }}days{{ end }} · best streak {{ $longest }}</span>\n        <span class=\"flex items-center\" style=\"gap: 2px;\">\n          <span style=\"margin-right: 2px;\">Less</span>\n          <span style=\"width: 9px; height: 9px; border-radius: 2px; background: var(--color-widget-background-highlight);\"></span>\n          <span style=\"width: 9px; height: 9px; border-radius: 2px; background: var(--color-primary); opacity: 0.3;\"></span>\n          <span style=\"width: 9px; height: 9px; border-radius: 2px; background: var(--color-primary); opacity: 0.5;\"></span>\n          <span style=\"width: 9px; height: 9px; border-radius: 2px; background: var(--color-primary); opacity: 0.75;\"></span>\n          <span style=\"width: 9px; height: 9px; border-radius: 2px; background: var(--color-primary);\"></span>\n          <span style=\"margin-left: 2px;\">More</span>\n        </span>\n      </div>\n      <div class=\"flex justify-between text-center\" style=\"margin-top: 12px;\">\n        <div><div class=\"color-highlight size-h4\">{{ $imports | formatNumber }}</div><div class=\"size-h6\">IMPORTED</div></div>\n        <div><div class=\"color-highlight size-h4\">{{ $uploads | formatNumber }}</div><div class=\"size-h6\">UPLOADED</div></div>\n        <div><div class=\"color-highlight size-h4\">{{ $downloads | formatNumber }}</div><div class=\"size-h6\">DOWNLOADED</div></div>\n        <div><div class=\"color-highlight size-h4\">{{ $slicer | formatNumber }}</div><div class=\"size-h6\">SLICED</div></div>\n      </div>\n    {{ end }}\n",
+     "variables": [
+      "THINGPORT_URL",
+      "THINGPORT_WEEKS",
+      "THINGPORT_TIMEZONE",
+      "THINGPORT_API_KEY"
+     ],
+     "check": {
+      "ok": true
+     }
+    },
+    {
+     "name": "Search bangs",
+     "yaml": "- type: search\n  search-engine: duckduckgo\n  bangs:\n    - title: Thingport\n      shortcut: \"!tp\"\n      url: ${THINGPORT_URL}/search-results?q={QUERY}\n    - title: Thingport tag\n      shortcut: \"!tpt\"\n      url: ${THINGPORT_URL}/models/tags/{QUERY}\n",
+     "variables": [
+      "THINGPORT_URL"
      ],
      "check": {
       "ok": true

@@ -1,7 +1,7 @@
 # Handoff
 
 The single place to see where the project stands. Updated at the end of every work session and every PR.
-Last updated: 2026-11-13 (v2.0.0 released: ADR-0036, Glance v0.8.8).
+Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community widgets).
 
 ## Current state
 - **Released:** **v2.0.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
@@ -23,7 +23,8 @@ Last updated: 2026-11-13 (v2.0.0 released: ADR-0036, Glance v0.8.8).
   notes, live host and cutover stay with the PM. Claude pushes release tags only when the PM has approved the notes
   and asked for the release (done for every release so far).
 - **Pinned:** Glance v0.8.8 by digest (`/glance.version`, ADR-0036; released in v2.0.0); community widgets at commit 0c643aa
-  (`/community-widgets.version`); docker-socket-proxy v0.5.0 (`/docker-proxy.version`).
+  (`/community-widgets.version`); docker-socket-proxy tag 3.4 by digest, v0.6.0's build (`/docker-proxy.version`,
+  ADR-0005); the image's Node `node:24-slim` by digest (24.23.0, `/Dockerfile`).
 - **Dev environment:** dev Glance :18180, dev editor :18190 (`docs/dev-environment.md`). It runs an older branch
   (Phase 10b); rebuild with `dev/up.sh` if you need it current.
 
@@ -287,6 +288,10 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 ## Session log
 - 2026-12-01: found while moving the community widgets pin: a YAML alias without its anchor made the editor's YAML
   reader throw (a hand-edited glance.yml stopped the editor from loading). Fixed in `glanceParse` (`fix/yaml-unresolved-alias`).
+- 2026-12-01: upstream check at the PM's request. Glance: v0.8.8 is still the latest release. The Docker socket proxy's
+  v0.6.0 publishes no version tags (only `lts`, `latest`, `3.4`): pinned to `3.4` by digest (ADR-0005); `node:24-slim`
+  refreshed (Node 24.23.0, CI too). Every test passed with the image (`scripts/test.sh`). Community widgets: 17 new at
+  c345d5d; the PM asked for both moves.
 - 2026-11-13: v2.0.0 released at the PM's request (version and notes approved; release PR #48): `:2.0.0` and
   `:latest` (the same image) published from main (9eb3558); `test/all-in-one.sh` and `test/editor-listen.sh` passed on
   the published image, and its Glance refuses a Reddit Search without App authentication (v0.8.8). The Community

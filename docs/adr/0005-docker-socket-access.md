@@ -75,6 +75,15 @@ Verified by test: the `containers` map wins over a `glance.hide` label (`test/gl
 - **For Phase 11:** Glance itself can use the same proxy (tested above). The decision below keeps the live Glance on
   its own socket; this only records that the option works, for the deployment ADR.
 
+## Pin moved (2026-12-01)
+- Upstream's release v0.6.0 (2026-11-17) deprecates the version tags and publishes none for itself; the supported tags
+  are `lts`, `latest` and `3.4` (its release notes and README, read 2026-12-01). The pin is now `3.4` by digest: the
+  image built from v0.6.0's commit (its revision label), HAProxy 3.4.7 (was 3.4.2), multi-arch as before.
+- From v0.5.0 to v0.6.0 (source diff, read 2026-12-01) the HAProxy config and the entrypoint only moved folders; the
+  variables and their defaults are unchanged. The Dockerfile builds on a HAProxy tag and runs `apk upgrade`.
+- The released image doesn't contain this proxy (ADR-0024's gate); it serves the dev environment and
+  `test/docker-proxy.sh`, which passed on the new pin with the editor image.
+
 ## Decision record
 **Accepted 2026-10-13 by the PM (via chat): option A, proxy for the editor only.** The live Glance keeps its
 current socket mount. Questions 1–2 are answered by this. Question 3: the new stack runs on Unraid, the same host as the current Glance (2026-10-13). The dev

@@ -4,6 +4,8 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Changed
+- **The editor runs on Node.js 24.23.0** (was 24.21.0), with two security releases since.
 
 ## [2.0.0] - 2026-11-13
 ### Changed

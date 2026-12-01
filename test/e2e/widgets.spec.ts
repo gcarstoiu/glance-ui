@@ -571,9 +571,13 @@ test.describe("Community widgets without YAML (ADR-0030)", () => {
     await alpha.scrollIntoViewIfNeeded();
     await shot(page, "community-alpha-settings", { fullPage: false });
     await expect(ins.getByRole("button", { name: "Discard YAML override" })).toHaveCount(0);
+    // A slow server: the Cache change is sent before the Title change's answer is back; both are in the saved file below.
+    let slow = true;
+    await page.route("**/api/widget/parse", async (route) => { if (slow) await new Promise((r) => setTimeout(r, 500)); await route.continue(); });
     await ins.getByLabel("Title", { exact: true }).fill("My shows");
     await ins.getByLabel("Cache", { exact: true }).fill("30m");
     await ins.getByLabel("Cache", { exact: true }).blur();
+    slow = false;
     await ins.getByLabel("Number of items", { exact: true }).fill("12");
     await ins.getByRole("button", { name: "Store Number of items" }).click();
     await expect(page.getByText(/^Stored Number of items\./)).toBeVisible();

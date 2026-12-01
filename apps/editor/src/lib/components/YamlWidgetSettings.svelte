@@ -4,7 +4,7 @@
      settings open and after each value is stored. -->
 <script lang="ts">
   import { untrack } from "svelte";
-  import { asksAService, glanceErrorReason, plural, setYamlKey, valueNames, type WidgetRef } from "@glance-editor/editing";
+  import { asksAService, glanceErrorReason, plural, setYamlKey, valueNames, widgetAt, type WidgetRef } from "@glance-editor/editing";
   import type { WidgetT } from "@glance-editor/model";
   import { api, type TryResult, type ValueInfo } from "../client/api.ts";
   import type { App } from "../client/app.svelte.ts";
@@ -17,17 +17,30 @@
   const own = $derived(w as WidgetT & { title?: unknown; cache?: unknown });
   let keyError = $state<{ key: string; message: string } | null>(null);
 
-  /** Title or cache: that line of the YAML changes, and the widget is read again from it, as Apply YAML does. */
-  async function setKey(key: "title" | "cache", value: string) {
+  /** Title or cache: that line of the YAML changes, and the widget is read again from it, as Apply YAML does. One change
+   *  at a time, each from the YAML the one before left: a Title and a Cache sent within one round trip both stay. */
+  let queue = Promise.resolve();
+  function setKey(key: "title" | "cache", value: string) {
     keyError = null;
-    const next = setYamlKey(text, key, value.trim());
-    if (next === null || next === text) return;
-    const r = await api.parseWidget(next, w._id).catch((e: Error) => ({ ok: false as const, message: e.message, line: null }));
-    if (!r.ok) { keyError = { key, message: r.message }; return; }
-    const form = w._yaml!.form;
-    app.editWidget(wref, (x) => {
+    const ref = wref;
+    const run = queue.then(() => applyKey(ref, key, value));
+    queue = run.catch(() => undefined);
+    return run;
+  }
+  async function applyKey(ref: WidgetRef, key: "title" | "cache", value: string) {
+    const cur = app.draft ? widgetAt(app.draft, ref) : undefined;
+    const was = cur?._yaml;
+    if (!cur || !was) return;
+    const next = setYamlKey(was.text, key, value.trim());
+    if (next === null || next === was.text) return;
+    const r = await api.parseWidget(next, cur._id).catch((e: Error) => ({ ok: false as const, message: e.message, line: null }));
+    if (!r.ok) {
+      if (ref.ids.join("/") === wref.ids.join("/")) keyError = { key, message: r.message };
+      return;
+    }
+    app.editWidget(ref, (x) => {
       for (const k of Object.keys(x)) delete (x as Record<string, unknown>)[k];
-      Object.assign(x, r.widget, { _yaml: { text: next, form } });
+      Object.assign(x, r.widget, { _yaml: { text: next, form: was.form } });
     });
   }
 

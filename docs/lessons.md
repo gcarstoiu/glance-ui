@@ -347,3 +347,13 @@ overwrites labels with map values. **Do:** treat source reading as a hypothesis 
   writer's `shift` left such lines where they were when moving text left (`indentOf` gives -1 for them), so a widget
   moved into a new page could carry an empty line deeper than its text; YAML refuses that, and the self-check fell back
   to rewriting the file. **Do:** treat a spaces-only line's whole length as its indentation.
+
+## Requests that cross (2026-12-01, Playwright 1.64.0, tested)
+- An edit that awaits the server and then writes what it built from the state it read before the await loses any
+  edit that landed meanwhile. A community widget's Title and Cache did that, and a UI test failed now and then on CI.
+  **Do:** queue such edits and read the state when each one starts; in the test, slow the endpoint with `page.route`
+  so the requests always cross.
+- `page.unroute` (and `route(…, { times })` once used up) while a handler is still waiting makes that handler's
+  `route.continue()` fail with "Route is already handled". **Do:** keep the handler and switch the delay off with a flag.
+- The widget's YAML tab shows the text as it was when the tab opened; it doesn't follow later changes. Check the
+  result in the saved file instead.

@@ -117,6 +117,14 @@ describe("save pipeline (handoff §4)", () => {
     expect(e.versions()).toHaveLength(1);
   });
 
+  it("changed outside the editor into YAML Glance refuses (an alias without its anchor): the editor still opens", async () => {
+    const { s, e } = await imported();
+    s.write(`${s.live()}\nx-broken: *nowhere\n`);
+    const st = await e.state();
+    expect(st.changedOutside).toBe(true);
+    expect(e.parseWidgetYaml("type: custom-api\ntemplate: *nowhere\n", "w")).toEqual({ ok: false, message: "The alias *nowhere has no anchor &nowhere before it.", line: 2 });
+  });
+
   it("changed outside the editor: outside version stored first, then keep-draft or load-file (D-32)", async () => {
     const { s, e } = await imported();
     const d = await draftOf(e);

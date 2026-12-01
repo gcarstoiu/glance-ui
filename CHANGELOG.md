@@ -7,6 +7,10 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 ### Changed
 - **The editor runs on Node.js 24.23.0** (was 24.21.0), with two security releases since.
 
+### Fixed
+- **A YAML alias without its anchor** (`*name` with no `&name` before it) is shown as an error, in glance.yml and in
+  a widget's YAML tab, as Glance refuses it too. Before, the editor failed to load when glance.yml had one.
+
 ## [2.0.0] - 2026-11-13
 ### Changed
 - **The dashboard runs Glance v0.8.8** (was v0.8.6), with Glance's fixes and security fixes since then.

@@ -1,6 +1,6 @@
 // Handoff §8: import, save with no edits → the file is unchanged (apart from D-36: includes merged).
 import { describe, expect, it } from "vitest";
-import { importFile, importText, writeDraft } from "../src/index.ts";
+import { importFile, importText, widgetFromYaml, writeDraft } from "../src/index.ts";
 import { FIXTURES, read, upstreamExample } from "./helpers.ts";
 
 describe("no-edit round trip is byte-identical", () => {
@@ -49,6 +49,16 @@ describe("import report and model", () => {
     const cal = r.dashboard!.pages[0]!.columns[0]!.widgets[1] as { "css-class"?: string; type: string };
     expect(cal.type).toBe("calendar");
     expect(cal["css-class"]).toBe("card");
+  });
+  it("reports an alias without its anchor as a YAML error, in the file and in a widget's YAML (no exception)", () => {
+    const widget = "type: custom-api\ntitle: T\ntemplate: *tpl\n";
+    const file = importText("pages:\n  - name: P\n    columns:\n      - size: full\n        widgets:\n          - type: custom-api\n            template: *tpl\n");
+    expect(file.dashboard).toBeUndefined();
+    expect(file.issues).toEqual([expect.objectContaining({ code: "import.yaml", message: "The alias *tpl has no anchor &tpl before it." })]);
+    expect(widgetFromYaml(widget, "w")).toEqual({ ok: false, message: "The alias *tpl has no anchor &tpl before it.", line: 3 });
+    // An anchor after the alias doesn't count, as in Glance's YAML library.
+    expect(widgetFromYaml("type: custom-api\ntemplate: *tpl\noptions: &tpl x\n", "w")).toMatchObject({ ok: false, line: 2 });
+    expect(widgetFromYaml("type: custom-api\noptions: &tpl x\ntemplate: *tpl\n", "w")).toMatchObject({ ok: true });
   });
   it("counts comments, anchors and aliases", () => {
     expect(r.report).toMatchObject({ comments: 17, anchors: 1, aliases: 1 });

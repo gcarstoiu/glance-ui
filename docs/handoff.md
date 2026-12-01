@@ -4,8 +4,8 @@ The single place to see where the project stands. Updated at the end of every wo
 Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community widgets).
 
 ## Current state
-- **Released:** **v2.0.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
-  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1
+- **Released:** **v2.1.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
+  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0
   (and test releases v1.0.0-rc.1 to rc.6, kept as pre-releases). Every release page shows its CHANGELOG section;
   every published image passed `test/all-in-one.sh` (including a real HTTPS weather fetch inside the container).
 - **v1.0.0 caveat:** PR #18 was merged before its last two commits were pushed, so v1.0.0 lacked "another server's
@@ -289,9 +289,12 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
-- 2026-12-01: v2.1.0 released at the PM's request (notes and version approved; release PR #53). The PM also asked for
-  the Title and Cache fix (PR #54) and for Google Tasks and FreshRSS Unread to be addable with the token in a field
-  (`feat/community-token-fields`, ADR-0030's 2026-12-01 section).
+- 2026-12-01: v2.1.0 released at the PM's request (notes and version approved; release PR #53): `:2.1.0` and `:latest`
+  (the same image) published from main (d771689); `test/all-in-one.sh` and `test/editor-listen.sh` passed on the
+  published image. Main's CI failed once on `test/editor-listen.sh` although the log had the line it looked for:
+  `docker logs | grep -q` under `pipefail` (grep ends the pipe early, SIGPIPE). Fixed with `fix/test-grep-pipefail`.
+  The PM also asked for the Title and Cache fix (PR #54) and for Google Tasks and FreshRSS Unread to be addable with
+  the token in a field (PR #55, ADR-0030's 2026-12-01 section).
 - 2026-12-01: community widgets pin moved to c345d5d (17 new, 15 addable; Google Tasks and FreshRSS Unread refused),
   fields and repairs in `community-widgets.settings.yml`; `test/community-live.sh` passed for every new variant
   (ADR-0030 addendum). Branch `chore/community-widgets-c345d5d`. CI on PR #51 found a flaky UI test (passed on

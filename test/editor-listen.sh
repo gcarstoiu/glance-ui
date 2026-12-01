@@ -47,7 +47,7 @@ probe() { docker run --rm --label "$TEST_LABEL" --network "$net" --entrypoint no
   }, (e) => console.log((e.cause && e.cause.code) || e.name))" "$1" "${2:-status}"; }
 # The image's own health check (Dockerfile HEALTHCHECK): /healthz on 127.0.0.1:3000, from inside.
 healthy() { docker exec "$1" node -e "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"; }
-logged() { docker logs "$1" 2>&1 | grep -qF -- "$2"; }
+logged() { docker logs "$1" 2>&1 | grep -F -- "$2" >/dev/null; } # grep -q would end the pipe early: SIGPIPE under pipefail
 
 a="$TEST_PREFIX-listen-a"
 start a

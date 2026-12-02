@@ -42,8 +42,8 @@ Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community wid
 - ADR-0030 every community widget set up with fields: `community-widgets.settings.yml` gives each `${NAME}` a label,
   help and kind and repairs README YAML; More options, Show YAML; a community widget's settings show its title, cache
   and values; a second copy can have its own values (`NAME_2`); values and Save are checked with the real values;
-  176 of 182 can be added at c345d5d (6 refused with the reason; 159 of 165 at 0c643aa); a token fetched by hand goes
-  into a field for Google Tasks and FreshRSS Unread (PM, 2026-12-01). Live check: `test/community-live.sh`.
+  179 of 182 can be added at c345d5d (3 refused with the reason; 159 of 165 at 0c643aa); a token fetched by hand goes
+  into a field (PM, 2026-12-01 and 02). Live check: `test/community-live.sh`.
 - ADR-0031 drag and drop: links and groups between groups and Bookmarks widgets, widgets into and out of groups and
   split columns, pages, slides; a finger on the grip drags too; Move to… for touch and keyboard.
 - ADR-0036 (v2.0.0): Glance v0.8.8. A Reddit Search without App authentication is an error on Review (Glance
@@ -88,8 +88,6 @@ Nothing below may be built on until you decide. ★ = affects user experience.
   set's daily/weekly/monthly switch only matters when the background is a single image (ADR-0022). Built this way;
   the alternative (a slideshow showing part of the set and swapping) is a small change.
 - ★ **ADR-0025 leftover:** no assets file list in the editor yet (say if wanted).
-- ★ **Other widgets refused for a token fetched by hand** (ADR-0030, 2026-12-01 section): Google Calendar List,
-  Beszel Metrics and Spotify Player could take the token in a field too, as Google Tasks and FreshRSS Unread now do.
 - ★ **ADR-0026 leftover:** Glance's two default themes stay in the dashboard's theme picker (not answered;
   recommended; hiding them needs CSS).
 
@@ -289,6 +287,9 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-02: the PM made Google Calendar List, Beszel Metrics and Spotify Player addable with the token in a field,
+  after two findings: Beszel's curl token ends after 5 days (said in its help) and Spotify Player's buttons put a
+  Spotify token into the page (added without them). 179 of 182 (`feat/community-token-fields-2`).
 - 2026-12-01: CI's random-edit property test (seed 924775758) found a writer bug: a widget moved into a new page,
   with a new text starting with a line break, made Save rewrite glance.yml and drop its comments. Fixed in `shift`
   (`fix/writer-blank-line-shift`).

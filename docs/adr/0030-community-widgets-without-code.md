@@ -171,11 +171,23 @@
     values last (a Google app in Testing ends the refresh token after seven days: in the field's help). Its list,
     "Show more" count and notes switch became optional fields. The group example is addable too (its anchors are
     inside its own YAML); its second tab needs `GOOGLE_TASKS_WORK_LIST_ID`.
-- The rule still refuses the other widgets in the same position (Google Calendar List, Beszel Metrics, Spotify
-  Player; Spotify Now Playing also needs a hosted script) until the PM decides otherwise. **Result:** 176 of 182.
-- **Tested:** the snapshot script checks all three variants with the pinned Glance; `test/community-live.sh` on the
-  image for both widgets (see the PR).
-- **Not checked:** either widget with a real FreshRSS or Google account.
+- The PM then made the other three in the same position addable too (2026-12-02), after two facts found while
+  preparing them:
+  - Google Calendar List: the same three Google values as Google Tasks (shared by name; their help now fits both, and
+    says one token for both widgets needs both scopes).
+  - Beszel Metrics: the token from the README's curl command is a PocketBase sign-in token, which ends after 5 days
+    in Beszel 0.21.2 (PocketBase v0.40.6 source: `AuthToken` duration 432000 s; Beszel's migrations don't change it).
+    Beszel's API keys, which can be set never to expire, are in its code since 2026-11-13 but not in a release yet.
+    The `needs` sentence and the field's help say so. Its own field `BESZEL_METRICS_TOKEN` (required), since Beszel
+    Server Stats' `BESZEL_TOKEN` is optional; the README's `http://${BESZEL_URL}` repaired to `${BESZEL_URL}` (the
+    shared field includes the scheme); its link address an optional field.
+  - Spotify Player: its play, pause and queue buttons call Spotify from the browser, so the page would carry a
+    Spotify access token (the README warns about this). Added **without the buttons** (the README's option 3): a
+    repair removes the three button actions, so the token is only used in Glance's own requests.
+- Spotify Now Playing stays refused (it also needs a script hosted on Val Town). **Result:** 179 of 182.
+- **Tested:** the snapshot script checks every variant with the pinned Glance; `test/community-live.sh` on the image
+  for each of the five widgets (see PRs #55 and the follow-up).
+- **Not checked:** any of the five with a real account or service.
 
 ## Decision record
 2026-10-26, PM via chat: chose the recommended answer to all four questions: values in `.env`; optional settings
@@ -183,3 +195,6 @@ as fields under More options; values, title and cache in the settings panel; a s
 values.
 
 2026-12-01, PM via chat: Google Tasks and FreshRSS Unread addable, the token fetched by hand pasted into a field.
+
+2026-12-02, PM via chat: Google Calendar List, Beszel Metrics (with the 5-day expiry in its help) and Spotify Player
+(without its buttons) addable the same way.

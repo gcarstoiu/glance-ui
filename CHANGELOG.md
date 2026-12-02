@@ -5,8 +5,10 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 
 ## [Unreleased]
 ### Added
-- **Google Tasks and FreshRSS Unread can be added** in Add widget → Community. Each needs a token fetched once by
-  hand, as the widget's page shows; it goes into a field.
+- **Five more community widgets can be added:** Google Tasks, Google Calendar List, FreshRSS Unread, Beszel Metrics
+  and Spotify Player. Each needs a token fetched once by hand, as the widget's page shows; it goes into a field.
+  Beszel's token lasts 5 days. Spotify Player comes without its play, pause and queue buttons, which would put a
+  Spotify token into the page.
 
 ### Fixed
 - **Comments in glance.yml are kept** when a widget moves to a new page while one of its texts starts with a line

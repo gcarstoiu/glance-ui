@@ -292,6 +292,20 @@
    "kind": "text",
    "example": "user@example.com"
   },
+  "BESZEL_METRICS_LINK": {
+   "label": "Link server names to",
+   "help": "Your Beszel address, like http://192.0.2.10:8090, so each server name opens its page; empty for no links",
+   "kind": "url",
+   "example": "http://192.0.2.10:8090",
+   "default": "",
+   "optional": true
+  },
+  "BESZEL_METRICS_TOKEN": {
+   "label": "Beszel token",
+   "help": "The \"token\" in Beszel's answer to the curl command on the widget's page; Beszel 0.21 ends it after 5 days (an API key from a later Beszel can be set never to expire)",
+   "kind": "secret",
+   "example": "eyJhbGciOiJIUzI1NiJ9.example.signature"
+  },
   "BESZEL_PASSWORD": {
    "label": "Beszel password",
    "help": "The password you log in to Beszel with",
@@ -1187,19 +1201,19 @@
   },
   "GOOGLE_CLIENT_ID": {
    "label": "Google client ID",
-   "help": "The client_id in the token.json that Google's Python quickstart saves (the widget's page shows the steps)",
+   "help": "Your Google OAuth client's ID; the widget's page shows how to create the client and sign in once",
    "kind": "text",
    "example": "123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com"
   },
   "GOOGLE_CLIENT_SECRET": {
    "label": "Google client secret",
-   "help": "The client_secret in that token.json",
+   "help": "That OAuth client's secret",
    "kind": "secret",
    "example": "GOCSPX-0123456789abcdefghijklmnopq"
   },
   "GOOGLE_REFRESH_TOKEN": {
    "label": "Google refresh token",
-   "help": "The refresh_token in that token.json; while the Google app is in Testing, Google ends it after seven days",
+   "help": "From the one-time sign-in on the widget's page (one token for Google Tasks and Calendar needs both scopes); while the Google app is in Testing, Google ends it after seven days",
    "kind": "secret",
    "example": "1//0abcdefghijklmnopqrstuvwxyz0123456789"
   },
@@ -2954,6 +2968,18 @@
    "kind": "url",
    "example": "http://192.0.2.10:8765"
   },
+  "SPOTIFY_BTOA": {
+   "label": "Spotify app key (Base64)",
+   "help": "Your Spotify app's client_id:client_secret, Base64-encoded on your own computer (echo -n 'id:secret' | base64), not on a website",
+   "kind": "secret",
+   "example": "MDEyMzQ1Njc4OWFiY2RlZjowMTIzNDU2Nzg5YWJjZGVm"
+  },
+  "SPOTIFY_REFRESH": {
+   "label": "Spotify refresh token",
+   "help": "The refresh_token in Spotify's answer to the curl command on the widget's page (run it on your own computer)",
+   "kind": "secret",
+   "example": "AQD0123456789abcdefghijklmnopqrstuvwxyz"
+  },
   "STEAM_API_KEY": {
    "label": "Steam Web API key",
    "help": "From steamcommunity.com/dev/apikey",
@@ -3988,17 +4014,18 @@
    "description": "Simple widget to show system metrics from Beszel.",
    "author": "panonim",
    "preview": "preview_1.png",
+   "needs": "A token from the curl command on the widget's page lasts 5 days in Beszel 0.21; Beszel Server Stats needs only your e-mail and password.",
    "variants": [
     {
-     "name": "3. Use beszel code",
-     "yaml": "- type: custom-api\n  title: Beszel Metrics\n  url: http://${BESZEL_URL}/api/collections/systems/records\n  method: GET\n  options:\n    redirect-url: \"\" # You must use \"\" and http:// or https://\n  headers:\n    Authorization: Bearer ${BESZEL_TOKEN}\n    Accept: application/json\n  template: |\n    {{ $redirect := .Options.StringOr \"redirect-url\" \"\" }}\n    {{ $newTab := .Options.BoolOr \"in-new-tab\" false }}\n    {{ $hideKernel := .Options.BoolOr \"hide-kernel\" false }}\n    {{ $hideUptime := .Options.BoolOr \"hide-uptime\" false }}\n    {{ $hideCPUInfo := .Options.BoolOr \"hide-cpu-info\" false }}\n    {{ $hideIP := .Options.BoolOr \"hide-ip\" false }}\n    {{ $collapsible := .Options.BoolOr \"collapsible\" false }}\n    {{ $items := .JSON.Array \"items\" }}\n    {{ range $items }}\n      {{ $info := .Get \"info\" }}\n      {{ $name := .String \"name\" }}\n      {{ $link := \"\" }}\n      {{ if ne $redirect \"\" }}\n        {{ $link = printf \"%s/system/%s\" $redirect $name }}\n      {{ end }}\n      <div style=\"font-size: 1.15em;\">\n        {{ if eq (.String \"status\") \"up\" }}\n          <span class=\"status-dot color-positive\">●</span>\n        {{ else }}\n          <span class=\"status-dot color-negative\">●</span>\n        {{ end }}\n        {{ if ne $redirect \"\" }}\n          <a class=\"color-highlight text-truncate\" href=\"{{ printf \"%s/system/%s\" $redirect $name | safeURL }}\" {{ if $newTab }}target=\"_blank\" rel=\"noopener\"{{ end }}>\n            {{ $name }}{{ if not $hideIP }} ({{ .String \"host\" }}){{ end }}\n          </a>\n        {{ else }}\n          <span class=\"color-highlight text-truncate\">\n            {{ $name }}{{ if not $hideIP }} ({{ .String \"host\" }}){{ end }}\n          </span>\n        {{ end }}\n      </div>\n      {{ if $collapsible }}\n        <details class=\"margin-top-5\">\n          <summary class=\"size-h5 color-subtle\" style=\"cursor: pointer;\">Metrics</summary>\n          <div class=\"margin-top-5\">\n            {{ if not $hideKernel }}\n              <p style=\"font-size: 1em;\">Kernel: {{ $info.String \"k\" }}</p>\n            {{ end }}\n            {{ if not $hideUptime }}\n              {{ $uptimeSec := $info.Float \"u\" }}\n              {{ if ge $uptimeSec 86400.0 }}\n                <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000011574) }}d</p>\n              {{ else }}\n                <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000277778) }}h</p>\n              {{ end }}\n            {{ end }}\n            {{ if not $hideCPUInfo }}\n              <p style=\"font-size: 1em;\">CPU: {{ replaceAll \"CPU \" \"\" ($info.String \"m\") }}</p>\n            {{ end }}\n            <p style=\"font-size: 1em; margin-top: 0.5em;\">📊 Cpu: {{ $info.Float \"cpu\" }}%</p>\n            <p style=\"font-size: 1em;\">🧠 Memory: {{ $info.Float \"mp\" }}%</p>\n            <p style=\"font-size: 1em;\">💾 Disk: {{ $info.Float \"dp\" }}%</p>\n          </div>\n        </details>\n      {{ else }}\n        <div class=\"margin-top-5\">\n          {{ if not $hideKernel }}\n            <p style=\"font-size: 1em;\">Kernel: {{ $info.String \"k\" }}</p>\n          {{ end }}\n          {{ if not $hideUptime }}\n            {{ $uptimeSec := $info.Float \"u\" }}\n            {{ if ge $uptimeSec 86400.0 }}\n              <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000011574) }}d</p>\n            {{ else }}\n              <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000277778) }}h</p>\n            {{ end }}\n          {{ end }}\n          {{ if not $hideCPUInfo }}\n            <p style=\"font-size: 1em;\">CPU: {{ replaceAll \"CPU \" \"\" ($info.String \"m\") }}</p>\n          {{ end }}\n          <p style=\"font-size: 1em; margin-top: 0.5em;\">📊 Cpu: {{ $info.Float \"cpu\" }}%</p>\n          <p style=\"font-size: 1em;\">🧠 Memory: {{ $info.Float \"mp\" }}%</p>\n          <p style=\"font-size: 1em;\">💾 Disk: {{ $info.Float \"dp\" }}%</p>\n        </div>\n      {{ end }}\n    {{ end }}\n",
+     "name": "Beszel Metrics",
+     "yaml": "- type: custom-api\n  title: Beszel Metrics\n  url: ${BESZEL_URL}/api/collections/systems/records\n  method: GET\n  options:\n    redirect-url: \"${BESZEL_METRICS_LINK}\"\n  headers:\n    Authorization: Bearer ${BESZEL_METRICS_TOKEN}\n    Accept: application/json\n  template: |\n    {{ $redirect := .Options.StringOr \"redirect-url\" \"\" }}\n    {{ $newTab := .Options.BoolOr \"in-new-tab\" false }}\n    {{ $hideKernel := .Options.BoolOr \"hide-kernel\" false }}\n    {{ $hideUptime := .Options.BoolOr \"hide-uptime\" false }}\n    {{ $hideCPUInfo := .Options.BoolOr \"hide-cpu-info\" false }}\n    {{ $hideIP := .Options.BoolOr \"hide-ip\" false }}\n    {{ $collapsible := .Options.BoolOr \"collapsible\" false }}\n    {{ $items := .JSON.Array \"items\" }}\n    {{ range $items }}\n      {{ $info := .Get \"info\" }}\n      {{ $name := .String \"name\" }}\n      {{ $link := \"\" }}\n      {{ if ne $redirect \"\" }}\n        {{ $link = printf \"%s/system/%s\" $redirect $name }}\n      {{ end }}\n      <div style=\"font-size: 1.15em;\">\n        {{ if eq (.String \"status\") \"up\" }}\n          <span class=\"status-dot color-positive\">●</span>\n        {{ else }}\n          <span class=\"status-dot color-negative\">●</span>\n        {{ end }}\n        {{ if ne $redirect \"\" }}\n          <a class=\"color-highlight text-truncate\" href=\"{{ printf \"%s/system/%s\" $redirect $name | safeURL }}\" {{ if $newTab }}target=\"_blank\" rel=\"noopener\"{{ end }}>\n            {{ $name }}{{ if not $hideIP }} ({{ .String \"host\" }}){{ end }}\n          </a>\n        {{ else }}\n          <span class=\"color-highlight text-truncate\">\n            {{ $name }}{{ if not $hideIP }} ({{ .String \"host\" }}){{ end }}\n          </span>\n        {{ end }}\n      </div>\n      {{ if $collapsible }}\n        <details class=\"margin-top-5\">\n          <summary class=\"size-h5 color-subtle\" style=\"cursor: pointer;\">Metrics</summary>\n          <div class=\"margin-top-5\">\n            {{ if not $hideKernel }}\n              <p style=\"font-size: 1em;\">Kernel: {{ $info.String \"k\" }}</p>\n            {{ end }}\n            {{ if not $hideUptime }}\n              {{ $uptimeSec := $info.Float \"u\" }}\n              {{ if ge $uptimeSec 86400.0 }}\n                <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000011574) }}d</p>\n              {{ else }}\n                <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000277778) }}h</p>\n              {{ end }}\n            {{ end }}\n            {{ if not $hideCPUInfo }}\n              <p style=\"font-size: 1em;\">CPU: {{ replaceAll \"CPU \" \"\" ($info.String \"m\") }}</p>\n            {{ end }}\n            <p style=\"font-size: 1em; margin-top: 0.5em;\">📊 Cpu: {{ $info.Float \"cpu\" }}%</p>\n            <p style=\"font-size: 1em;\">🧠 Memory: {{ $info.Float \"mp\" }}%</p>\n            <p style=\"font-size: 1em;\">💾 Disk: {{ $info.Float \"dp\" }}%</p>\n          </div>\n        </details>\n      {{ else }}\n        <div class=\"margin-top-5\">\n          {{ if not $hideKernel }}\n            <p style=\"font-size: 1em;\">Kernel: {{ $info.String \"k\" }}</p>\n          {{ end }}\n          {{ if not $hideUptime }}\n            {{ $uptimeSec := $info.Float \"u\" }}\n            {{ if ge $uptimeSec 86400.0 }}\n              <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000011574) }}d</p>\n            {{ else }}\n              <p style=\"font-size: 1em;\">Uptime: {{ printf \"%.2f\" (mul $uptimeSec 0.000277778) }}h</p>\n            {{ end }}\n          {{ end }}\n          {{ if not $hideCPUInfo }}\n            <p style=\"font-size: 1em;\">CPU: {{ replaceAll \"CPU \" \"\" ($info.String \"m\") }}</p>\n          {{ end }}\n          <p style=\"font-size: 1em; margin-top: 0.5em;\">📊 Cpu: {{ $info.Float \"cpu\" }}%</p>\n          <p style=\"font-size: 1em;\">🧠 Memory: {{ $info.Float \"mp\" }}%</p>\n          <p style=\"font-size: 1em;\">💾 Disk: {{ $info.Float \"dp\" }}%</p>\n        </div>\n      {{ end }}\n    {{ end }}\n",
      "variables": [
       "BESZEL_URL",
-      "BESZEL_TOKEN"
+      "BESZEL_METRICS_LINK",
+      "BESZEL_METRICS_TOKEN"
      ],
      "check": {
-      "ok": false,
-      "message": "Needs an API token fetched by hand with a curl command; Beszel Server Stats shows your servers with just your Beszel e-mail and password."
+      "ok": true
      }
     }
    ]
@@ -5064,6 +5091,7 @@
    "description": "List Google Calendar upcoming events",
    "author": "anant-j",
    "preview": "preview.png",
+   "needs": "Needs a Google Cloud project with the Calendar API on, an OAuth client and a one-time sign-in in the browser plus a curl command, as the widget's page shows.",
    "variants": [
     {
      "name": "",
@@ -5074,8 +5102,7 @@
       "GOOGLE_REFRESH_TOKEN"
      ],
      "check": {
-      "ok": false,
-      "message": "Needs a Google sign-in done by hand (a browser address and a curl command) to get a refresh token, which the editor can't do."
+      "ok": true
      }
     }
    ]
@@ -6871,17 +6898,17 @@
    "description": "Show currently playing Spotify song along with the queue and ability to play/pause.",
    "author": "anant-j",
    "preview": "preview.png",
+   "needs": "Needs a Spotify developer app and a one-time sign-in with a curl command, as the widget's page shows. The play, pause and queue buttons are left out: they would put a Spotify token into the page.",
    "variants": [
     {
-     "name": "!!!!!!! IMPORTANT - PLEASE READ",
-     "yaml": "- type: custom-api\n  title: Spotify\n  cache: 1s\n  template: |\n    <style>\n      .offline-indicator {\n        width: 8px;\n        height: 8px;\n        border-radius: 50%;\n        background-color: var(--color-negative);\n        display: inline-block;\n        margin-left: 4px;\n        vertical-align: middle;\n      }\n\n      .indicators-container {\n        display: flex;\n        align-items: center;\n        gap: 4px;\n      }\n    </style>\n    {{\n      $tokenRes := newRequest \"https://accounts.spotify.com/api/token\"\n        | withHeader \"Authorization\" \"Basic ${SPOTIFY_BTOA}\"\n        | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n        | withStringBody \"grant_type=refresh_token&refresh_token=${SPOTIFY_REFRESH}\"\n        | getResponse\n    }}\n\n    {{ if eq $tokenRes.Response.StatusCode 200 }}\n      {{ $accessToken := $tokenRes.JSON.String \"access_token\" }}\n\n      {{ $currentlyPlaying := newRequest \"https://api.spotify.com/v1/me/player\" \n          | withHeader \"Authorization\" (print \"Bearer \" $accessToken)\n          | getResponse          \n      }}\n      {{ if eq $currentlyPlaying.Response.StatusCode 204 }}\n      <div class=\"flex items-center\">\n        <p style=\"margin-right:10px;\">Offline</p>\n        <div class=\"indicators-container\">\n          <span class=\"offline-indicator\" data-popover-type=\"text\"\n                data-popover-text=\"No current playback\">\n          </span>\n        </div>\n      </div>\n      {{ end}}\n\n      {{ $isCurrentlyPlaying := $currentlyPlaying.JSON.Bool \"is_playing\" }}\n      {{ $isDeviceActive := $currentlyPlaying.JSON.Bool \"device.is_active\" }}\n      {{ $isPrivateSession := $currentlyPlaying.JSON.Bool \"device.is_private_session\" }}\n      {{ $deviceName := $currentlyPlaying.JSON.String \"device.name\" }}\n      {{ $queueRes := newRequest \"https://api.spotify.com/v1/me/player/queue\"\n          | withHeader \"Authorization\" (print \"Bearer \" $accessToken)\n          | getResponse\n      }}\n\n      {{ if eq $queueRes.Response.StatusCode 200 }}\n        {{ $data := $queueRes.JSON }}\n        {{ $queue := $data.Array \"queue\" }}\n\n        {{ $artist := $data.String \"currently_playing.artists.0.name\" }}\n\n        {{ if gt (len $artist) 0 }}\n        <div class=\"size-h5\">NOW PLAYING</div>\n        <div class=\"widget-content-frame flex flex-row items-center gap-20\" style=\"padding: 4px; margin-top: 4px; margin-bottom: 4px;\">\n          <div>\n            <img src=\"{{ $data.String \"currently_playing.album.images.0.url\" }}\" style=\"border-radius: 5px; width: 5rem;\" class=\"card\">\n          </div>\n          <div class=\"flex grow flex-column justify-center pr-2\">\n            <div class=\"color-positive size-h4 font-bold\">{{ $data.String \"currently_playing.name\" }}</div>\n            <div class=\"size-h5\">{{ $artist }}</div>\n          </div>\n          {{ if and $isDeviceActive (not $isPrivateSession) }}\n            {{ if $isCurrentlyPlaying }}\n              <div style=\"margin-right:10px; height: 100%; display: flex; flex-direction: column;\">\n                <button style=\"font-size:25px;\" onclick=\"fetch('https://api.spotify.com/v1/me/player/pause',{method:'PUT',headers:{'Authorization':'Bearer {{$accessToken}}'}}); setTimeout(function(){ location.reload(); }, 2000);\">⏸</button>\n                <p>{{ $deviceName }}</p>\n              </div>\n            {{ else }}\n              <div style=\"margin-right:10px; height: 100%; display: flex; flex-direction: column;\">\n                <button style=\"font-size:25px;\" onclick=\"fetch('https://api.spotify.com/v1/me/player/play',{method:'PUT',headers:{'Authorization':'Bearer {{$accessToken}}'}}); setTimeout(function(){ location.reload(); }, 2000);\">▶</button>\n                <p>{{ $deviceName }}</p>\n              </div>\n            {{ end }}\n          {{ else if $isPrivateSession }}\n          <p style=\"margin-right:10px;\">Private session</p> \n          {{ else }}\n          <p style=\"margin-right:10px;\">Error</p>\n          {{ end }}\n        </div>\n        {{ end }}\n\n        {{ if gt (len $queue) 0 }}\n          <div class=\"size-h5 color-muted font-bold\" style=\"margin-top: 10px;\">UPCOMING:</div>\n          {{ range $i, $track := $queue }}\n            {{ if lt $i 5 }}\n              <div\n                class=\"widget-content-frame flex flex-row items-center gap-20\"\n                style=\"padding: 4px; margin-top: 4px; margin-bottom: 4px; cursor: pointer;\"\n                onclick=\"(function(){\n                  for (let j = 0; j < {{ add $i 1}}; j++) {\n                    fetch('https://api.spotify.com/v1/me/player/next', {\n                      method: 'POST',\n                      headers: {\n                        'Authorization': 'Bearer {{ $accessToken }}'\n                      }\n                    });\n                  }\n                  setTimeout(() => location.reload(), 2000);\n                })()\"\n              >\n                <div>\n                  <img src=\"{{ $track.String \"album.images.0.url\" }}\" style=\"border-radius: 5px; width: 5rem;\" class=\"card\">\n                </div>\n                <div class=\"flex grow flex-column justify-center pr-2\">\n                  <div class=\"color-positive size-h4 font-bold\">{{ $track.String \"name\" }}</div>\n                  <div class=\"size-h5\">{{ $track.String \"artists.0.name\" }}</div>\n                </div>\n              </div>\n            {{ end }}\n          {{ end }}\n        {{ end }}\n\n      {{ else }}\n        <p>Failed to fetch queue: {{ $queueRes.Response.Status }}</p>\n      {{ end }}\n\n    {{ else }}\n      <p>Failed to get token: {{ $tokenRes.Response.Status }}</p>\n    {{ end }}\n",
+     "name": "Now playing and queue",
+     "yaml": "- type: custom-api\n  title: Spotify\n  cache: 1s\n  template: |\n    <style>\n      .offline-indicator {\n        width: 8px;\n        height: 8px;\n        border-radius: 50%;\n        background-color: var(--color-negative);\n        display: inline-block;\n        margin-left: 4px;\n        vertical-align: middle;\n      }\n\n      .indicators-container {\n        display: flex;\n        align-items: center;\n        gap: 4px;\n      }\n    </style>\n    {{\n      $tokenRes := newRequest \"https://accounts.spotify.com/api/token\"\n        | withHeader \"Authorization\" \"Basic ${SPOTIFY_BTOA}\"\n        | withHeader \"Content-Type\" \"application/x-www-form-urlencoded\"\n        | withStringBody \"grant_type=refresh_token&refresh_token=${SPOTIFY_REFRESH}\"\n        | getResponse\n    }}\n\n    {{ if eq $tokenRes.Response.StatusCode 200 }}\n      {{ $accessToken := $tokenRes.JSON.String \"access_token\" }}\n\n      {{ $currentlyPlaying := newRequest \"https://api.spotify.com/v1/me/player\" \n          | withHeader \"Authorization\" (print \"Bearer \" $accessToken)\n          | getResponse          \n      }}\n      {{ if eq $currentlyPlaying.Response.StatusCode 204 }}\n      <div class=\"flex items-center\">\n        <p style=\"margin-right:10px;\">Offline</p>\n        <div class=\"indicators-container\">\n          <span class=\"offline-indicator\" data-popover-type=\"text\"\n                data-popover-text=\"No current playback\">\n          </span>\n        </div>\n      </div>\n      {{ end}}\n\n      {{ $isCurrentlyPlaying := $currentlyPlaying.JSON.Bool \"is_playing\" }}\n      {{ $isDeviceActive := $currentlyPlaying.JSON.Bool \"device.is_active\" }}\n      {{ $isPrivateSession := $currentlyPlaying.JSON.Bool \"device.is_private_session\" }}\n      {{ $deviceName := $currentlyPlaying.JSON.String \"device.name\" }}\n      {{ $queueRes := newRequest \"https://api.spotify.com/v1/me/player/queue\"\n          | withHeader \"Authorization\" (print \"Bearer \" $accessToken)\n          | getResponse\n      }}\n\n      {{ if eq $queueRes.Response.StatusCode 200 }}\n        {{ $data := $queueRes.JSON }}\n        {{ $queue := $data.Array \"queue\" }}\n\n        {{ $artist := $data.String \"currently_playing.artists.0.name\" }}\n\n        {{ if gt (len $artist) 0 }}\n        <div class=\"size-h5\">NOW PLAYING</div>\n        <div class=\"widget-content-frame flex flex-row items-center gap-20\" style=\"padding: 4px; margin-top: 4px; margin-bottom: 4px;\">\n          <div>\n            <img src=\"{{ $data.String \"currently_playing.album.images.0.url\" }}\" style=\"border-radius: 5px; width: 5rem;\" class=\"card\">\n          </div>\n          <div class=\"flex grow flex-column justify-center pr-2\">\n            <div class=\"color-positive size-h4 font-bold\">{{ $data.String \"currently_playing.name\" }}</div>\n            <div class=\"size-h5\">{{ $artist }}</div>\n          </div>\n          {{ if and $isDeviceActive (not $isPrivateSession) }}\n            {{ if $isCurrentlyPlaying }}\n              <div style=\"margin-right:10px; height: 100%; display: flex; flex-direction: column;\">\n                <p>{{ $deviceName }}</p>\n              </div>\n            {{ else }}\n              <div style=\"margin-right:10px; height: 100%; display: flex; flex-direction: column;\">\n                <p>{{ $deviceName }}</p>\n              </div>\n            {{ end }}\n          {{ else if $isPrivateSession }}\n          <p style=\"margin-right:10px;\">Private session</p> \n          {{ else }}\n          <p style=\"margin-right:10px;\">Error</p>\n          {{ end }}\n        </div>\n        {{ end }}\n\n        {{ if gt (len $queue) 0 }}\n          <div class=\"size-h5 color-muted font-bold\" style=\"margin-top: 10px;\">UPCOMING:</div>\n          {{ range $i, $track := $queue }}\n            {{ if lt $i 5 }}\n              <div\n                class=\"widget-content-frame flex flex-row items-center gap-20\"\n                style=\"padding: 4px; margin-top: 4px; margin-bottom: 4px;\"\n              >\n                <div>\n                  <img src=\"{{ $track.String \"album.images.0.url\" }}\" style=\"border-radius: 5px; width: 5rem;\" class=\"card\">\n                </div>\n                <div class=\"flex grow flex-column justify-center pr-2\">\n                  <div class=\"color-positive size-h4 font-bold\">{{ $track.String \"name\" }}</div>\n                  <div class=\"size-h5\">{{ $track.String \"artists.0.name\" }}</div>\n                </div>\n              </div>\n            {{ end }}\n          {{ end }}\n        {{ end }}\n\n      {{ else }}\n        <p>Failed to fetch queue: {{ $queueRes.Response.Status }}</p>\n      {{ end }}\n\n    {{ else }}\n      <p>Failed to get token: {{ $tokenRes.Response.Status }}</p>\n    {{ end }}\n",
      "variables": [
       "SPOTIFY_BTOA",
       "SPOTIFY_REFRESH"
      ],
      "check": {
-      "ok": false,
-      "message": "Needs a Spotify sign-in done by hand with curl (for its refresh token), which the editor can't do."
+      "ok": true
      }
     }
    ]

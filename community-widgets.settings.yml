@@ -251,6 +251,18 @@ values:
     help: The e-mail address you log in to Beszel with
     kind: text
     example: user@example.com
+  BESZEL_METRICS_LINK:
+    label: Link server names to
+    help: Your Beszel address, like http://192.0.2.10:8090, so each server name opens its page; empty for no links
+    kind: url
+    example: http://192.0.2.10:8090
+    default: ""
+    optional: true
+  BESZEL_METRICS_TOKEN:
+    label: Beszel token
+    help: 'The "token" in Beszel''s answer to the curl command on the widget''s page; Beszel 0.21 ends it after 5 days (an API key from a later Beszel can be set never to expire)'
+    kind: secret
+    example: eyJhbGciOiJIUzI1NiJ9.example.signature
   BESZEL_PASSWORD:
     label: Beszel password
     help: The password you log in to Beszel with
@@ -1018,17 +1030,17 @@ values:
     example: 192.0.2.10:8000
   GOOGLE_CLIENT_ID:
     label: Google client ID
-    help: The client_id in the token.json that Google's Python quickstart saves (the widget's page shows the steps)
+    help: Your Google OAuth client's ID; the widget's page shows how to create the client and sign in once
     kind: text
     example: 123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com
   GOOGLE_CLIENT_SECRET:
     label: Google client secret
-    help: The client_secret in that token.json
+    help: That OAuth client's secret
     kind: secret
     example: GOCSPX-0123456789abcdefghijklmnopq
   GOOGLE_REFRESH_TOKEN:
     label: Google refresh token
-    help: The refresh_token in that token.json; while the Google app is in Testing, Google ends it after seven days
+    help: From the one-time sign-in on the widget's page (one token for Google Tasks and Calendar needs both scopes); while the Google app is in Testing, Google ends it after seven days
     kind: secret
     example: 1//0abcdefghijklmnopqrstuvwxyz0123456789
   GOOGLE_TASKS_COLLAPSE_AFTER:
@@ -2517,6 +2529,16 @@ values:
     help: Like http://192.0.2.10:8765, no slash at the end; the widget's title links there too
     kind: url
     example: http://192.0.2.10:8765
+  SPOTIFY_BTOA:
+    label: Spotify app key (Base64)
+    help: "Your Spotify app's client_id:client_secret, Base64-encoded on your own computer (echo -n 'id:secret' | base64), not on a website"
+    kind: secret
+    example: MDEyMzQ1Njc4OWFiY2RlZjowMTIzNDU2Nzg5YWJjZGVm
+  SPOTIFY_REFRESH:
+    label: Spotify refresh token
+    help: The refresh_token in Spotify's answer to the curl command on the widget's page (run it on your own computer)
+    kind: secret
+    example: AQD0123456789abcdefghijklmnopqrstuvwxyz
   STEAM_API_KEY:
     label: Steam Web API key
     help: From steamcommunity.com/dev/apikey
@@ -3286,8 +3308,19 @@ widgets:
             replace: 'BACKREST_PLAN_TITLE: "${BACKREST_PLAN_HEADING}"'
             count: 1
   beszel-metrics:
+    needs: "A token from the curl command on the widget's page lasts 5 days in Beszel 0.21; Beszel Server Stats needs only your e-mail and password."
     variants:
-      - refuse: Needs an API token fetched by hand with a curl command; Beszel Server Stats shows your servers with just your Beszel e-mail and password.
+      - name: Beszel Metrics
+        rewrite:
+          - find: "url: http://${BESZEL_URL}/api/collections/systems/records"
+            replace: "url: ${BESZEL_URL}/api/collections/systems/records"
+            count: 1
+          - find: 'redirect-url: "" # You must use "" and http:// or https://'
+            replace: 'redirect-url: "${BESZEL_METRICS_LINK}"'
+            count: 1
+          - find: "Authorization: Bearer ${BESZEL_TOKEN}"
+            replace: "Authorization: Bearer ${BESZEL_METRICS_TOKEN}"
+            count: 1
   beszel-server-stats:
     variants:
       - rewrite:
@@ -3733,8 +3766,9 @@ widgets:
       - name: "Version 1: IP, country and city"
       - name: "Version 2: connected or not"
   google-calendar-list:
+    needs: "Needs a Google Cloud project with the Calendar API on, an OAuth client and a one-time sign-in in the browser plus a curl command, as the widget's page shows."
     variants:
-      - refuse: Needs a Google sign-in done by hand (a browser address and a curl command) to get a refresh token, which the editor can't do.
+      - null
   google-tasks:
     needs: "Needs a Google Cloud project with the Tasks API on and a one-time sign-in with Google's Python quickstart (the widget's page shows how); the fields take the client ID, client secret and refresh token from the token.json it saves."
     variants:
@@ -4539,8 +4573,33 @@ widgets:
     variants:
       - refuse: Needs a script hosted on Val Town and a Spotify sign-in done by hand with curl, which the editor can't do.
   spotify-player:
+    needs: "Needs a Spotify developer app and a one-time sign-in with a curl command, as the widget's page shows. The play, pause and queue buttons are left out: they would put a Spotify token into the page."
     variants:
-      - refuse: Needs a Spotify sign-in done by hand with curl (for its refresh token), which the editor can't do.
+      - name: Now playing and queue
+        rewrite:
+          - find: |2
+                              <button style="font-size:25px;" onclick="fetch('https://api.spotify.com/v1/me/player/pause',{method:'PUT',headers:{'Authorization':'Bearer {{$accessToken}}'}}); setTimeout(function(){ location.reload(); }, 2000);">⏸</button>
+            replace: ""
+            count: 1
+          - find: |2
+                              <button style="font-size:25px;" onclick="fetch('https://api.spotify.com/v1/me/player/play',{method:'PUT',headers:{'Authorization':'Bearer {{$accessToken}}'}}); setTimeout(function(){ location.reload(); }, 2000);">▶</button>
+            replace: ""
+            count: 1
+          - find: |2-
+                              style="padding: 4px; margin-top: 4px; margin-bottom: 4px; cursor: pointer;"
+                              onclick="(function(){
+                                for (let j = 0; j < {{ add $i 1}}; j++) {
+                                  fetch('https://api.spotify.com/v1/me/player/next', {
+                                    method: 'POST',
+                                    headers: {
+                                      'Authorization': 'Bearer {{ $accessToken }}'
+                                    }
+                                  });
+                                }
+                                setTimeout(() => location.reload(), 2000);
+                              })()"
+            replace: '                style="padding: 4px; margin-top: 4px; margin-bottom: 4px;"'
+            count: 1
   st-louis-fed-us-mortgage-rates:
     variants:
       - rewrite:

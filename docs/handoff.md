@@ -1,11 +1,11 @@
 # Handoff
 
 The single place to see where the project stands. Updated at the end of every work session and every PR.
-Last updated: 2026-12-01 (upstream pins: Docker proxy, Node image, community widgets).
+Last updated: 2026-12-02 (v2.2.0: community widgets with the token in a field; two fixes).
 
 ## Current state
-- **Released:** **v2.1.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
-  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0
+- **Released:** **v2.2.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
+  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0, v2.1.0
   (and test releases v1.0.0-rc.1 to rc.6, kept as pre-releases). Every release page shows its CHANGELOG section;
   every published image passed `test/all-in-one.sh` (including a real HTTPS weather fetch inside the container).
 - **v1.0.0 caveat:** PR #18 was merged before its last two commits were pushed, so v1.0.0 lacked "another server's
@@ -268,8 +268,8 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 - The real-binary tests caught a validator bug that my own model-based tests missed. Both kinds of test are kept.
 
 ## Next steps
-1. You: on Unraid, Docker → Check for Updates → apply the update (v2.0.0). If a Reddit widget has Search without App
-   authentication, the dashboard won't load until it's fixed: the editor names the widget. Then Theme → Dashboard look
+1. You: on Unraid, Docker → Check for Updates → apply the update (v2.2.0). Coming from v1.x: if a Reddit widget has
+   Search without App authentication, the dashboard won't load until it's fixed (v2.0.0): the editor names the widget. Then Theme → Dashboard look
    → Compact widgets, Save, and look at the dashboard; try a community widget's fields, More options and its settings
    panel, and drag a bookmark link to another group; report what you see.
 2. You: submit `gcarstoiu/unraid-templates` at https://ca.unraid.net/submit/new; paste any Validate/Scan findings to
@@ -287,6 +287,9 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-02: v2.2.0 released at the PM's request (notes and version approved; release PR #59): `:2.2.0` and `:latest`
+  (the same image) published from main (c1b8a6e); `test/all-in-one.sh` and `test/editor-listen.sh` passed on the
+  published image. The Community Apps template is unchanged (it follows `:latest`).
 - 2026-12-02: the PM made Google Calendar List, Beszel Metrics and Spotify Player addable with the token in a field,
   after two findings: Beszel's curl token ends after 5 days (said in its help) and Spotify Player's buttons put a
   Spotify token into the page (added without them). 179 of 182 (`feat/community-token-fields-2`).

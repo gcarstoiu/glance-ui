@@ -4,6 +4,8 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+
+## [2.2.0] - 2026-12-02
 ### Added
 - **Five more community widgets can be added:** Google Tasks, Google Calendar List, FreshRSS Unread, Beszel Metrics
   and Spotify Player. Each needs a token fetched once by hand, as the widget's page shows; it goes into a field.

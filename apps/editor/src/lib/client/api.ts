@@ -52,6 +52,7 @@ export const api = {
   community: () => call<CommunityList>("GET", "/api/community"),
   communityWidget: (dir: string) => call<CommunityWidgetView>("GET", `/api/community/${encodeURIComponent(dir)}`),
   containerIcons: (sock: string | undefined, names: string[]) => call<{ icons: Record<string, string>; notes: string[] }>("POST", "/api/containers/icons", { sock, names }),
+  containerUnraidIcon: (sock: string | undefined, name: string) => call<DownloadResult>("POST", "/api/containers/unraid-icon", { sock, name }),
   containers: (sock?: string) => call<ContainersResult>("GET", `/api/containers${sock ? `?sock=${encodeURIComponent(sock)}` : ""}`),
   iconInfo: () => call<IconInfo>("GET", "/api/icons"),
   iconSearch: (q: string, lib: string) =>

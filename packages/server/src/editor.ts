@@ -16,8 +16,8 @@ import {
   type WidgetYamlResult,
 } from "@glance-editor/document";
 import { describeChanges, type Change } from "./changes.ts";
-import { listContainers, type ContainersResult } from "./docker.ts";
-import { Icons, type IconSources } from "./icons.ts";
+import { listContainers, type ContainersResult, type DockerContainer } from "./docker.ts";
+import { Icons, type DownloadResult, type IconSources } from "./icons.ts";
 import { assetsWritable, copyImages, listFolder, resolveImages, storeImage, writeEditorFiles, type BuildEnv, type FolderEntry, type Problemish } from "./background.ts";
 import { asksAService, iconTerm, needsEditorCss, PREVIEW_CSS, tidyValue, typeLabel, valueNames, widgetName } from "@glance-editor/editing";
 import { envMap, envNames, envValue, setEnvValues, VALUE_NAME } from "./values.ts";
@@ -949,7 +949,7 @@ export class Editor {
       const c = list.containers.find((x) => x.name === name);
       if (!c) continue;
       if (c.unraidIcon) {
-        const r = await this.icons.downloadUrl(c.unraidIcon, c.glance.name || c.name, { source: "the container's Unraid template (net.unraid.docker.icon)", landing: c.unraidIcon });
+        const r = await this.downloadUnraidIcon(c, c.unraidIcon);
         if (r.ok) { icons[name] = r.value; continue; }
         notes.push(`${name}: Unraid's icon couldn't be downloaded (${r.message}).`);
       }
@@ -957,6 +957,22 @@ export class Editor {
       if (hit) icons[name] = hit.value;
     }
     return { icons, notes };
+  }
+
+  /**
+   * A container's Unraid icon picked in the icon finder: downloaded into Glance's assets folder, as "Fill in icons and
+   * links" does (ADR-0027, 2026-12-18). The address comes only from Docker's own list, never from the request.
+   */
+  async containerUnraidIcon(sockPath: string | undefined, name: string): Promise<DownloadResult> {
+    const list = await this.containers(sockPath);
+    if (list.status !== "ok") return { ok: false, message: list.status === "unreachable" ? list.message : "The editor has no Docker connection set up." };
+    const c = list.containers.find((x) => x.name === name);
+    if (!c?.unraidIcon) return { ok: false, message: `Docker gives no Unraid icon for ${name}.` };
+    return this.downloadUnraidIcon(c, c.unraidIcon);
+  }
+
+  private downloadUnraidIcon(c: DockerContainer, url: string): Promise<DownloadResult> {
+    return this.icons.downloadUrl(url, c.glance.name || c.name, { source: "the container's Unraid template (net.unraid.docker.icon)", landing: url });
   }
 
   // ---- preview (handoff §4b, D-39, D-47 to D-49; ADR-0019) ------------------------------------------------------------

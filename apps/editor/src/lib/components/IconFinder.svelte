@@ -5,12 +5,14 @@
 <script lang="ts">
   import { tick } from "svelte";
   import { iconLibrary, iconUrl, LIBRARIES, libraryName, siteOf } from "@glance-editor/editing";
-  import { api, type IconHit, type IconInfo, type LibraryStatus, type SiteIcon, type WebResult, type WebSearch } from "../client/api.ts";
+  import { api, type DownloadResult, type IconHit, type IconInfo, type LibraryStatus, type SiteIcon, type WebResult, type WebSearch } from "../client/api.ts";
   import type { App } from "../client/app.svelte.ts";
   import Icon from "./Icon.svelte";
 
-  /** `offers`: ready-made icons for this item, shown first in Suggested (a container's Unraid icon, ADR-0026). */
-  type Target = { label: string; title: string; url: string; current: string; apply: (value: string | undefined) => void; offers?: { value: string; name: string; note: string }[] };
+  /** `offers`: ready-made icons for this item, shown first in Suggested (a container's Unraid icon, ADR-0026). One with
+   *  `download` is fetched into Glance's assets folder when picked, and the stored file is what's set (ADR-0027). */
+  type Offer = { value: string; name: string; note: string; download?: () => Promise<DownloadResult> };
+  type Target = { label: string; title: string; url: string; current: string; apply: (value: string | undefined) => void; offers?: Offer[] };
   let { app, target }: { app: App; target: Target } = $props();
 
   type Tab = "sug" | "all" | "si" | "sh" | "di" | "mdi" | "web" | "url";
@@ -97,11 +99,12 @@
 
   let downloading = $state<string | null>(null);
   let downloadError = $state("");
-  async function download(id: string) {
-    downloading = id;
+  /** Download into Glance's assets folder (`key` marks the result being fetched), then set the stored file. */
+  async function download(key: string, get: () => Promise<DownloadResult> = () => api.iconDownload(key)) {
+    downloading = key;
     downloadError = "";
     try {
-      const r = await api.iconDownload(id);
+      const r = await get();
       if (!r.ok) return void (downloadError = r.message);
       app.say(`Downloaded to Glance’s assets folder as ${r.value}`);
       pick(r.value);
@@ -134,6 +137,14 @@
 
 {#snippet thumb(src: string | null, fallback: string)}
   <span class="ichip" aria-hidden="true">{#if src}<img {src} alt="" loading="lazy" referrerpolicy="no-referrer" onerror={(e) => ((e.currentTarget as HTMLElement).style.display = "none")} />{:else}{fallback}{/if}</span>
+{/snippet}
+
+{#snippet assetsNotice(lead: string)}
+  <div class="notice" role="status"><span>{lead} {assetsMessage}</span>
+    {#if info && !info.assets.ok && info.assets.reason === "no-assets-path" && info.glanceAssetsPath}
+      <button type="button" class="btn" onclick={useGlanceAssets}>Use Glance's assets folder ({info.glanceAssetsPath})</button>
+    {/if}
+  </div>
 {/snippet}
 
 {#snippet hits(list: IconHit[])}
@@ -170,13 +181,16 @@
     {#if target.offers?.length}
       <div class="icongrid">
         {#each target.offers as o (o.value)}
-          <button type="button" class="icell" onclick={() => pick(o.value)}>
+          <button type="button" class="icell" disabled={!!o.download && (!assetsOk || downloading !== null)} onclick={() => (o.download ? download(o.value, o.download) : pick(o.value))}>
             {@render thumb(o.value, "url")}
-            <span class="grow" style="min-width: 0"><span class="iname" style="font-family: var(--ui)">{o.name}</span><span class="wsum" style="white-space: normal; font-family: var(--ui)">{o.note}</span></span>
+            <span class="grow" style="min-width: 0"><span class="iname" style="font-family: var(--ui)">{o.name}</span><span class="wsum" style="white-space: normal; font-family: var(--ui)">{downloading === o.value ? "Downloading…" : o.note}</span></span>
           </button>
         {/each}
       </div>
+      {@const fetched = target.offers.find((o) => o.download)}
+      {#if fetched && !assetsOk && assetsMessage}{@render assetsNotice(`Picking ${fetched.name} needs Glance's assets folder.`)}{/if}
     {/if}
+    {#if downloadError}<p class="errtxt" role="alert" style="margin: 0">{downloadError}</p>{/if}
     {#each sugNotes as n (n)}<p class="errtxt" style="margin: 0">{n}</p>{/each}
     {#if target.title && sug === null}<p class="note pulse" style="margin: 0">Looking for matches…</p>{/if}
     {#if sug?.length}{@render hits(sug)}{/if}
@@ -188,7 +202,7 @@
       <div class="icongrid">
         <button type="button" class="icell" disabled={!assetsOk || downloading !== null} onclick={() => download(site && "id" in site ? site.id : "")}>
           {@render thumb(site.preview, "web")}
-          <span class="grow" style="min-width: 0"><span class="iname">Site icon from {site.domain}</span><span class="wsum" style="white-space: normal; font-family: var(--ui)">{downloading ? "Downloading…" : "Downloaded to Glance’s assets folder when you pick it"}</span></span>
+          <span class="grow" style="min-width: 0"><span class="iname">Site icon from {site.domain}</span><span class="wsum" style="white-space: normal; font-family: var(--ui)">{downloading === site.id ? "Downloading…" : "Downloaded to Glance’s assets folder when you pick it"}</span></span>
         </button>
       </div>
     {:else if site?.status === "none"}
@@ -206,13 +220,7 @@
       <input id="wq" class="input grow" placeholder="e.g. jellyfin logo" bind:value={webQ} />
       <button type="submit" class="btn pri" disabled={!webQ.trim() || webLoading}>Search</button>
     </form>
-    {#if !assetsOk && assetsMessage}
-      <div class="notice" role="status"><span>Picking a web result needs Glance's assets folder. {assetsMessage}</span>
-        {#if info && !info.assets.ok && info.assets.reason === "no-assets-path" && info.glanceAssetsPath}
-          <button type="button" class="btn" onclick={useGlanceAssets}>Use Glance's assets folder ({info.glanceAssetsPath})</button>
-        {/if}
-      </div>
-    {/if}
+    {#if !assetsOk && assetsMessage}{@render assetsNotice("Picking a web result needs Glance's assets folder.")}{/if}
     {#if downloadError}<p class="errtxt" role="alert" style="margin: 0">{downloadError}</p>{/if}
     {#if webLoading}
       <p class="note pulse" style="margin: 0">Searching the web…</p>

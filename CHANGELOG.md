@@ -4,6 +4,8 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+
+## [2.2.1] - 2026-12-18
 ### Fixed
 - **A container's Unraid icon picked in the icon finder** is downloaded into Glance's assets folder, as Fill in icons
   and links does. Before, the dashboard loaded it from the web each time, and it was missing whenever that site

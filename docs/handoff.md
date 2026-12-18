@@ -1,11 +1,11 @@
 # Handoff
 
 The single place to see where the project stands. Updated at the end of every work session and every PR.
-Last updated: 2026-12-18 (a container's Unraid icon picked in the icon finder is downloaded; not released).
+Last updated: 2026-12-18 (v2.2.1: a container's Unraid icon picked in the icon finder is downloaded).
 
 ## Current state
-- **Released:** **v2.2.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
-  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0, v2.1.0
+- **Released:** **v2.2.1** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
+  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0, v2.1.0, v2.2.0
   (and test releases v1.0.0-rc.1 to rc.6, kept as pre-releases). Every release page shows its CHANGELOG section;
   every published image passed `test/all-in-one.sh` (including a real HTTPS weather fetch inside the container).
 - **v1.0.0 caveat:** PR #18 was merged before its last two commits were pushed, so v1.0.0 lacked "another server's
@@ -36,7 +36,7 @@ Last updated: 2026-12-18 (a container's Unraid icon picked in the icon finder is
 - ADR-0026 lines switch, background fixes (lvh, blurred fill, top), Edit link in Glance's menu, docs themes in the
   menu, container icon/name/URL/description; another server's containers (follow-up).
 - ADR-0027 Fill in icons and links (Unraid icons downloaded, Unraid WebUI resolved, names tidied); Unraid's icon
-  picked in the icon finder is downloaded too (2026-12-18, unreleased).
+  picked in the icon finder is downloaded too (v2.2.1).
 - ADR-0028 community widgets in Add widget (148 of 165 addable, each re-checked against the pinned Glance in tests).
 - ADR-0029 values for `${VARIABLES}`: asked for when adding a community widget, a Values screen with an eye, kept in
   `.env` (mode 600), never in glance.yml; Review's warning links to it.
@@ -96,6 +96,7 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 | ADR | Outcome |
 | --- | ------- |
 | [0027](adr/0027-fill-in-container-icons-and-links.md) | **Unraid's icon picked in the icon finder is downloaded** into Glance's assets folder, as Fill in does (it was written as a web address); asked after container icons the PM had picked went missing |
+| Release | v2.2.1 (a fix only) and its notes approved and released |
 
 ## Decided on 2026-11-13 (via chat)
 | ADR | Outcome |
@@ -274,7 +275,8 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 - The real-binary tests caught a validator bug that my own model-based tests missed. Both kinds of test are kept.
 
 ## Next steps
-1. You: on Unraid, Docker → Check for Updates → apply the update (v2.2.0). Coming from v1.x: if a Reddit widget has
+1. You: on Unraid, Docker → Check for Updates → apply the update (v2.2.1). A container icon picked as "Unraid's icon"
+   before v2.2.1 is still a web address: pick it again to download it. Coming from v1.x: if a Reddit widget has
    Search without App authentication, the dashboard won't load until it's fixed (v2.0.0): the editor names the widget. Then Theme → Dashboard look
    → Compact widgets, Save, and look at the dashboard; try a community widget's fields, More options and its settings
    panel, and drag a bookmark link to another group; report what you see.
@@ -293,10 +295,14 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-18: v2.2.1 released at the PM's request (notes and version approved; fix PR #61, release PR #62): `:2.2.1`
+  and `:latest` (the same image) published from main (23ea434); `test/all-in-one.sh` and `test/editor-listen.sh`
+  passed on the published image, and its build has the new route. The Community Apps template is unchanged (it
+  follows `:latest`).
 - 2026-12-18: the PM asked why some container icons picked by hand had disappeared, and whether picked icons are kept.
   Found: library icons and addresses typed into the URL tab are loaded from the web each time; Web results, the site
-  icon and Fill in are downloaded; Unraid's icon picked in the finder was written as a web address (fixed on
-  `fix/unraid-icon-download`, ADR-0027's 2026-12-18 section). Upstream, Dashboard Icons removed 100 icons on 30 Nov
+  icon and Fill in are downloaded; Unraid's icon picked in the finder was written as a web address (fixed in PR #61,
+  ADR-0027's 2026-12-18 section). Upstream, Dashboard Icons removed 100 icons on 30 Nov
   and put them back on 2 Dec (all served again on 18 Dec). The cause on the PM's server isn't confirmed: it needs the
   value of an affected icon.
 - 2026-12-02: v2.2.0 released at the PM's request (notes and version approved; release PR #59): `:2.2.0` and `:latest`

@@ -2,6 +2,8 @@
 // at 390 px. The editor lists containers from a stand-in for the read-only socket proxy (fixtures.ts); the real Glance
 // reads the same list through the widget's sock-path, so what it shows after Save is checked too. The proxy itself
 // (a POST through it is refused) is tested in test/docker-proxy.sh.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Page } from "@playwright/test";
 import { expect, expectAccessible, expectTargets, fixture, isPhone, test, type FakeContainer } from "./fixtures.ts";
 import { shot } from "./shots.ts";
@@ -130,11 +132,12 @@ test.describe("design 03: Docker socket unreachable", () => {
 });
 
 // ADR-0026: each container's settings in the widget's map: icon (the icon finder, with Unraid's own icon and
-// suggestions from the image's name), name, URL, description, same tab. Glance shows them after Save.
+// suggestions from the image's name), name, URL, description, same tab. Glance shows them after Save. Unraid's icon is
+// downloaded into Glance's assets folder when picked, as Fill in does (ADR-0027, 2026-12-18); this seed sets no
+// assets-path, so the finder first offers to set it.
 test.describe("Container settings (ADR-0026)", () => {
-  const UNRAID_ICON = "https://icons.invalid/jellyfin.png";
-  test.use({ opts: { seed: fixture("docker.yml"), glance: true, icons: true, docker: [
-    { name: "media", image: "lscr.io/linuxserver/jellyfin:latest", labels: { "net.unraid.docker.icon": UNRAID_ICON, "glance.description": "From a label" } },
+  test.use({ opts: { seed: fixture("docker.yml"), glance: true, icons: true, assets: true, glanceAssetsPath: true, docker: [
+    { name: "media", image: "lscr.io/linuxserver/jellyfin:latest", labels: { "net.unraid.docker.icon": "{{ICON_SITE}}/gh/unraid/jellyfin.png", "glance.description": "From a label" } },
     { name: "paperless", image: "ghcr.io/paperless-ngx/paperless-ngx:2.15" },
   ] } });
 
@@ -147,12 +150,17 @@ test.describe("Container settings (ADR-0026)", () => {
     await ins.getByRole("button", { name: "Find icon for media" }).click();
     const finder = page.getByRole("dialog", { name: "Choose an icon" });
     await expect(finder.getByText("Icon · jellyfin")).toBeVisible(); // looked up by the image's name
-    await expect(finder.getByRole("button", { name: /^Unraid's icon/ })).toBeVisible();
+    await expect(finder.getByRole("button", { name: /^Unraid's icon/ })).toBeDisabled();
+    await expect(finder.getByText("Picking Unraid's icon needs Glance's assets folder.", { exact: false })).toBeVisible();
+    await finder.getByRole("button", { name: /^Use Glance's assets folder/ }).click();
+    await expect(finder.getByRole("button", { name: /^Unraid's icon/ })).toBeEnabled();
     await expect(finder.getByRole("button", { name: /si:jellyfin/ }).first()).toBeVisible();
     await expectAccessible(page, "container icon finder");
     await shot(page, "container-icon-finder");
     await finder.getByRole("button", { name: /^Unraid's icon/ }).click();
-    await expect(ins.getByLabel("Icon", { exact: true })).toHaveValue(UNRAID_ICON);
+    await expect(page.getByText("Downloaded to Glance’s assets folder as /assets/icons/media.png")).toBeVisible();
+    await expect(ins.getByLabel("Icon", { exact: true })).toHaveValue("/assets/icons/media.png");
+    expect(existsSync(join(editor.assetsDir!, "icons", "media.png"))).toBe(true);
     await ins.getByLabel("Name", { exact: true }).fill("Jellyfin");
     await ins.getByLabel("URL", { exact: true }).fill("https://media.example/");
     await expectAccessible(page, "container settings");
@@ -163,13 +171,13 @@ test.describe("Container settings (ADR-0026)", () => {
     await page.getByRole("dialog", { name: "Review and save" }).getByRole("button", { name: "Check and save" }).click();
     await expect(page.getByRole("heading", { name: "Version 1 is live" })).toBeVisible();
     const media = editor.live().split("              media:\n")[1] ?? "";
-    for (const line of ["icon: https://icons.invalid/jellyfin.png", "name: Jellyfin", "url: https://media.example/"]) expect(media).toContain(`                ${line}\n`);
+    for (const line of ["icon: /assets/icons/media.png", "name: Jellyfin", "url: https://media.example/"]) expect(media).toContain(`                ${line}\n`);
 
     const g = await page.context().newPage();
     await g.goto(`http://127.0.0.1:${editor.glancePort}/`);
     await g.locator(".content-ready").waitFor({ state: "attached" });
     const item = g.locator(".widget-type-docker-containers li", { hasText: "Jellyfin" }).first();
-    await expect(item.locator(`img[src="${UNRAID_ICON}"]`)).toBeAttached();
+    await expect(item.locator('img[src="/assets/icons/media.png"]')).toBeAttached();
     await expect(item.locator('a[href="https://media.example/"]')).toBeAttached();
     await expect(item.getByText("From a label")).toBeAttached(); // the label still applies where nothing is set
     await g.close();

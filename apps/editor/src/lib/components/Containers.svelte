@@ -95,7 +95,9 @@
       kind: "icon", label: "Icon", title: iconTerm(name, value(name, "name") || label(name, "name"), c?.image),
       url: value(name, "url") || label(name, "url"), current: value(name, "icon"),
       apply: (v) => setField(name, "icon", v),
-      offers: c?.unraidIcon ? [{ value: c.unraidIcon, name: "Unraid's icon", note: "The icon Unraid shows for this container" }] : [],
+      // ADR-0027: downloaded into Glance's assets folder when picked, as Fill in does, so the dashboard doesn't load it from the web.
+      offers: c?.unraidIcon ? [{ value: c.unraidIcon, name: "Unraid's icon", note: "Downloaded to Glance’s assets folder when you pick it",
+        download: () => api.containerUnraidIcon(sock || undefined, name) }] : [],
     };
   }
 </script>

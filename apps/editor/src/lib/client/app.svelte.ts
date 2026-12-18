@@ -8,7 +8,7 @@ import {
   type ListRef, type WidgetRef,
 } from "@glance-editor/editing";
 import type { DragKind, DropTarget } from "./drag.ts";
-import { api, type Change, type DraftState, type GlanceStatus, type ImportCheck, type Problem, type UploadCheck, type VersionSummary } from "./api.ts";
+import { api, type Change, type DownloadResult, type DraftState, type GlanceStatus, type ImportCheck, type Problem, type UploadCheck, type VersionSummary } from "./api.ts";
 
 export type Screen = "loading" | "welcome" | "import" | "layout" | "pages" | "theme" | "values" | "history";
 
@@ -26,7 +26,7 @@ export type Sheet =
   | { kind: "images" }
   /** ADR-0031: Move to…, the touch and keyboard way to move a widget, a bookmark link or a group anywhere. */
   | { kind: "moveTo"; what: string; options: { label: string; detail?: string; here?: boolean; go: () => void }[] }
-  | { kind: "icon"; label: string; title: string; url: string; current: string; apply: (value: string | undefined) => void; offers?: { value: string; name: string; note: string }[] };
+  | { kind: "icon"; label: string; title: string; url: string; current: string; apply: (value: string | undefined) => void; offers?: { value: string; name: string; note: string; download?: () => Promise<DownloadResult> }[] };
 
 export interface Toast {
   text: string;

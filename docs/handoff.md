@@ -1,7 +1,7 @@
 # Handoff
 
 The single place to see where the project stands. Updated at the end of every work session and every PR.
-Last updated: 2026-12-02 (v2.2.0: community widgets with the token in a field; two fixes).
+Last updated: 2026-12-18 (a container's Unraid icon picked in the icon finder is downloaded; not released).
 
 ## Current state
 - **Released:** **v2.2.0** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
@@ -35,7 +35,8 @@ Last updated: 2026-12-02 (v2.2.0: community widgets with the token in a field; t
 - ADR-0025 first-run upload of a Glance folder as .zip (includes, assets, `.env`).
 - ADR-0026 lines switch, background fixes (lvh, blurred fill, top), Edit link in Glance's menu, docs themes in the
   menu, container icon/name/URL/description; another server's containers (follow-up).
-- ADR-0027 Fill in icons and links (Unraid icons downloaded, Unraid WebUI resolved, names tidied).
+- ADR-0027 Fill in icons and links (Unraid icons downloaded, Unraid WebUI resolved, names tidied); Unraid's icon
+  picked in the icon finder is downloaded too (2026-12-18, unreleased).
 - ADR-0028 community widgets in Add widget (148 of 165 addable, each re-checked against the pinned Glance in tests).
 - ADR-0029 values for `${VARIABLES}`: asked for when adding a community widget, a Values screen with an eye, kept in
   `.env` (mode 600), never in glance.yml; Review's warning links to it.
@@ -90,6 +91,11 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 - ★ **ADR-0025 leftover:** no assets file list in the editor yet (say if wanted).
 - ★ **ADR-0026 leftover:** Glance's two default themes stay in the dashboard's theme picker (not answered;
   recommended; hiding them needs CSS).
+
+## Decided on 2026-12-18 (via chat)
+| ADR | Outcome |
+| --- | ------- |
+| [0027](adr/0027-fill-in-container-icons-and-links.md) | **Unraid's icon picked in the icon finder is downloaded** into Glance's assets folder, as Fill in does (it was written as a web address); asked after container icons the PM had picked went missing |
 
 ## Decided on 2026-11-13 (via chat)
 | ADR | Outcome |
@@ -287,6 +293,12 @@ Nothing below may be built on until you decide. ★ = affects user experience.
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-18: the PM asked why some container icons picked by hand had disappeared, and whether picked icons are kept.
+  Found: library icons and addresses typed into the URL tab are loaded from the web each time; Web results, the site
+  icon and Fill in are downloaded; Unraid's icon picked in the finder was written as a web address (fixed on
+  `fix/unraid-icon-download`, ADR-0027's 2026-12-18 section). Upstream, Dashboard Icons removed 100 icons on 30 Nov
+  and put them back on 2 Dec (all served again on 18 Dec). The cause on the PM's server isn't confirmed: it needs the
+  value of an affected icon.
 - 2026-12-02: v2.2.0 released at the PM's request (notes and version approved; release PR #59): `:2.2.0` and `:latest`
   (the same image) published from main (c1b8a6e); `test/all-in-one.sh` and `test/editor-listen.sh` passed on the
   published image. The Community Apps template is unchanged (it follows `:latest`).

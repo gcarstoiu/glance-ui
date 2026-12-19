@@ -357,3 +357,9 @@ overwrites labels with map values. **Do:** treat source reading as a hypothesis 
   `route.continue()` fail with "Route is already handled". **Do:** keep the handler and switch the delay off with a flag.
 - The widget's YAML tab shows the text as it was when the tab opened; it doesn't follow later changes. Check the
   result in the saved file instead.
+
+## A full system disk looks like a broken image (2026-12-19, Docker 29.8.0, observed)
+- `test/all-in-one.sh` failed with `ENOSPC … mkdtemp /tmp/glance-editor-validate-…` inside the container while
+  Docker Root Dir's disk had space. Docker 29 uses the containerd image store here, and removing images freed space
+  on the system disk, so images and container layers live there. **Do:** before reading such a failure as the
+  image's, check `df /` and `docker system df`; CI runs the same tests on the image it builds.

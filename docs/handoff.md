@@ -1,11 +1,11 @@
 # Handoff
 
 The single place to see where the project stands. Updated at the end of every work session and every PR.
-Last updated: 2026-12-18 (v2.2.1: a container's Unraid icon picked in the icon finder is downloaded).
+Last updated: 2026-12-19 (v2.2.2: Node.js 24.24.0 security release, SvelteKit and Vite).
 
 ## Current state
-- **Released:** **v2.2.1** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
-  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0, v2.1.0, v2.2.0
+- **Released:** **v2.2.2** is `:latest` (`ghcr.io/gcarstoiu/glance-editor`, public). Earlier: v1.0.0, v1.0.1, v1.1.0, v1.2.0,
+  v1.3.0, v1.4.0, v1.4.1, v1.5.0, v1.5.1, v2.0.0, v2.1.0, v2.2.0, v2.2.1
   (and test releases v1.0.0-rc.1 to rc.6, kept as pre-releases). Every release page shows its CHANGELOG section;
   every published image passed `test/all-in-one.sh` (including a real HTTPS weather fetch inside the container).
 - **v1.0.0 caveat:** PR #18 was merged before its last two commits were pushed, so v1.0.0 lacked "another server's
@@ -91,6 +91,16 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 - ★ **ADR-0025 leftover:** no assets file list in the editor yet (say if wanted).
 - ★ **ADR-0026 leftover:** Glance's two default themes stay in the dashboard's theme picker (not answered;
   recommended; hiding them needs CSS).
+- ★ **Community widgets pin (raised 2026-12-19):** 46 commits since c345d5d. Media Server Playing and Media Server
+  History now log in to Jellyfin 12 with an `Authorization` header (the bundled copies send `api_key`, which the
+  upstream commit says Jellyfin 12 refuses); 11 new widgets. Moving the pin fixes new additions only; a copy already
+  in glance.yml keeps its YAML. Steps in Next steps 6.
+
+## Decided on 2026-12-19 (via chat)
+| ADR | Outcome |
+| --- | ------- |
+| Upstream check | Node.js 24.24.0 (security release) taken, with SvelteKit 3.5.3, adapter-node 6.0.7 and Vite 8.4.4 as tidy-up (#64) |
+| Release | v2.2.2 (security updates only) and its notes approved and released |
 
 ## Decided on 2026-12-18 (via chat)
 | ADR | Outcome |
@@ -275,7 +285,7 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 - The real-binary tests caught a validator bug that my own model-based tests missed. Both kinds of test are kept.
 
 ## Next steps
-1. You: on Unraid, Docker → Check for Updates → apply the update (v2.2.1). A container icon picked as "Unraid's icon"
+1. You: on Unraid, Docker → Check for Updates → apply the update (v2.2.2). A container icon picked as "Unraid's icon"
    before v2.2.1 is still a web address: pick it again to download it. Coming from v1.x: if a Reddit widget has
    Search without App authentication, the dashboard won't load until it's fixed (v2.0.0): the editor names the widget. Then Theme → Dashboard look
    → Compact widgets, Save, and look at the dashboard; try a community widget's fields, More options and its settings
@@ -290,11 +300,24 @@ Nothing below may be built on until you decide. ★ = affects user experience.
 6. Claude, when asked: record the PM's Unraid observations in ADR-0024; move the community widgets pin to a newer
    commit (run `scripts/community-widgets.ts`, fix what it reports in `community-widgets.settings.yml`, give `origin`
    to each address field whose service can't run under a sub-path (ADR-0032), run `test/community-live.sh` on the
-   image, review, PR); a newer Glance pin (ADR-0006, as done in ADR-0036) when one is released.
+   image, review, PR); a newer Glance pin (ADR-0006, as done in ADR-0036) when one is released. Glance's main has
+   four unreleased changes (read 2026-12-19, d6c579b, e4d6ab4, c298a2c, b44e1f7) that need editor work then:
+   `${A}${B}` and a placeholder at the start of a line get substituted (`placeholder.ts`, `text.ts`, ADR-0014); a
+   page name's `/ ? # % \` become `-` in its slug (`rules.ts` `pageSlug`); an iframe without a height is 300 px
+   (`widgets.ts`); `app-icon-url` gets the base URL (Preview).
 7. Offered to the PM, not asked for yet: a README how-to for the Docker proxy on another server; Docker errors in
    plain words (needs an ADR); caching Playwright's Chromium in CI (`docs/todo-claude.md`).
 
 ## Session log
+- 2026-12-19: v2.2.2 released at the PM's request (version and notes approved; #64, release PR #65): `:2.2.2` and
+  `:latest` (the same image, Node v24.24.0) published from main (304931d); `test/all-in-one.sh` and
+  `test/editor-listen.sh` passed on the published image.
+- 2026-12-19: upstream check at the PM's request. Glance: v0.8.8 still the latest release. Node.js 24.24.0 is a
+  security release (TLS, HTTP/2, crypto): taken. SvelteKit, adapter-node and Vite advisories checked against the
+  editor (none applied) and updated. The license checker's own dependencies stay flagged (its only fix is a
+  downgrade; tests only). Socket proxy `3.4` rebuilt upstream (tests and dev only, not moved). Community widgets
+  46 commits ahead (see Needs user decision). Locally, the all-in-one test failed with ENOSPC: the dev machine's
+  system disk was full (lessons); the PM had unused images removed.
 - 2026-12-18: v2.2.1 released at the PM's request (notes and version approved; fix PR #61, release PR #62): `:2.2.1`
   and `:latest` (the same image) published from main (23ea434); `test/all-in-one.sh` and `test/editor-listen.sh`
   passed on the published image, and its build has the new route. The Community Apps template is unchanged (it

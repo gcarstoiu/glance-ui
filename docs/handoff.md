@@ -24,7 +24,7 @@ Last updated: 2026-12-18 (v2.2.1: a container's Unraid icon picked in the icon f
   and asked for the release (done for every release so far).
 - **Pinned:** Glance v0.8.8 by digest (`/glance.version`, ADR-0036; released in v2.0.0); community widgets at commit c345d5d
   (`/community-widgets.version`, ADR-0030's addendum); docker-socket-proxy tag 3.4 by digest, v0.6.0's build
-  (`/docker-proxy.version`, ADR-0005); the image's Node `node:24-slim` by digest (24.23.0, `/Dockerfile`).
+  (`/docker-proxy.version`, ADR-0005); the image's Node `node:24-slim` by digest (24.24.0, `/Dockerfile`).
 - **Dev environment:** dev Glance :18180, dev editor :18190 (`docs/dev-environment.md`). It runs an older branch
   (Phase 10b); rebuild with `dev/up.sh` if you need it current.
 

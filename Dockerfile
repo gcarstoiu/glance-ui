@@ -1,6 +1,6 @@
 # Glance Editor image. Build with scripts/build-editor-image.sh (it passes the pinned Glance image from /glance.version).
 ARG GLANCE_IMAGE
-ARG NODE_IMAGE=node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+ARG NODE_IMAGE=node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 
 FROM ${GLANCE_IMAGE} AS glance
 

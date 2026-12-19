@@ -4,6 +4,10 @@ All notable changes are recorded here. The format follows Keep a Changelog; vers
 (process: docs/adr/0007-versioning-and-release-notes.md, accepted).
 
 ## [Unreleased]
+### Security
+- **The editor runs on Node.js 24.24.0** (was 24.23.0), a security release. Its TLS fixes cover the editor's HTTPS
+  downloads: icons, Pixabay and Openverse images.
+- SvelteKit and Vite updated to their current versions.
 
 ## [2.2.1] - 2026-12-18
 ### Fixed
